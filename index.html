@@ -2568,7 +2568,7 @@ var RvScene=(function(){
   /* ======================= 11) غوّاصة ======================= */
   SC.submarine={
     txt:'أبحرت غواصة من أعماق البحر وفي جوفها رسالة… وصلتك رسالة مختومة 💌',
-    bg:svg(
+    bg:SVX(['ray', 'bub', 'dust'])(
       '<rect width="390" height="780" fill="url(#smS)"/>'+
       '<g id="smRy"><polygon points="90,0 150,0 250,780 60,780" fill="#bfe9ff" opacity=".07"/><polygon points="220,0 270,0 390,780 230,780" fill="#bfe9ff" opacity=".06"/></g>'+
       '<path d="M0 640 Q60 600 120 640 T250 630 T390 620 V780 H0Z" fill="#06223f"/>'+
@@ -2588,7 +2588,7 @@ var RvScene=(function(){
       '</g></g>',
       '<linearGradient id="smS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b7fb0"/><stop offset=".45" stop-color="#0b3a66"/><stop offset="1" stop-color="#04142c"/></linearGradient>'),
     fg:'',
-    run:function(X){
+    run:function(X){FXRun(X,['ray', 'bub', 'dust']);
       loop(X,'#smRy','translateX(0px)','translateX(30px)',9000);loop(X,'#smWd','translateX(-5px)','translateX(6px)',3000);
       X.A(X.$('#smFi'),[{transform:'translateX(0px)'},{transform:'translateX(520px)'}],{duration:16000,iterations:Infinity,easing:'linear'});
       X.A(X.$('#smBb'),[{transform:'translateY(0px)',opacity:.8},{transform:'translateY(-180px)',opacity:0}],{duration:5200,iterations:Infinity,easing:'ease-out'});
@@ -2609,7 +2609,7 @@ var RvScene=(function(){
   /* ======================= 12) صاروخ فضائي ======================= */
   SC.space={
     txt:'هبط صاروخ على سطح القمر ومعه رسالة من بعيد… وصلتك رسالة مختومة 💌',
-    bg:svg(
+    bg:SVX(['star', 'shoot', 'dust'])(
       '<rect width="390" height="780" fill="url(#spS)"/>'+
       '<g id="spSt" fill="#fff6dc"><circle cx="298" cy="177" r="0.9"/><circle cx="147" cy="496" r="0.9"/><circle cx="339" cy="334" r="1.4"/><circle cx="233" cy="294" r="0.7"/><circle cx="160" cy="429" r="1.1"/><circle cx="271" cy="514" r="0.7"/><circle cx="317" cy="442" r="1.1"/><circle cx="169" cy="257" r="0.7"/><circle cx="34" cy="332" r="1.1"/><circle cx="115" cy="73" r="1.1"/><circle cx="69" cy="335" r="0.9"/><circle cx="268" cy="285" r="1.1"/><circle cx="9" cy="368" r="1.1"/><circle cx="290" cy="409" r="1.4"/><circle cx="100" cy="118" r="0.7"/><circle cx="192" cy="132" r="0.7"/><circle cx="82" cy="101" r="0.7"/><circle cx="168" cy="9" r="0.7"/><circle cx="215" cy="288" r="1.1"/><circle cx="109" cy="203" r="1.4"/><circle cx="240" cy="490" r="1.1"/><circle cx="307" cy="471" r="1.1"/><circle cx="254" cy="77" r="0.7"/><circle cx="252" cy="394" r="1.4"/><circle cx="191" cy="119" r="0.9"/><circle cx="13" cy="460" r="1.1"/><circle cx="365" cy="173" r="1.4"/><circle cx="379" cy="500" r="0.7"/><circle cx="359" cy="95" r="1.1"/><circle cx="242" cy="292" r="1.4"/><circle cx="265" cy="422" r="1.1"/><circle cx="247" cy="499" r="1.4"/><circle cx="16" cy="412" r="1.1"/><circle cx="172" cy="177" r="0.7"/><circle cx="100" cy="333" r="1.1"/><circle cx="325" cy="182" r="1.1"/><circle cx="225" cy="450" r="1.1"/><circle cx="336" cy="383" r="0.7"/><circle cx="326" cy="19" r="0.9"/><circle cx="252" cy="100" r="1.1"/><circle cx="304" cy="86" r="0.7"/><circle cx="107" cy="199" r="0.9"/><circle cx="317" cy="79" r="0.7"/><circle cx="354" cy="17" r="1.4"/><circle cx="276" cy="386" r="0.7"/><circle cx="85" cy="429" r="0.7"/><circle cx="51" cy="147" r="1.4"/><circle cx="26" cy="27" r="0.9"/><circle cx="290" cy="239" r="0.7"/><circle cx="177" cy="381" r="0.7"/><circle cx="261" cy="322" r="0.7"/><circle cx="349" cy="22" r="0.7"/><circle cx="260" cy="303" r="1.1"/><circle cx="173" cy="137" r="1.1"/><circle cx="56" cy="353" r="1.4"/><circle cx="259" cy="466" r="1.1"/><circle cx="109" cy="90" r="0.9"/><circle cx="71" cy="270" r="0.7"/><circle cx="94" cy="430" r="0.9"/><circle cx="76" cy="498" r="1.4"/><circle cx="241" cy="337" r="0.9"/><circle cx="9" cy="29" r="0.7"/><circle cx="46" cy="158" r="1.1"/><circle cx="101" cy="375" r="1.1"/><circle cx="127" cy="319" r="0.7"/><circle cx="259" cy="465" r="1.4"/><circle cx="299" cy="294" r="1.1"/><circle cx="120" cy="49" r="1.1"/><circle cx="87" cy="409" r="0.7"/><circle cx="183" cy="90" r="0.7"/><circle cx="102" cy="398" r="1.1"/><circle cx="129" cy="395" r="0.7"/><circle cx="127" cy="138" r="0.9"/><circle cx="203" cy="85" r="1.4"/><circle cx="102" cy="210" r="1.4"/><circle cx="368" cy="296" r="1.1"/><circle cx="379" cy="399" r="1.1"/><circle cx="326" cy="451" r="0.9"/><circle cx="306" cy="393" r="1.4"/><circle cx="233" cy="415" r="0.7"/><circle cx="194" cy="457" r="0.9"/><circle cx="149" cy="229" r="0.7"/><circle cx="59" cy="173" r="0.9"/><circle cx="202" cy="343" r="1.4"/><circle cx="95" cy="440" r="0.9"/><circle cx="127" cy="105" r="0.9"/><circle cx="273" cy="430" r="0.9"/><circle cx="297" cy="518" r="0.7"/><circle cx="209" cy="102" r="1.4"/><circle cx="201" cy="9" r="0.7"/></g>'+
       '<circle cx="50" cy="150" r="130" fill="url(#spEg)"/><circle cx="50" cy="150" r="104" fill="#2a7bd4"/><path d="M-10 120 q30 -30 60 -4 q20 20 -6 38 q-30 8 -54 -6z M60 190 q26 -12 44 8 q-8 24 -34 20z" fill="#4aa860"/><g fill="#fff" opacity=".6"><ellipse cx="30" cy="100" rx="34" ry="7"/><ellipse cx="80" cy="170" rx="30" ry="6"/></g>'+
@@ -2627,7 +2627,7 @@ var RvScene=(function(){
       '<linearGradient id="spS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05061a"/><stop offset=".7" stop-color="#150f3a"/><stop offset="1" stop-color="#2a1a4a"/></linearGradient>'+
       '<radialGradient id="spEg"><stop offset=".78" stop-color="#6ab4ff" stop-opacity=".55"/><stop offset="1" stop-color="#6ab4ff" stop-opacity="0"/></radialGradient>'),
     fg:'',
-    run:function(X){
+    run:function(X){FXRun(X,['star', 'shoot', 'dust']);
       X.A(X.$('#spSt'),[{opacity:1},{opacity:.4}],{duration:2400,iterations:Infinity,direction:'alternate'});
       X.A(X.$('#spFl'),[{opacity:.7},{opacity:1}],{duration:120,iterations:Infinity,direction:'alternate'});
       var R=X.$('#spRk'),fl=X.$('#spFl');
@@ -2647,7 +2647,7 @@ var RvScene=(function(){
   /* ======================= 13) قلعة وفارس ======================= */
   SC.castle={
     txt:'وصل فارس إلى بوابة القلعة وختم لك رسالة ملكية… وصلتك رسالة مختومة 💌',
-    bg:svg(
+    bg:SVX(['star', 'ember', 'dust'])(
       '<rect width="390" height="780" fill="url(#csS)"/>'+
       '<g id="csSt" fill="#fff6dc"><circle cx="232" cy="132" r="0.9"/><circle cx="265" cy="85" r="0.9"/><circle cx="282" cy="145" r="1.4"/><circle cx="150" cy="158" r="1.4"/><circle cx="352" cy="66" r="1.4"/><circle cx="135" cy="9" r="1.1"/><circle cx="92" cy="129" r="1.1"/><circle cx="13" cy="85" r="1.1"/><circle cx="380" cy="55" r="1.1"/><circle cx="236" cy="16" r="0.9"/><circle cx="135" cy="160" r="1.4"/><circle cx="262" cy="99" r="1.1"/><circle cx="359" cy="36" r="0.9"/><circle cx="21" cy="116" r="1.1"/><circle cx="130" cy="146" r="1.1"/><circle cx="327" cy="172" r="1.1"/><circle cx="338" cy="73" r="1.1"/><circle cx="20" cy="80" r="0.7"/><circle cx="99" cy="137" r="0.9"/><circle cx="21" cy="189" r="1.1"/><circle cx="37" cy="112" r="1.1"/><circle cx="170" cy="33" r="1.4"/><circle cx="267" cy="176" r="1.1"/><circle cx="136" cy="95" r="0.9"/><circle cx="37" cy="158" r="0.7"/><circle cx="278" cy="146" r="1.4"/><circle cx="384" cy="177" r="0.7"/><circle cx="138" cy="120" r="1.1"/><circle cx="46" cy="89" r="1.4"/><circle cx="317" cy="91" r="0.9"/><circle cx="204" cy="43" r="1.1"/><circle cx="73" cy="189" r="0.9"/><circle cx="245" cy="101" r="1.1"/><circle cx="160" cy="198" r="1.1"/><circle cx="152" cy="89" r="0.7"/><circle cx="165" cy="46" r="0.7"/><circle cx="218" cy="143" r="1.1"/><circle cx="99" cy="44" r="1.4"/><circle cx="342" cy="38" r="1.4"/><circle cx="128" cy="48" r="1.1"/></g>'+
       '<circle cx="310" cy="110" r="26" fill="#fff1c8"/><circle cx="310" cy="110" r="70" fill="url(#csMg)"/>'+
@@ -2669,7 +2669,7 @@ var RvScene=(function(){
       '<linearGradient id="csS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2250"/><stop offset=".45" stop-color="#8a4a7a"/><stop offset=".6" stop-color="#e0805f"/><stop offset=".68" stop-color="#ffcf8a"/></linearGradient>'+
       '<radialGradient id="csMg"><stop offset="0" stop-color="#fff1c8" stop-opacity=".5"/><stop offset="1" stop-color="#fff1c8" stop-opacity="0"/></radialGradient>'),
     fg:'',
-    run:function(X){
+    run:function(X){FXRun(X,['star', 'ember', 'dust']);
       X.A(X.$('#csSt'),[{opacity:1},{opacity:.4}],{duration:2600,iterations:Infinity,direction:'alternate'});
       X.A(X.$('#csWn'),[{opacity:1},{opacity:.55}],{duration:1900,iterations:Infinity,direction:'alternate'});
       var fg=X.$('#csFg');fg.style.transformOrigin='195px 180px';X.A(fg,[{transform:'skewX(-3deg)'},{transform:'skewX(3deg)'}],{duration:1500,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});
@@ -2687,7 +2687,7 @@ var RvScene=(function(){
   /* ======================= 14) عربة بريد قديمة ======================= */
   SC.carriage={
     txt:'وصلت عربة البريد القديمة ووضعت لك رسالة بالصندوق… وصلتك رسالة مختومة 💌',
-    bg:svg(
+    bg:SVX(['ray', 'dust', 'petal'])(
       '<rect width="390" height="780" fill="url(#crS)"/>'+
       '<circle cx="80" cy="330" r="60" fill="url(#crSg)"/><circle cx="80" cy="330" r="26" fill="#fff0b8"/>'+
       '<g id="crC1" opacity="0.7"><g transform="translate(260 170) scale(1.20)"><ellipse cx="0" cy="0" rx="46" ry="16" fill="#ffd9b0"/><ellipse cx="-22" cy="-10" rx="26" ry="18" fill="#ffd9b0"/><ellipse cx="14" cy="-14" rx="30" ry="20" fill="#ffd9b0"/></g></g><g id="crC2" opacity="0.6"><g transform="translate(90 250) scale(1.00)"><ellipse cx="0" cy="0" rx="46" ry="16" fill="#ffd9b0"/><ellipse cx="-22" cy="-10" rx="26" ry="18" fill="#ffd9b0"/><ellipse cx="14" cy="-14" rx="30" ry="20" fill="#ffd9b0"/></g></g>'+
@@ -2712,7 +2712,7 @@ var RvScene=(function(){
       '<radialGradient id="crSg"><stop offset="0" stop-color="#fff0b8" stop-opacity=".7"/><stop offset="1" stop-color="#fff0b8" stop-opacity="0"/></radialGradient>'+
       '<radialGradient id="crBg"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>'),
     fg:'',
-    run:function(X){
+    run:function(X){FXRun(X,['ray', 'dust', 'petal']);
       loop(X,'#crC1','translateX(0px)','translateX(46px)',26000);loop(X,'#crC2','translateX(0px)','translateX(-36px)',32000);
       var fg=X.$('#crFg');fg.style.transformOrigin='361px 592px';fg.style.transform='rotate(90deg)';
       var w1=X.$('#crW1'),w2=X.$('#crW2'),C=X.$('#crCg'),bb=X.$('#crBob'),spin=[];
@@ -2737,9 +2737,50 @@ var RvScene=(function(){
   };
 
   /* ======================= 15) شجرة الرسائل ======================= */
+  /* ===== مكتبة جو حي مشتركة للمشاهد 15-22 (جسيمات وإضاءة داخل رسم المشهد نفسه) ===== */
+  var FXD='<radialGradient id="fxGl"><stop offset="0" stop-color="#fff6b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff6b0" stop-opacity="0"/></radialGradient><linearGradient id="fxRy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c0" stop-opacity=".5"/><stop offset="1" stop-color="#fff2c0" stop-opacity="0"/></linearGradient>';
+  function FX(kinds){
+    var s='',r=function(n){var x=Math.sin(n*12.9898+78.233)*43758.5453;return x-Math.floor(x)};
+    kinds.forEach(function(k,ki){
+      var N={ff:18,bub:24,dust:26,star:30,ember:18,steam:8,petal:16,shoot:3,ray:4}[k],g='',i;
+      for(i=0;i<N;i++){var x=r(i*3+ki)*390|0,y=r(i*5+ki+9)*780|0,z=r(i*7+ki+3);
+        if(k==='ff')g+='<g class="fxP"><circle cx="'+x+'" cy="'+y+'" r="9" fill="url(#fxGl)"/><circle cx="'+x+'" cy="'+y+'" r="1.8" fill="#fffbd0"/></g>';
+        else if(k==='bub')g+='<circle class="fxP" cx="'+x+'" cy="'+(500+z*280|0)+'" r="'+(2+z*6).toFixed(1)+'" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".55"/>';
+        else if(k==='dust')g+='<circle class="fxP" cx="'+x+'" cy="'+y+'" r="'+(.8+z*1.6).toFixed(1)+'" fill="#fff4d0"/>';
+        else if(k==='star')g+='<circle class="fxP" cx="'+x+'" cy="'+(y%520)+'" r="'+(.6+z*1.4).toFixed(1)+'" fill="#fff"/>';
+        else if(k==='ember')g+='<circle class="fxP" cx="'+x+'" cy="'+(600+z*180|0)+'" r="'+(1+z*1.8).toFixed(1)+'" fill="#ff9a3a"/>';
+        else if(k==='steam')g+='<circle class="fxP" cx="'+x+'" cy="'+(640+z*140|0)+'" r="'+(16+z*20|0)+'" fill="#fff" fill-opacity=".14"/>';
+        else if(k==='petal')g+='<ellipse class="fxP" cx="'+x+'" cy="-20" rx="5" ry="2.6" fill="'+['#ffc2d4','#fff0f4','#ffd8e4'][i%3]+'"/>';
+        else if(k==='shoot')g+='<path class="fxP" d="M'+x+' '+(y%300)+' l-46 -16" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0"/>';
+        else if(k==='ray')g+='<path class="fxP" d="M'+(i*95-20)+' -20 L'+(i*95+16)+' -20 L'+(i*95+130)+' 650 L'+(i*95-60)+' 650Z" fill="url(#fxRy)"/>';
+      }
+      s+='<g id="fx_'+k+'" style="pointer-events:none'+(k==='ray'?';mix-blend-mode:screen':'')+'">'+g+'</g>';
+    });
+    return s;
+  }
+  function FXRun(X,kinds){
+    kinds.forEach(function(k){
+      var G=X.$('#fx_'+k);if(!G)return;
+      G.querySelectorAll('.fxP').forEach(function(p,i){
+        var d=(i%2?-1:1)*(16+i%5*9),T=3800+i*310;p.style.transformBox='fill-box';p.style.transformOrigin='center';
+        if(k==='ff')X.A(p,[{transform:'translate(0,0)',opacity:.2},{transform:'translate('+d+'px,'+(-22-i%4*10)+'px)',opacity:1},{transform:'translate('+(-d)+'px,'+(12+i%3*8)+'px)',opacity:.2}],{duration:T+1500,iterations:Infinity,delay:-i*420,easing:'ease-in-out'});
+        else if(k==='bub')X.A(p,[{transform:'translate(0,0)',opacity:0},{opacity:.9,offset:.15},{transform:'translate('+d+'px,'+(-280-i%6*50)+'px)',opacity:0}],{duration:T+1800,iterations:Infinity,delay:-i*370,easing:'ease-in'});
+        else if(k==='dust')X.A(p,[{transform:'translate(0,0)',opacity:.15},{transform:'translate('+d+'px,-34px)',opacity:.9},{transform:'translate('+(-d)+'px,-70px)',opacity:.15}],{duration:T+3000,iterations:Infinity,delay:-i*500,easing:'ease-in-out'});
+        else if(k==='star')X.A(p,[{opacity:.25,transform:'scale(.7)'},{opacity:1,transform:'scale(1.3)'}],{duration:1400+i*120,iterations:Infinity,direction:'alternate',delay:-i*260});
+        else if(k==='ember')X.A(p,[{transform:'translate(0,0) scale(1)',opacity:0},{opacity:1,offset:.2},{transform:'translate('+d+'px,-260px) scale(.3)',opacity:0}],{duration:T,iterations:Infinity,delay:-i*350,easing:'ease-out'});
+        else if(k==='steam')X.A(p,[{transform:'translate(0,0) scale(.6)',opacity:0},{opacity:1,offset:.25},{transform:'translate('+d+'px,-190px) scale(2.3)',opacity:0}],{duration:T+2500,iterations:Infinity,delay:-i*900,easing:'ease-out'});
+        else if(k==='petal')X.A(p,[{transform:'translate(0,0) rotate(0deg)',opacity:0},{opacity:1,offset:.1},{transform:'translate('+(d*4)+'px,820px) rotate(540deg)',opacity:.9}],{duration:T+3500,iterations:Infinity,delay:-i*520,easing:'ease-in-out'});
+        else if(k==='shoot')X.A(p,[{opacity:0,transform:'translate(0,0)',offset:0},{opacity:1,offset:.03},{opacity:0,transform:'translate(230px,80px)',offset:.1},{opacity:0,transform:'translate(230px,80px)',offset:1}],{duration:7000+i*2600,iterations:Infinity,delay:i*1900});
+        else if(k==='ray')X.A(p,[{opacity:.25,transform:'translateX(-16px)'},{opacity:1,transform:'translateX(16px)'}],{duration:4500+i*900,iterations:Infinity,direction:'alternate',delay:-i*800,easing:'ease-in-out'});
+      });
+    });
+  }
+
+  function SVX(k){return function(i,d){return svg(i+FX(k),(d||'')+FXD)}}
+
   SC.tree={
     txt:'سقط لك ظرف من الشجرة العتيقة بين الفوانيس… وصلتك رسالة مختومة 💌',
-    bg:svg(
+    bg:SVX(['ray', 'ff', 'petal'])(
       '<rect width="390" height="780" fill="url(#ttS)"/>'+
       '<g id="ttSt" fill="#fff6dc"><circle cx="298" cy="91" r="0.9"/><circle cx="147" cy="251" r="0.9"/><circle cx="339" cy="263" r="1.1"/><circle cx="357" cy="276" r="1.4"/><circle cx="233" cy="150" r="0.7"/><circle cx="160" cy="217" r="1.1"/><circle cx="271" cy="260" r="0.7"/><circle cx="317" cy="224" r="1.1"/><circle cx="169" cy="131" r="0.7"/><circle cx="34" cy="169" r="1.1"/><circle cx="115" cy="39" r="1.1"/><circle cx="69" cy="170" r="0.9"/><circle cx="268" cy="145" r="1.1"/><circle cx="9" cy="187" r="1.1"/><circle cx="290" cy="207" r="1.4"/><circle cx="100" cy="62" r="0.7"/><circle cx="192" cy="69" r="0.7"/><circle cx="82" cy="53" r="0.7"/><circle cx="168" cy="7" r="0.7"/><circle cx="215" cy="147" r="1.1"/><circle cx="109" cy="104" r="1.4"/><circle cx="240" cy="248" r="1.1"/><circle cx="307" cy="238" r="1.1"/><circle cx="254" cy="41" r="0.7"/><circle cx="252" cy="200" r="1.4"/><circle cx="191" cy="62" r="0.9"/><circle cx="13" cy="233" r="1.1"/><circle cx="365" cy="89" r="1.4"/><circle cx="379" cy="253" r="0.7"/><circle cx="359" cy="50" r="1.1"/><circle cx="242" cy="149" r="1.4"/><circle cx="265" cy="214" r="1.1"/><circle cx="247" cy="252" r="1.4"/><circle cx="16" cy="209" r="1.1"/><circle cx="172" cy="91" r="0.7"/><circle cx="100" cy="169" r="1.1"/><circle cx="325" cy="94" r="1.1"/><circle cx="225" cy="228" r="1.1"/><circle cx="336" cy="194" r="0.7"/><circle cx="326" cy="12" r="0.9"/><circle cx="252" cy="53" r="1.1"/><circle cx="304" cy="46" r="0.7"/><circle cx="107" cy="102" r="0.9"/><circle cx="317" cy="42" r="0.7"/><circle cx="354" cy="11" r="1.4"/><circle cx="276" cy="196" r="0.7"/><circle cx="85" cy="217" r="0.7"/><circle cx="51" cy="76" r="1.4"/><circle cx="26" cy="16" r="0.9"/><circle cx="290" cy="122" r="0.7"/><circle cx="177" cy="193" r="0.7"/><circle cx="261" cy="164" r="0.7"/><circle cx="349" cy="14" r="0.7"/><circle cx="260" cy="154" r="1.1"/><circle cx="173" cy="274" r="0.9"/><circle cx="374" cy="176" r="0.7"/><circle cx="179" cy="204" r="1.4"/><circle cx="236" cy="144" r="0.9"/><circle cx="48" cy="276" r="0.9"/><circle cx="71" cy="138" r="0.7"/></g>'+
       '<circle cx="320" cy="90" r="24" fill="#f4ecd0"/><circle cx="320" cy="90" r="80" fill="url(#ttMg)"/>'+
@@ -2764,7 +2805,7 @@ var RvScene=(function(){
       '<radialGradient id="ttMg"><stop offset="0" stop-color="#f4ecd0" stop-opacity=".45"/><stop offset="1" stop-color="#f4ecd0" stop-opacity="0"/></radialGradient>'+
       '<radialGradient id="ttLg"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>'),
     fg:'',
-    run:function(X){
+    run:function(X){FXRun(X,['ray', 'ff', 'petal']);
       X.A(X.$('#ttSt'),[{opacity:1},{opacity:.4}],{duration:2600,iterations:Infinity,direction:'alternate'});
       loop(X,'#ttSw','translateX(-3px)','translateX(3px)',2600);
       X.A(X.$('#ttFf'),[{transform:'translate(0px,0px)'},{transform:'translate(30px,-26px)'}],{duration:5200,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});
@@ -2785,7 +2826,7 @@ var RvScene=(function(){
   /* ======================= 16) حوت ======================= */
   SC.whale={
     txt:'ظهر حوت من أعماق البحر ونفخ لك فقاعة فيها رسالة… وصلتك رسالة مختومة 💌',
-    bg:svg(
+    bg:SVX(['ray', 'bub', 'dust'])(
       '<rect width="390" height="780" fill="url(#whS)"/>'+
       '<circle cx="290" cy="230" r="100" fill="url(#whSg)"/><circle cx="290" cy="230" r="30" fill="#fff0c8"/>'+
       '<g id="whC1" opacity="0.8"><g transform="translate(90 150) scale(1.20)"><ellipse cx="0" cy="0" rx="46" ry="16" fill="#ffe3e0"/><ellipse cx="-22" cy="-10" rx="26" ry="18" fill="#ffe3e0"/><ellipse cx="14" cy="-14" rx="30" ry="20" fill="#ffe3e0"/></g></g><g id="whC2" opacity="0.7"><g transform="translate(310 110) scale(0.90)"><ellipse cx="0" cy="0" rx="46" ry="16" fill="#ffe3e0"/><ellipse cx="-22" cy="-10" rx="26" ry="18" fill="#ffe3e0"/><ellipse cx="14" cy="-14" rx="30" ry="20" fill="#ffe3e0"/></g></g>'+
@@ -2804,7 +2845,7 @@ var RvScene=(function(){
       '<radialGradient id="whSg"><stop offset="0" stop-color="#fff0c8" stop-opacity=".7"/><stop offset="1" stop-color="#fff0c8" stop-opacity="0"/></radialGradient>'+
       '<linearGradient id="whW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc0e0"/><stop offset=".3" stop-color="#2a7ca8"/><stop offset="1" stop-color="#0c2c52"/></linearGradient>'),
     fg:'',
-    run:function(X){
+    run:function(X){FXRun(X,['ray', 'bub', 'dust']);
       function drift(id,px,ms){X.A(X.$(id),[{transform:'translateX(0px)'},{transform:'translateX(-'+px+'px)'}],{duration:ms,iterations:Infinity,easing:'linear'})}
       drift('#whW1',390,17000);drift('#whW2',390,12500);drift('#whW3',390,9000);drift('#whW4',390,7000);
       loop(X,'#whC1','translateX(0px)','translateX(40px)',26000);loop(X,'#whC2','translateX(0px)','translateX(-34px)',30000);
@@ -2833,7 +2874,7 @@ var RvScene=(function(){
   /* ======================= 17) أنبوب هوائي قديم ======================= */
   SC.pipe={
     txt:'انطلقت كبسولة نحاسية عبر الأنابيب القديمة وحطت عندك… وصلتك رسالة مختومة 💌',
-    bg:svg(
+    bg:SVX(['steam', 'ember', 'dust'])(
       '<rect width="390" height="780" fill="#7a3f2c"/>'+
       '<g opacity=".75"><path d="M0 20 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 46 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 72 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 98 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 124 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 150 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 176 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 202 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 228 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 254 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 280 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 306 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 332 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 358 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 384 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 410 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 436 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 462 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 488 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 514 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 540 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 566 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 592 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 618 H390" stroke="#4a2418" stroke-width="2"/><path d="M0 20 v26" stroke="#4a2418" stroke-width="2"/><path d="M52 20 v26" stroke="#4a2418" stroke-width="2"/><path d="M104 20 v26" stroke="#4a2418" stroke-width="2"/><path d="M156 20 v26" stroke="#4a2418" stroke-width="2"/><path d="M208 20 v26" stroke="#4a2418" stroke-width="2"/><path d="M260 20 v26" stroke="#4a2418" stroke-width="2"/><path d="M312 20 v26" stroke="#4a2418" stroke-width="2"/><path d="M364 20 v26" stroke="#4a2418" stroke-width="2"/><path d="M416 20 v26" stroke="#4a2418" stroke-width="2"/><path d="M26 46 v26" stroke="#4a2418" stroke-width="2"/><path d="M78 46 v26" stroke="#4a2418" stroke-width="2"/><path d="M130 46 v26" stroke="#4a2418" stroke-width="2"/><path d="M182 46 v26" stroke="#4a2418" stroke-width="2"/><path d="M234 46 v26" stroke="#4a2418" stroke-width="2"/><path d="M286 46 v26" stroke="#4a2418" stroke-width="2"/><path d="M338 46 v26" stroke="#4a2418" stroke-width="2"/><path d="M390 46 v26" stroke="#4a2418" stroke-width="2"/><path d="M442 46 v26" stroke="#4a2418" stroke-width="2"/><path d="M0 72 v26" stroke="#4a2418" stroke-width="2"/><path d="M52 72 v26" stroke="#4a2418" stroke-width="2"/><path d="M104 72 v26" stroke="#4a2418" stroke-width="2"/><path d="M156 72 v26" stroke="#4a2418" stroke-width="2"/><path d="M208 72 v26" stroke="#4a2418" stroke-width="2"/><path d="M260 72 v26" stroke="#4a2418" stroke-width="2"/><path d="M312 72 v26" stroke="#4a2418" stroke-width="2"/><path d="M364 72 v26" stroke="#4a2418" stroke-width="2"/><path d="M416 72 v26" stroke="#4a2418" stroke-width="2"/><path d="M26 98 v26" stroke="#4a2418" stroke-width="2"/><path d="M78 98 v26" stroke="#4a2418" stroke-width="2"/><path d="M130 98 v26" stroke="#4a2418" stroke-width="2"/><path d="M182 98 v26" stroke="#4a2418" stroke-width="2"/><path d="M234 98 v26" stroke="#4a2418" stroke-width="2"/><path d="M286 98 v26" stroke="#4a2418" stroke-width="2"/><path d="M338 98 v26" stroke="#4a2418" stroke-width="2"/><path d="M390 98 v26" stroke="#4a2418" stroke-width="2"/><path d="M442 98 v26" stroke="#4a2418" stroke-width="2"/><path d="M0 124 v26" stroke="#4a2418" stroke-width="2"/><path d="M52 124 v26" stroke="#4a2418" stroke-width="2"/><path d="M104 124 v26" stroke="#4a2418" stroke-width="2"/><path d="M156 124 v26" stroke="#4a2418" stroke-width="2"/><path d="M208 124 v26" stroke="#4a2418" stroke-width="2"/><path d="M260 124 v26" stroke="#4a2418" stroke-width="2"/><path d="M312 124 v26" stroke="#4a2418" stroke-width="2"/><path d="M364 124 v26" stroke="#4a2418" stroke-width="2"/><path d="M416 124 v26" stroke="#4a2418" stroke-width="2"/><path d="M26 150 v26" stroke="#4a2418" stroke-width="2"/><path d="M78 150 v26" stroke="#4a2418" stroke-width="2"/><path d="M130 150 v26" stroke="#4a2418" stroke-width="2"/><path d="M182 150 v26" stroke="#4a2418" stroke-width="2"/><path d="M234 150 v26" stroke="#4a2418" stroke-width="2"/><path d="M286 150 v26" stroke="#4a2418" stroke-width="2"/><path d="M338 150 v26" stroke="#4a2418" stroke-width="2"/><path d="M390 150 v26" stroke="#4a2418" stroke-width="2"/><path d="M442 150 v26" stroke="#4a2418" stroke-width="2"/><path d="M0 176 v26" stroke="#4a2418" stroke-width="2"/><path d="M52 176 v26" stroke="#4a2418" stroke-width="2"/><path d="M104 176 v26" stroke="#4a2418" stroke-width="2"/><path d="M156 176 v26" stroke="#4a2418" stroke-width="2"/><path d="M208 176 v26" stroke="#4a2418" stroke-width="2"/><path d="M260 176 v26" stroke="#4a2418" stroke-width="2"/><path d="M312 176 v26" stroke="#4a2418" stroke-width="2"/><path d="M364 176 v26" stroke="#4a2418" stroke-width="2"/><path d="M416 176 v26" stroke="#4a2418" stroke-width="2"/><path d="M26 202 v26" stroke="#4a2418" stroke-width="2"/><path d="M78 202 v26" stroke="#4a2418" stroke-width="2"/><path d="M130 202 v26" stroke="#4a2418" stroke-width="2"/><path d="M182 202 v26" stroke="#4a2418" stroke-width="2"/><path d="M234 202 v26" stroke="#4a2418" stroke-width="2"/><path d="M286 202 v26" stroke="#4a2418" stroke-width="2"/><path d="M338 202 v26" stroke="#4a2418" stroke-width="2"/><path d="M390 202 v26" stroke="#4a2418" stroke-width="2"/><path d="M442 202 v26" stroke="#4a2418" stroke-width="2"/><path d="M0 228 v26" stroke="#4a2418" stroke-width="2"/><path d="M52 228 v26" stroke="#4a2418" stroke-width="2"/><path d="M104 228 v26" stroke="#4a2418" stroke-width="2"/><path d="M156 228 v26" stroke="#4a2418" stroke-width="2"/><path d="M208 228 v26" stroke="#4a2418" stroke-width="2"/><path d="M260 228 v26" stroke="#4a2418" stroke-width="2"/><path d="M312 228 v26" stroke="#4a2418" stroke-width="2"/><path d="M364 228 v26" stroke="#4a2418" stroke-width="2"/><path d="M416 228 v26" stroke="#4a2418" stroke-width="2"/><path d="M26 254 v26" stroke="#4a2418" stroke-width="2"/><path d="M78 254 v26" stroke="#4a2418" stroke-width="2"/><path d="M130 254 v26" stroke="#4a2418" stroke-width="2"/><path d="M182 254 v26" stroke="#4a2418" stroke-width="2"/><path d="M234 254 v26" stroke="#4a2418" stroke-width="2"/><path d="M286 254 v26" stroke="#4a2418" stroke-width="2"/><path d="M338 254 v26" stroke="#4a2418" stroke-width="2"/><path d="M390 254 v26" stroke="#4a2418" stroke-width="2"/><path d="M442 254 v26" stroke="#4a2418" stroke-width="2"/><path d="M0 280 v26" stroke="#4a2418" stroke-width="2"/><path d="M52 280 v26" stroke="#4a2418" stroke-width="2"/><path d="M104 280 v26" stroke="#4a2418" stroke-width="2"/><path d="M156 280 v26" stroke="#4a2418" stroke-width="2"/><path d="M208 280 v26" stroke="#4a2418" stroke-width="2"/><path d="M260 280 v26" stroke="#4a2418" stroke-width="2"/><path d="M312 280 v26" stroke="#4a2418" stroke-width="2"/><path d="M364 280 v26" stroke="#4a2418" stroke-width="2"/><path d="M416 280 v26" stroke="#4a2418" stroke-width="2"/><path d="M26 306 v26" stroke="#4a2418" stroke-width="2"/><path d="M78 306 v26" stroke="#4a2418" stroke-width="2"/><path d="M130 306 v26" stroke="#4a2418" stroke-width="2"/><path d="M182 306 v26" stroke="#4a2418" stroke-width="2"/><path d="M234 306 v26" stroke="#4a2418" stroke-width="2"/><path d="M286 306 v26" stroke="#4a2418" stroke-width="2"/><path d="M338 306 v26" stroke="#4a2418" stroke-width="2"/><path d="M390 306 v26" stroke="#4a2418" stroke-width="2"/><path d="M442 306 v26" stroke="#4a2418" stroke-width="2"/><path d="M0 332 v26" stroke="#4a2418" stroke-width="2"/><path d="M52 332 v26" stroke="#4a2418" stroke-width="2"/><path d="M104 332 v26" stroke="#4a2418" stroke-width="2"/><path d="M156 332 v26" stroke="#4a2418" stroke-width="2"/><path d="M208 332 v26" stroke="#4a2418" stroke-width="2"/><path d="M260 332 v26" stroke="#4a2418" stroke-width="2"/><path d="M312 332 v26" stroke="#4a2418" stroke-width="2"/><path d="M364 332 v26" stroke="#4a2418" stroke-width="2"/><path d="M416 332 v26" stroke="#4a2418" stroke-width="2"/><path d="M26 358 v26" stroke="#4a2418" stroke-width="2"/><path d="M78 358 v26" stroke="#4a2418" stroke-width="2"/><path d="M130 358 v26" stroke="#4a2418" stroke-width="2"/><path d="M182 358 v26" stroke="#4a2418" stroke-width="2"/><path d="M234 358 v26" stroke="#4a2418" stroke-width="2"/><path d="M286 358 v26" stroke="#4a2418" stroke-width="2"/><path d="M338 358 v26" stroke="#4a2418" stroke-width="2"/><path d="M390 358 v26" stroke="#4a2418" stroke-width="2"/><path d="M442 358 v26" stroke="#4a2418" stroke-width="2"/><path d="M0 384 v26" stroke="#4a2418" stroke-width="2"/><path d="M52 384 v26" stroke="#4a2418" stroke-width="2"/><path d="M104 384 v26" stroke="#4a2418" stroke-width="2"/><path d="M156 384 v26" stroke="#4a2418" stroke-width="2"/><path d="M208 384 v26" stroke="#4a2418" stroke-width="2"/><path d="M260 384 v26" stroke="#4a2418" stroke-width="2"/><path d="M312 384 v26" stroke="#4a2418" stroke-width="2"/><path d="M364 384 v26" stroke="#4a2418" stroke-width="2"/><path d="M416 384 v26" stroke="#4a2418" stroke-width="2"/><path d="M26 410 v26" stroke="#4a2418" stroke-width="2"/><path d="M78 410 v26" stroke="#4a2418" stroke-width="2"/><path d="M130 410 v26" stroke="#4a2418" stroke-width="2"/><path d="M182 410 v26" stroke="#4a2418" stroke-width="2"/><path d="M234 410 v26" stroke="#4a2418" stroke-width="2"/><path d="M286 410 v26" stroke="#4a2418" stroke-width="2"/><path d="M338 410 v26" stroke="#4a2418" stroke-width="2"/><path d="M390 410 v26" stroke="#4a2418" stroke-width="2"/><path d="M442 410 v26" stroke="#4a2418" stroke-width="2"/><path d="M0 436 v26" stroke="#4a2418" stroke-width="2"/><path d="M52 436 v26" stroke="#4a2418" stroke-width="2"/><path d="M104 436 v26" stroke="#4a2418" stroke-width="2"/><path d="M156 436 v26" stroke="#4a2418" stroke-width="2"/><path d="M208 436 v26" stroke="#4a2418" stroke-width="2"/><path d="M260 436 v26" stroke="#4a2418" stroke-width="2"/><path d="M312 436 v26" stroke="#4a2418" stroke-width="2"/><path d="M364 436 v26" stroke="#4a2418" stroke-width="2"/><path d="M416 436 v26" stroke="#4a2418" stroke-width="2"/><path d="M26 462 v26" stroke="#4a2418" stroke-width="2"/><path d="M78 462 v26" stroke="#4a2418" stroke-width="2"/><path d="M130 462 v26" stroke="#4a2418" stroke-width="2"/><path d="M182 462 v26" stroke="#4a2418" stroke-width="2"/><path d="M234 462 v26" stroke="#4a2418" stroke-width="2"/><path d="M286 462 v26" stroke="#4a2418" stroke-width="2"/><path d="M338 462 v26" stroke="#4a2418" stroke-width="2"/><path d="M390 462 v26" stroke="#4a2418" stroke-width="2"/><path d="M442 462 v26" stroke="#4a2418" stroke-width="2"/><path d="M0 488 v26" stroke="#4a2418" stroke-width="2"/><path d="M52 488 v26" stroke="#4a2418" stroke-width="2"/><path d="M104 488 v26" stroke="#4a2418" stroke-width="2"/><path d="M156 488 v26" stroke="#4a2418" stroke-width="2"/><path d="M208 488 v26" stroke="#4a2418" stroke-width="2"/><path d="M260 488 v26" stroke="#4a2418" stroke-width="2"/><path d="M312 488 v26" stroke="#4a2418" stroke-width="2"/><path d="M364 488 v26" stroke="#4a2418" stroke-width="2"/><path d="M416 488 v26" stroke="#4a2418" stroke-width="2"/><path d="M26 514 v26" stroke="#4a2418" stroke-width="2"/><path d="M78 514 v26" stroke="#4a2418" stroke-width="2"/><path d="M130 514 v26" stroke="#4a2418" stroke-width="2"/><path d="M182 514 v26" stroke="#4a2418" stroke-width="2"/><path d="M234 514 v26" stroke="#4a2418" stroke-width="2"/><path d="M286 514 v26" stroke="#4a2418" stroke-width="2"/><path d="M338 514 v26" stroke="#4a2418" stroke-width="2"/><path d="M390 514 v26" stroke="#4a2418" stroke-width="2"/><path d="M442 514 v26" stroke="#4a2418" stroke-width="2"/><path d="M0 540 v26" stroke="#4a2418" stroke-width="2"/><path d="M52 540 v26" stroke="#4a2418" stroke-width="2"/><path d="M104 540 v26" stroke="#4a2418" stroke-width="2"/><path d="M156 540 v26" stroke="#4a2418" stroke-width="2"/><path d="M208 540 v26" stroke="#4a2418" stroke-width="2"/><path d="M260 540 v26" stroke="#4a2418" stroke-width="2"/><path d="M312 540 v26" stroke="#4a2418" stroke-width="2"/><path d="M364 540 v26" stroke="#4a2418" stroke-width="2"/><path d="M416 540 v26" stroke="#4a2418" stroke-width="2"/><path d="M26 566 v26" stroke="#4a2418" stroke-width="2"/><path d="M78 566 v26" stroke="#4a2418" stroke-width="2"/><path d="M130 566 v26" stroke="#4a2418" stroke-width="2"/><path d="M182 566 v26" stroke="#4a2418" stroke-width="2"/><path d="M234 566 v26" stroke="#4a2418" stroke-width="2"/><path d="M286 566 v26" stroke="#4a2418" stroke-width="2"/><path d="M338 566 v26" stroke="#4a2418" stroke-width="2"/><path d="M390 566 v26" stroke="#4a2418" stroke-width="2"/><path d="M442 566 v26" stroke="#4a2418" stroke-width="2"/><path d="M0 592 v26" stroke="#4a2418" stroke-width="2"/><path d="M52 592 v26" stroke="#4a2418" stroke-width="2"/><path d="M104 592 v26" stroke="#4a2418" stroke-width="2"/><path d="M156 592 v26" stroke="#4a2418" stroke-width="2"/><path d="M208 592 v26" stroke="#4a2418" stroke-width="2"/><path d="M260 592 v26" stroke="#4a2418" stroke-width="2"/><path d="M312 592 v26" stroke="#4a2418" stroke-width="2"/><path d="M364 592 v26" stroke="#4a2418" stroke-width="2"/><path d="M416 592 v26" stroke="#4a2418" stroke-width="2"/><path d="M26 618 v26" stroke="#4a2418" stroke-width="2"/><path d="M78 618 v26" stroke="#4a2418" stroke-width="2"/><path d="M130 618 v26" stroke="#4a2418" stroke-width="2"/><path d="M182 618 v26" stroke="#4a2418" stroke-width="2"/><path d="M234 618 v26" stroke="#4a2418" stroke-width="2"/><path d="M286 618 v26" stroke="#4a2418" stroke-width="2"/><path d="M338 618 v26" stroke="#4a2418" stroke-width="2"/><path d="M390 618 v26" stroke="#4a2418" stroke-width="2"/><path d="M442 618 v26" stroke="#4a2418" stroke-width="2"/></g>'+
       '<rect width="390" height="640" fill="url(#ppV)"/>'+
@@ -2850,7 +2891,7 @@ var RvScene=(function(){
       '<linearGradient id="ppF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2e1a"/><stop offset="1" stop-color="#2a180c"/></linearGradient>'+
       '<radialGradient id="ppGg"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>'),
     fg:'',
-    run:function(X){
+    run:function(X){FXRun(X,['steam', 'ember', 'dust']);
       var nd=X.$('#ppNd');nd.style.transformOrigin='90px 250px';X.A(nd,[{transform:'rotate(-50deg)'},{transform:'rotate(60deg)'}],{duration:1800,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});
       var st=X.$('#ppSt');X.A(st,[{opacity:0,transform:'translateY(0px)'},{opacity:.8,transform:'translateY(-18px)'},{opacity:0,transform:'translateY(-40px)'}],{duration:2200,iterations:Infinity,easing:'ease-out'});
       X.S('steam',300);X.S('steam',2500);X.S('clank',1200);
@@ -2870,7 +2911,7 @@ var RvScene=(function(){
   /* ======================= 18) قطة تتسلل ======================= */
   SC.cat={
     txt:'تسللت قطة من النافذة وتركت لك رسالة عند قدميك… وصلتك رسالة مختومة 💌',
-    bg:svg(
+    bg:SVX(['star', 'ff', 'dust'])(
       '<rect width="390" height="780" fill="url(#ctW)"/>'+
       '<path d="M0 640 H390 V780 H0Z" fill="url(#ctF)"/><path d="M0 690 H390 M0 736 H390" stroke="rgba(0,0,0,.28)" stroke-width="2"/>'+
       '<path d="M110 540 V260 Q110 170 195 170 Q280 170 280 260 V540Z" fill="#3a2a22"/><path d="M122 528 V262 Q122 184 195 184 Q268 184 268 262 V528Z" fill="url(#ctN)"/>'+
@@ -2893,7 +2934,7 @@ var RvScene=(function(){
       '<linearGradient id="ctN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1230"/><stop offset="1" stop-color="#2a3a6a"/></linearGradient>'+
       '<radialGradient id="ctMg"><stop offset="0" stop-color="#cfd8ff" stop-opacity=".5"/><stop offset="1" stop-color="#cfd8ff" stop-opacity="0"/></radialGradient>'),
     fg:'',
-    run:function(X){
+    run:function(X){FXRun(X,['star', 'ff', 'dust']);
       X.A(X.$('#ctSt'),[{opacity:1},{opacity:.4}],{duration:2400,iterations:Infinity,direction:'alternate'});
       var tl=X.$('#ctTl'),C=X.$('#ctCt'),bb=X.$('#ctBob');tl.style.transformOrigin='32px 6px';
       X.A(tl,[{transform:'rotate(-14deg)'},{transform:'rotate(14deg)'}],{duration:1200,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});
@@ -3020,8 +3061,12 @@ var RvScene=(function(){
 
   /* ======================= 21) بريد جوي بالمظلة ======================= */
   SC.airmail=(function(){
-    var i,n=0,rd=function(k){var x=Math.sin(k*83.1+6.7)*43758.5453;return x-Math.floor(x)},bl='',fb='',ry='',x=-6,pc=['#6f86b0','#8aa0c4','#a9b6cf','#7a8aaa','#c9b8a0'];
+    var ws='',gl='',i,n=0,rd=function(k){var x=Math.sin(k*83.1+6.7)*43758.5453;return x-Math.floor(x)},bl='',fb='',ry='',x=-6,pc=['#6f86b0','#8aa0c4','#a9b6cf','#7a8aaa','#c9b8a0'];
     for(i=0;i<14;i++)fb+='<rect x="'+(i*30-8)+'" y="'+(560-rd(i+500)*80|0)+'" width="'+(24+rd(i+520)*14|0)+'" height="120" fill="#b4cbe6" opacity=".5"/>';
+    for(i=0;i<12;i++){var wy=(40+rd(i+800)*520)|0,wx=(rd(i+830)*390)|0,wl=(40+rd(i+860)*90)|0;ws+='<path d="M'+wx+' '+wy+' h'+wl+'" />'}
+    ws='<g id="amWs" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".5">'+ws+'</g><g style="mix-blend-mode:screen"><circle cx="120" cy="190" r="14" fill="#ffe9a0" opacity=".18"/><circle cx="175" cy="240" r="9" fill="#ffd0a0" opacity=".2"/><circle cx="235" cy="300" r="20" fill="#fff0c0" opacity=".12"/><circle cx="300" cy="360" r="11" fill="#ffc8a0" opacity=".16"/></g>';
+    for(i=0;i<28;i++)gl+='<path class="amGt" transform="translate('+(rd(i+700)*390|0)+' '+(380+rd(i+730)*250|0)+')" d="M0 -5 L1.2 -1.2 L5 0 L1.2 1.2 L0 5 L-1.2 1.2 L-5 0 L-1.2 -1.2Z" fill="#fff" opacity="0"/>';
+    gl='<rect y="520" width="390" height="130" fill="url(#amHz)"/><g id="amGl">'+gl+'</g>';
     while(x<394){var w=26+rd(n++)*34|0,h=100+rd(n++)*150|0,c=pc[rd(n++)*5|0],y=640-h;
       if(x>238&&x<290){x+=w;continue}
       bl+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#amWp)"/><rect x="'+x+'" y="'+y+'" width="3" height="'+h+'" fill="#fff" opacity=".18"/>';
@@ -3031,9 +3076,9 @@ var RvScene=(function(){
     function cl(id,x,y,s,o){return '<g id="'+id+'" opacity="'+o+'"><g transform="translate('+x+' '+y+') scale('+s+')"><ellipse cx="0" cy="10" rx="50" ry="8" fill="#d6e4f6"/><ellipse cx="0" cy="0" rx="46" ry="16" fill="#fff"/><ellipse cx="-22" cy="-10" rx="26" ry="18" fill="#fff"/><ellipse cx="14" cy="-14" rx="30" ry="20" fill="#fff"/></g></g>'}
     function car(id,y,c){return '<g id="'+id+'"><g transform="translate(0 '+y+')"><ellipse cx="30" cy="22" rx="32" ry="4" fill="#000" opacity=".25"/><rect x="0" y="4" width="60" height="16" rx="6" fill="'+c+'"/><path d="M10 4 L18 -6 H40 L50 4Z" fill="'+c+'"/><path d="M14 4 L20 -3 H29 V4Z M32 4 V-3 H39 L45 4Z" fill="#cfe6ff"/><circle cx="14" cy="20" r="6" fill="#222"/><circle cx="46" cy="20" r="6" fill="#222"/><circle cx="14" cy="20" r="2.4" fill="#aaa"/><circle cx="46" cy="20" r="2.4" fill="#aaa"/></g></g>'}
     var inner='<rect width="390" height="780" fill="url(#amS)"/><circle cx="70" cy="140" r="110" fill="url(#amSg)"/><g id="amRy">'+ry+'</g><circle cx="70" cy="140" r="26" fill="#fff6c8"/>'+
-      cl('amC1',250,300,1.4,.85)+cl('amC2',90,410,1.1,.8)+cl('amC3',320,520,1.2,.75)+
+      cl('amC1',250,300,1.4,.85)+cl('amC2',90,410,1.1,.8)+cl('amC3',320,520,1.2,.75)+ws+
       '<g id="amBr" fill="none" stroke="#3a4a6a" stroke-width="1.6" stroke-linecap="round"><path d="M360 90 q5 -6 10 0 q5 -6 10 0"/><path d="M330 108 q4 -5 8 0 q4 -5 8 0"/><path d="M372 120 q3 -4 6 0 q3 -4 6 0"/></g>'+
-      '<g>'+fb+'</g><g>'+bl+'</g>'+
+      '<g>'+fb+'</g><g>'+bl+'</g>'+gl+
       '<rect x="258" y="330" width="22" height="310" fill="#8a9cc0"/><rect x="258" y="330" width="22" height="310" fill="url(#amWp)"/><path d="M262 330 L269 290 L276 330Z" fill="#6a7a9a"/><path d="M269 290 V258" stroke="#44506a" stroke-width="2.4"/><circle id="amBc" cx="269" cy="256" r="4" fill="#ff4a3a"/><circle cx="269" cy="256" r="12" fill="#ff4a3a" opacity=".25"/>'+
       '<rect y="640" width="390" height="140" fill="url(#amR)"/><rect y="640" width="390" height="14" fill="#b8b2a4"/><rect y="652" width="390" height="3" fill="#8a847a"/><path d="M0 714 H390" stroke="#f3e6a8" stroke-width="3" stroke-dasharray="26 20"/>'+
       '<g><rect x="19" y="610" width="5" height="32" fill="#5a3a22"/><circle cx="21" cy="602" r="16" fill="#3a8a4a"/><circle cx="16" cy="598" r="9" fill="#5aae62" opacity=".6"/><rect x="119" y="610" width="5" height="32" fill="#5a3a22"/><circle cx="121" cy="602" r="16" fill="#3a8a4a"/></g>'+
@@ -3050,7 +3095,7 @@ var RvScene=(function(){
       '<circle cx="-30" cy="22" r="9" fill="#2a2a3a"/><circle cx="26" cy="26" r="9" fill="#2a2a3a"/><circle cx="-30" cy="22" r="3" fill="#aaa"/><circle cx="26" cy="26" r="3" fill="#aaa"/>'+
       '</g></g>'+
       '<g id="amPc" opacity="0"><g id="amPw"><g id="amCn"><path d="M-60 0 Q0 -86 60 0Z" fill="#fff" stroke="#c9d3e3" stroke-width="2"/><path d="M-60 0 Q-48 -52 -30 -66 Q-34 -30 -22 0Z" fill="#e04b3a"/><path d="M-6 0 Q-4 -50 0 -78 Q4 -50 6 0Z" fill="#e04b3a"/><path d="M60 0 Q48 -52 30 -66 Q34 -30 22 0Z" fill="#e04b3a"/><path d="M-50 -30 Q0 -66 50 -30" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><path d="M-60 0 Q-30 8 0 0 Q30 8 60 0" fill="none" stroke="#c9d3e3" stroke-width="2"/></g><path d="M-60 0 L-6 72 M-20 0 L-3 72 M20 0 L3 72 M60 0 L6 72" stroke="#6a5a4a" stroke-width="1.4"/><circle cx="0" cy="74" r="3.4" fill="#c9a24a"/></g></g>';
-    var defs='<linearGradient id="amS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa8ee"/><stop offset=".6" stop-color="#bfe6ff"/><stop offset=".85" stop-color="#ffeccb"/></linearGradient><radialGradient id="amSg"><stop offset="0" stop-color="#fff6c8" stop-opacity=".8"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient><linearGradient id="amR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5a6a"/><stop offset="1" stop-color="#3a3a46"/></linearGradient><pattern id="amWp" width="12" height="16" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="6" height="8" fill="#e6f4ff" opacity=".55"/><rect x="3" y="4" width="6" height="3" fill="#fff" opacity=".4"/></pattern><linearGradient id="amFu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f06a58"/><stop offset=".6" stop-color="#e04b3a"/><stop offset="1" stop-color="#a82a22"/></linearGradient><linearGradient id="amTg" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>';
+    var defs='<linearGradient id="amHz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient><linearGradient id="amS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa8ee"/><stop offset=".6" stop-color="#bfe6ff"/><stop offset=".85" stop-color="#ffeccb"/></linearGradient><radialGradient id="amSg"><stop offset="0" stop-color="#fff6c8" stop-opacity=".8"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient><linearGradient id="amR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5a6a"/><stop offset="1" stop-color="#3a3a46"/></linearGradient><pattern id="amWp" width="12" height="16" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="6" height="8" fill="#e6f4ff" opacity=".55"/><rect x="3" y="4" width="6" height="3" fill="#fff" opacity=".4"/></pattern><linearGradient id="amFu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f06a58"/><stop offset=".6" stop-color="#e04b3a"/><stop offset="1" stop-color="#a82a22"/></linearGradient><linearGradient id="amTg" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>';
     return {
     txt:'حلقت طائرة صغيرة فوق المدينة وأنزلت لك رسالة بالمظلة… وصلتك رسالة مختومة 💌',
     bg:svg(inner,defs),fg:'',
@@ -3059,6 +3104,8 @@ var RvScene=(function(){
       loop(X,'#amC1','translateX(0px)','translateX(46px)',24000);loop(X,'#amC2','translateX(0px)','translateX(-40px)',30000);loop(X,'#amC3','translateX(0px)','translateX(34px)',36000);
       X.A(X.$('#amRy'),[{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:100000,iterations:Infinity,easing:'linear'});X.$('#amRy').style.transformOrigin='70px 140px';
       lp('#amBc',{opacity:1},{opacity:.15},650);lp('#amBr',{transform:'translate(0,0)'},{transform:'translate(-420px,30px)'},18000,'linear');
+      X.$('#amWs').querySelectorAll('path').forEach(function(w,i){var q=w.getBBox();X.A(w,[{transform:'translateX('+(400-q.x)+'px)'},{transform:'translateX('+(-q.x-q.width-10)+'px)'}],{duration:1400+(i%5)*420,iterations:Infinity,easing:'linear',delay:-i*230})});
+      X.$('#amGl').querySelectorAll('path').forEach(function(g,i){g.style.transformBox='fill-box';g.style.transformOrigin='center';X.A(g,[{opacity:0,transform:'scale(.2) rotate(0deg)'},{opacity:1,transform:'scale(1.15) rotate(45deg)',offset:.5},{opacity:0,transform:'scale(.2) rotate(90deg)'}],{duration:1800+(i%6)*350,iterations:Infinity,delay:-i*310,easing:'ease-in-out'})});
       X.A(X.$('#amCr1'),[{transform:'translateX(-90px)'},{transform:'translateX(480px)'}],{duration:9000,iterations:Infinity,easing:'linear'});
       X.A(X.$('#amCr2'),[{transform:'translateX(480px) scaleX(-1)'},{transform:'translateX(-90px) scaleX(-1)'}],{duration:13000,iterations:Infinity,easing:'linear'});
       var tr=X.$('#amTr');tr.style.transformOrigin='-96px 2px';X.A(tr,[{transform:'scaleX(1) skewY(-2deg)'},{transform:'scaleX(.8) skewY(3deg)'}],{duration:500,iterations:Infinity,direction:'alternate'});
@@ -3153,6 +3200,7 @@ var RvScene=(function(){
       S:function(n,ms,a){T(function(){try{DSFX[n]&&DSFX[n](a)}catch(e){}},ms||0)},snd:function(n,a){try{DSFX[n]&&DSFX[n](a)}catch(e){}}};
     /* جو المشهد: مطر، ثلج، غروب، ليل، ضباب (يختاره المرسل) */
     (function atmos(){
+      if(opt&&opt.lock)return;
       var k=(window.__dwsAtmKey?window.__dwsAtmKey(window.__rvScene||''):''),d=ov.querySelector('#dvAtm');if(!k||!d)return;
       d.className='dvA-'+k;
       d.innerHTML='<div class="a"></div>'+((k==='night'||k==='ramadan')?'<div class="b"></div>':'')+(k==='rain'?'<div class="dvLt"></div>':'')+
@@ -3175,6 +3223,15 @@ var RvScene=(function(){
     };
     window.__rvLoaded=function(){loaded=true;tryFinish()};
     ov.querySelector('#dvSkip').onclick=finish;
+    if(opt&&opt.lock){
+      var sty=document.createElement('style');
+      sty.textContent='#dvLock{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:9;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;direction:rtl;width:min(88vw,380px)}#dvLock .env-hg{position:static;transform:none;flex-direction:column;gap:10px;padding:20px 30px;border-radius:28px;font-size:clamp(1rem,4.8vw,1.55rem);background:rgba(18,8,6,.74);backdrop-filter:blur(4px)}#dvLock .env-hg svg{width:3.4em;height:4.6em}#dvLock .dvLc{color:#f3dcae;font:700 clamp(1rem,4.4vw,1.3rem)/1.5 "Amiri",serif;text-shadow:0 2px 10px #000}#dvLock .dvLs{font-size:.85em;opacity:.85}#dvLock .dvLb{background:rgba(18,8,6,.74);color:#f3dcae;border:1px solid #c9a35a;border-radius:20px;padding:8px 18px;font:700 1rem "Amiri",serif;cursor:pointer}';
+      ov.appendChild(sty);
+      var lk=document.createElement('div');lk.id='dvLock';lk.innerHTML=opt.lockHtml||'';ov.appendChild(lk);
+      var cb=lk.querySelector('.dvLb');if(cb)cb.onclick=function(){try{opt.cal&&opt.cal()}catch(e){}};
+      ov.querySelector('#dvSkip').textContent='رجوع';txt.style.display='none';
+      return;
+    }
     if(PV){
       ov.querySelector('#dvSkip').textContent='إغلاق المعاينة';
       try{Wf=Math.min(vw*.8,340);let_.style.width=Wf+'px';var pe=opt.factory&&opt.factory();if(pe){pe.style.width='100%';let_.appendChild(pe)}}catch(x){}
@@ -3182,6 +3239,13 @@ var RvScene=(function(){
     }else{T(go,3500);T(finish,60000)}
   }
   /* يستدعيها السكربت الرئيسي بعد ما تنجلب الرسالة ويعرف نوع التوصيل */
+  if(/^#r-/.test(location.hash))window.__rvLock=function(k,at,html,cal){
+    if(started)return false;
+    var S=SC[k]||SC.lantern;if(!S)return false;
+    started=true;window.__rvScene=SC[k]?k:'lantern';
+    var b=document.getElementById('rvSkip');if(b)b.click();
+    begin(S,{lock:at,lockHtml:html,cal:cal});return true;
+  };
   if(/^#r-/.test(location.hash))window.__rvKind=function(k){
     if(started)return;
     if(k==='none'){started=true;var b0=document.getElementById('rvSkip');if(b0)b0.click();window.__rvRmCur&&window.__rvRmCur();return}
@@ -5819,7 +5883,7 @@ var FCM_VAPID_KEY='';
     try{window.__preTh=null;window.__letterTh=false;window.DWSAtm&&DWSAtm.base()}catch(e){}
     var oa=+data.openAt||0;
     function lockMsg(){var d=oa-Date.now();if(d<=0)return '';var m=Math.floor(d/60000)%60,h=Math.floor(d/3600000)%24,dd=Math.floor(d/86400000);return '🔒 الرسالة مختومة وتنفتح بعد '+(dd?dd+' يوم ':'')+(h?h+' ساعة ':'')+m+' دقيقة'}
-    if(lockMsg()){msg.textContent=lockMsg();var tk=setInterval(function(){var t=lockMsg();if(!t||readId!==id){clearInterval(tk);if(readId===id)msg.textContent='انقر على الظرف لتفتحه'}else msg.textContent=t},30000)}
+    if(lockMsg()){msg.textContent=lockMsg();var tk=setInterval(function(){var t=lockMsg();if(!t||readId!==id){clearInterval(tk);if(readId===id)setTimeout(function(){if(readId===id)location.reload()},1500);if(readId===id)msg.textContent='انقر على الظرف لتفتحه'}else msg.textContent=t},1000)}
     /* كلمة السر تنسأل مرة وحدة بس لكل جهاز (تنحفظ ببصمتها، فإذا المرسل غيّرها تنسأل من جديد) */
     var pwk='dws_pw_'+id,okpw=!data.pw;
     if(data.pw){try{okpw=localStorage.getItem(pwk)===data.pw}catch(e){okpw=false}}
@@ -5841,7 +5905,14 @@ var FCM_VAPID_KEY='';
         }else if(!data.readAt){try{dbh.doc('shared/'+id).update({readAt:Date.now()}).catch(function(){})}catch(e){}}
       }
     });
-    st.appendChild(env);if(window.__rvKind)window.__rvKind(l.dlv||'');if(window.__rvEnv)window.__rvEnv(function(){return mkEnv(l)},env);if(window.__rvLoaded)window.__rvLoaded();
+    var lk0=lockMsg(),lkOk=false;
+    if(lk0&&window.__rvLock){
+      var lkH='<div class="dvLc">هذه الرسالة مؤجلة</div><div class="env-hg" data-at="'+oa+'">'+HGSVG+'<span class="hs"></span></div><div class="dvLc dvLs">تُفتح بتاريخ '+(typeof fmtDT==='function'?fmtDT(oa):'')+'</div><button type="button" class="dvLb">إضافة للتقويم</button>';
+      lkOk=window.__rvLock(l.dlv||'',oa,lkH,function(){if(typeof ic!=='undefined'&&ic)ic.click()});
+      if(lkOk)hgTick();
+    }
+    if(!lkOk){st.appendChild(env);if(window.__rvKind)window.__rvKind(l.dlv||'');if(window.__rvEnv)window.__rvEnv(function(){return mkEnv(l)},env)}
+    if(window.__rvLoaded)window.__rvLoaded();
     if(!data.noRep){var a=mk('a','btn a','اكتب رداً');a.href='#re-'+id;b.appendChild(a)}
   }
   async function loadReplyCtx(id){
