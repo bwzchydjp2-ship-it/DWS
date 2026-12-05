@@ -886,7 +886,7 @@ body.anonrm .tbar button.ol{display:none}
 body.anonrm .wzSum button{pointer-events:none}
 body.anonrm .wzSum button::after{display:none}
 </style>
-</head>
+<style>#rvSkip{display:none!important}</style><style>.kdeco{text-align:center;font-size:1.9rem;letter-spacing:.6rem;line-height:1.3;margin-bottom:2px;direction:ltr}</style></head>
 <body class="introOn">
 <script>/* رابط رسالة (#r-): غطاء داكن يخفي صفحة التحميل لين يبين مشهد التوصيل */
 (function(){if(!/^#r-/.test(location.hash))return;var d=document.documentElement;d.classList.add('rvWait');var c=document.createElement('div');c.id='rvCur';document.body.insertBefore(c,document.body.firstChild);window.__rvRmCur=function(){d.classList.remove('rvWait');var x=document.getElementById('rvCur');if(x)x.remove()};setTimeout(window.__rvRmCur,15000)})();
@@ -3135,6 +3135,7 @@ var RvScene=(function(){
     var ov=document.createElement('div');ov.id='dvOv';
     ov.innerHTML='<div class="dvL">'+S.bg+'</div><div id="dvAtm"></div><div id="dvLet"></div><div class="dvL">'+(S.fg||'')+'</div><div id="dvTxt">'+S.txt+'</div><button id="dvSkip" type="button">تخطي</button>';
     document.body.appendChild(ov);document.body.classList.add('rvOn');if(PV)ov.style.zIndex='99990';
+    if(!PV){var sk0=ov.querySelector('#dvSkip');if(sk0)sk0.style.display='none'}
     requestAnimationFrame(function(){ov.classList.add('on')});
     setTimeout(function(){window.__rvRmCur&&window.__rvRmCur()},900);
     var anims=[],timers=[],finished=false,animDone=false,loaded=false,realEnv=null,Wf=300,ran=false,t0=Date.now();
@@ -3619,6 +3620,46 @@ var FCM_VAPID_KEY='';
   KINDS.newborn=['مولود جديد','مبروك المولود',[],'ألف مبروك، الله يبارك لكم فيه...'];
   KINDS.plain=['نص حر','',[],'اكتب ما تريد...'];
   KINDS.engage=['خطوبة','دعوة خطوبة',['date','time','place'],'يسعدنا دعوتكم لحضور حفل خطوبة...'];
+  /* ===== بطاقات المعايدة والمناسبات ===== */
+  KINDS.bdaycard=['بطاقة ميلاد','عيد ميلاد سعيد',[],'كل عام وأنت بألف خير وسعادة...'];
+  KINDS.xmas=['كريسمس','ميلاد مجيد وكل عام وأنتم بخير',[],'ميلاد مجيد، أتمنى لك عيداً مليئاً بالدفء والمحبة...'];
+  KINDS.halloween=['هالوين','هالوين سعيد',[],'ليلة هالوين مرعبة... حلوى أو مقلب؟'];
+  KINDS.newyear=['رأس السنة','سنة جديدة سعيدة',[],'عام جديد مليء بالأحلام والفرح، وكل عام وأنت بخير...'];
+  KINDS.valentine=['فالنتاين','كن فالنتاينتي',[],'في عيد الحب أردت أن أقول لك...'];
+  KINDS.fathers=['عيد الأب','إلى أبي',[],'يا سندي وأماني، كل عام وأنت بخير...'];
+  KINDS.teachers=['عيد المعلم','شكراً يا معلمي',[],'شكراً لأنك علّمتني وكنت لي قدوة...'];
+  KINDS.womens=['يوم المرأة','يوم المرأة العالمي',[],'إلى كل امرأة تصنع الفرق...'];
+  KINDS.easter=['عيد الفصح','فصح مجيد',[],'فصح مجيد، عساه يحمل لك الأمل والسلام...'];
+  KINDS.thanksgiving=['عيد الشكر','عيد شكر سعيد',[],'في عيد الشكر أنا ممتن لوجودك...'];
+  KINDS.adha=['عيد الأضحى','عيد أضحى مبارك',[],'تقبّل الله طاعاتكم وكل عام وأنتم بخير...'];
+  KINDS.hajj=['حج مبرور','حج مبرور وسعي مشكور',[],'حجاً مبروراً وسعياً مشكوراً وذنباً مغفوراً...'];
+  KINDS.anniv=['ذكرى سنوية','ذكرى سنوية سعيدة',['date'],'في ذكرانا أريد أن أقول لك...'];
+  KINDS.getwell=['سلامتك','سلامتك وشافاك الله',[],'سلامتك، عسى أن تتعافى سريعاً...'];
+  KINDS.welcome=['حمداً لله على السلامة','حمداً لله على سلامتك',[],'نوّرت، والبيت بدونك ما يحلو...'];
+  KINDS.success=['نجاح','مبروك النجاح',[],'مبروك، تعبك ما ضاع...'];
+  KINDS.nowruz=['نوروز','نوروز سعيد',[],'نوروزكم سعيد وكل عام وأنتم بخير...'];
+  var KDECO={bdaycard:'🎂 🎈 🎂',xmas:'🎄 ❄️ 🎄',halloween:'🎃 🦇 🎃',newyear:'🎆 🥂 🎆',valentine:'💖 🌹 💖',fathers:'👔 ⭐ 👔',teachers:'📚 🍎 📚',womens:'🌸 💐 🌸',easter:'🐣 🌷 🐣',thanksgiving:'🍂 🦃 🍂',adha:'🌙 🐑 🌙',hajj:'🕋 🤍 🕋',anniv:'💍 💞 💍',getwell:'🌼 💐 🌼',welcome:'🏠 💐 🏠',success:'🏆 🎓 🏆',nowruz:'🌷 🌱 🌷'};
+  var KFXD={bdaycard:['🎂','🎈','🎉','🎁','✨'],xmas:['🎄','❄️','⛄','🎁','⭐'],halloween:['🎃','🦇','👻','🕸️','🍬'],newyear:['🎆','🎇','🥂','✨','🎉'],valentine:['💖','💘','🌹','💌','✨'],fathers:['👔','⭐','💙','🏆'],teachers:['📚','✏️','🍎','⭐'],womens:['🌸','💐','🌷','💜'],easter:['🐣','🥚','🌷','🐰'],thanksgiving:['🍂','🦃','🍁','🌽'],adha:['🐑','🌙','⭐','🕌'],hajj:['🕋','🌙','🤍'],anniv:['💍','💞','🥂','🌹'],getwell:['🌼','💐','🍀','☀️'],welcome:['🏠','💐','🎉'],success:['🏆','🎓','⭐','🎉'],nowruz:['🌷','🌱','☀️','🥚']};
+  var KRISE={bdaycard:1,valentine:1,anniv:1,welcome:1,newyear:1};
+  function kindFx(kind){
+    var G=KFXD[kind];if(!G||window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var old=document.getElementById('kFxC');if(old)old.remove();
+    var vw=window.innerWidth,vh=window.innerHeight,c=document.createElement('canvas');c.id='kFxC';c.width=vw;c.height=vh;
+    c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998;transition:opacity 1.2s';
+    document.body.appendChild(c);
+    var g=c.getContext('2d'),up=!!KRISE[kind],P=[],i,t0=Date.now();
+    for(i=0;i<28;i++)P.push({x:Math.random()*vw,y:up?vh+Math.random()*vh*.8:-Math.random()*vh*.8,s:18+Math.random()*20,v:(up?-1:1)*(.8+Math.random()*1.6),ph:Math.random()*6.28,e:G[i%G.length]});
+    g.textAlign='center';
+    (function loop(){
+      if(!c.isConnected)return;
+      var el=Date.now()-t0;
+      if(el>7500){c.style.opacity=0;setTimeout(function(){c.remove()},1300);return}
+      requestAnimationFrame(loop);
+      g.clearRect(0,0,vw,vh);
+      P.forEach(function(p){p.y+=p.v;p.x+=Math.sin(el/700+p.ph)*.8;g.font=p.s+'px serif';g.globalAlpha=.9;g.fillText(p.e,p.x,p.y)});
+      g.globalAlpha=1;
+    })();
+  }
   var OPEN={peel:[1100,2300],curl:[1200,2400],fly:[1000,2200],swing:[1300,2500],tear:[650,1850],slow:[2000,3200],zip:[1050,2250],old:[1150,2500],smooth:[700,1750],linen:[950,2100],leather:[850,1950],velvet:[1600,2950],royal:[1350,2650],air:[800,1900]};
   var FLD={title:['المناسبة','text'],age:['العمر','text'],date:['التاريخ','date'],time:['الوقت','time'],place:['المكان','text']};
   var PLATS={wa:['واتساب','رقم'],tg:['تلغرام','يوزر'],ig:['انستغرام','يوزر'],sc:['سناب','يوزر'],sms:['رسالة نصية','رقم']};
@@ -3890,9 +3931,10 @@ var FCM_VAPID_KEY='';
   /* ---------- محتوى الورقة ---------- */
   function headInto(el,kind,isReply,custom,ctx){
     el.innerHTML='';
+    if(!isReply&&!custom&&KDECO[kind])custom=KINDS[kind][1];
     var t=isReply?PT('رد على رسالتك',ctx):(kind==='plain'?'':PT(custom||'',ctx));
     if(!t)return;
-    el.appendChild(mk('div','orn'));el.appendChild(mk('h2','',t));el.appendChild(mk('div','orn'));
+    if(!isReply&&KDECO[kind])el.appendChild(mk('div','kdeco',KDECO[kind]));el.appendChild(mk('div','orn'));el.appendChild(mk('h2','',t));el.appendChild(mk('div','orn'));
   }
   function fillRead(l,isReply){
     window.__rdLetter=l;try{var qb=$('qcBtn');if(qb){qb.style.display=(l&&l.text&&String(l.text).length>12)?'':'none';qb.onclick=function(){qcPick(l,isReply)}}}catch(e){}
@@ -3927,6 +3969,7 @@ var FCM_VAPID_KEY='';
     }
     p.appendChild(mk('div','read-date',l.cd?fmtD(l.cd):fmtDate(l.ts)));
     if(rb&&current&&(current.mode==='recv'||current.mode==='preview'))typeIn(rb);
+    if(!isReply&&current&&(current.mode==='recv'||current.mode==='preview'))try{kindFx(l.kind)}catch(e){}
   }
 
   /* ---------- Firebase ---------- */
