@@ -5893,7 +5893,129 @@ var FCM_VAPID_KEY='';
     var r=Object.assign({id:newId(),ts:Date.now(),letterId:replyCtx.letterId,toUid:replyCtx.toUid,fromName:(replyCtx.multi&&$('rpName')&&$('rpName').value.trim().slice(0,40))||replyCtx.toName||'المستلم',text:pend.text},styleOf(sel));
     if(replyCtx.anon)r.anon=true;
     var sp=wto(dbh.collection('replies').doc(r.id).set(clean(r)).then(function(){return true},function(e){lastErr=(e&&e.code)||String(e&&e.message||e);return false}),15000);
+    if(replyCtx.anon){burnSend(r,sp);return}
     ceremony(r,sp,finishReply);
+  }
+  /* ===== صندوق الأسرار: الورقة تحترق وتختفي، وبعدها يطلع «تم الإرسال» ===== */
+  (function(){
+    var st=document.createElement('style');st.id='anonCss';
+    st.textContent='body.anonrm .pvstick{display:none!important}'
+    +'body.anonrm .wzBar button[data-sub="env"],body.anonrm .wzSub{display:none!important}'
+    +'#burnCv{position:fixed;left:0;top:0;width:100%;height:100%;z-index:99991;pointer-events:none}'
+    +'#burnOv{position:fixed;left:0;top:0;right:0;bottom:0;z-index:99992;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:24px;text-align:center;background:rgba(11,6,7,.93);opacity:0;transition:opacity 1s ease}'
+    +'#burnOv.show{display:flex}#burnOv.on{opacity:1}'
+    +'#burnOv .bt{font:700 2.3rem Amiri,serif;color:#f6e0c8;text-shadow:0 0 22px rgba(255,150,60,.5),0 2px 8px #000;transform:scale(.9);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}'
+    +'#burnOv.on .bt{transform:scale(1)}'
+    +'#burnOv .bs{font:1.15rem Amiri,serif;color:#cdbba5;max-width:420px;line-height:1.8}'
+    +'body.burning #vDesk{pointer-events:none}'
+    +'.slot.bundle{position:relative}'
+    +'.slot.bundle .bundleN{position:absolute;top:2px;right:2px;z-index:6;min-width:30px;height:30px;padding:0 8px;border-radius:15px;background:#5a2d91;color:#fff;border:2px solid #d8c9f0;font:700 1rem Amiri,serif;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.5)}'
+    +'.slot.bundle .env{box-shadow:5px 5px 0 -1px #1d1b3a,10px 10px 0 -2px #14122b}';
+    document.head.appendChild(st);
+  })();
+  function burnSend(r,sp){
+    var c=$('compose'),ovr=$('burnOv'),reduce=false,saved=c.style.cssText,ring=null,cv=null;
+    try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+    document.body.classList.add('burning');$('sendBtn').disabled=true;
+    try{document.activeElement&&document.activeElement.blur()}catch(e){}
+    if(!ovr){ovr=document.createElement('div');ovr.id='burnOv';document.body.appendChild(ovr)}
+    ovr.className='';ovr.innerHTML='';
+    function restore(){c.style.cssText=saved;if(ring&&ring.parentNode)ring.parentNode.removeChild(ring);ring=null}
+    function result(ok){
+      c.style.visibility='hidden';
+      if(ok){try{localStorage.setItem('dws_ask_t',String(Date.now()))}catch(e){}window.SFX&&setTimeout(function(){try{SFX.chime()}catch(e){}},300)}
+      ovr.innerHTML='';
+      ovr.appendChild(mk('div','bt',ok?'تم الإرسال ✓':'ما انرسلت'));
+      ovr.appendChild(mk('div','bs',ok?'وصلت رسالتك بشكل مجهول 🤫':'ما كدرت أوصّل رسالتك ('+lastErr+'). رسالتك لسه مكتوبة، جرّب مرة ثانية.'));
+      var b=mk('button','btn',ok?'تمام':'رجوع');b.type='button';
+      b.onclick=function(){
+        b.disabled=true;ovr.classList.remove('on');
+        setTimeout(function(){
+          ovr.className='';restore();
+          if(ok){$('msg').value='';try{sync()}catch(e){}}
+          document.body.classList.remove('burning');$('sendBtn').disabled=false;
+        },900);
+      };
+      ovr.appendChild(b);
+      ovr.className='show';requestAnimationFrame(function(){requestAnimationFrame(function(){ovr.className='show on'})});
+    }
+    function runBurn(res){
+      var W=c.offsetWidth,H=c.offsetHeight,diag=Math.sqrt(W*W+H*H),F=2.5,TH=18,fin=false,t0=0;
+      if(getComputedStyle(c).position==='static')c.style.position='relative';
+      c.style.transformOrigin='50% 100%';
+      c.style.webkitMaskComposite='source-in';c.style.maskComposite='intersect';
+      c.style.webkitMaskRepeat='no-repeat';c.style.maskRepeat='no-repeat';
+      ring=document.createElement('div');
+      ring.style.cssText='position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:60';
+      c.appendChild(ring);
+      var D=[0,200,520,760,950,1250,1550,1800],X=[.14,.82,.5,.08,.92,.52,.2,.86],Y=[.97,.92,.72,.52,.46,.3,.08,.06];
+      var seeds=D.map(function(d,i){return {x:X[i]*W,y:Y[i]*H,d:d,sp:(.30+Math.random()*.1)*(diag/620),k:.8+Math.random()*.4,r:0}});
+      var last=0;seeds.forEach(function(s){var e=s.d+(diag*1.4)/s.sp;if(e>last)last=e});
+      cv=document.createElement('canvas');cv.id='burnCv';
+      var dpr=Math.min(2,window.devicePixelRatio||1);
+      cv.width=Math.round(innerWidth*dpr);cv.height=Math.round(innerHeight*dpr);
+      document.body.appendChild(cv);
+      var g=cv.getContext('2d'),P=[];
+      function finish(){
+        if(fin)return;fin=true;
+        c.style.visibility='hidden';
+        c.style.webkitMaskImage='none';c.style.maskImage='none';
+        if(ring&&ring.parentNode)ring.parentNode.removeChild(ring);ring=null;
+        res();
+      }
+      setTimeout(finish,last+4000);
+      function frame(now){
+        if(!t0)t0=now;
+        var t=now-t0,rc=c.getBoundingClientRect(),m=[],rgs=[],tEnd=t>=last;
+        if(!fin){
+          seeds.forEach(function(s){
+            var r=Math.max(0,t-s.d)*s.sp;s.r=r;
+            var rx=r*s.k+.5,ry=r/s.k+.5,Rx=rx+F,Ry=ry+F,f=Math.min(rx/Rx,ry/Ry)*100;
+            m.push('radial-gradient(ellipse '+Rx.toFixed(1)+'px '+Ry.toFixed(1)+'px at '+s.x.toFixed(1)+'px '+s.y.toFixed(1)+'px,transparent '+f.toFixed(2)+'%,#000 100%)');
+            if(r>3){
+              var Ox=rx+TH,Oy=ry+TH,q0=Math.min(rx/Ox,ry/Oy);
+              var pp=function(a){return ((q0+(1-q0)*a)*100).toFixed(2)+'%'};
+              rgs.push('radial-gradient(ellipse '+Ox.toFixed(1)+'px '+Oy.toFixed(1)+'px at '+s.x.toFixed(1)+'px '+s.y.toFixed(1)+'px,transparent '+(q0*100).toFixed(2)+'%,#ffe39a '+pp(.06)+',#ff9a2e '+pp(.2)+',#e0480c '+pp(.38)+',rgba(60,18,3,.92) '+pp(.62)+',rgba(25,8,2,.5) '+pp(.85)+',transparent 100%)');
+            }
+          });
+          var ms=m.join(',');
+          c.style.webkitMaskImage=ms;c.style.maskImage=ms;
+          if(ring)ring.style.background=rgs.length?rgs.join(','):'none';
+          var pr=Math.min(1,t/last);
+          c.style.transform='translateY('+(-pr*8).toFixed(1)+'px) rotate('+(Math.sin(t/120)*.4*pr).toFixed(2)+'deg)';
+          seeds.forEach(function(s){
+            if(s.r<4)return;
+            var n=Math.min(6,1+Math.floor(s.r/70));
+            for(var j=0;j<n&&P.length<380;j++){
+              var a=Math.random()*6.2832,px=s.x+Math.cos(a)*s.r*s.k,py=s.y+Math.sin(a)*s.r/s.k;
+              if(px<0||px>W||py<0||py>H)continue;
+              var ins=false;
+              for(var o=0;o<seeds.length;o++){var z=seeds[o];if(z===s||z.r<2)continue;var dx=(px-z.x)/(z.r*z.k),dy=(py-z.y)/(z.r/z.k);if(dx*dx+dy*dy<.97){ins=true;break}}
+              if(ins)continue;
+              var sm=Math.random()<.25;
+              P.push({x:rc.left+px,y:rc.top+py,vx:(Math.random()-.5)*.7,vy:-(.5+Math.random()*(sm?.7:1.7)),l:0,m:(sm?70:30)+Math.random()*(sm?60:50),z:sm?(5+Math.random()*7):(.8+Math.random()*2.2),sm:sm});
+            }
+          });
+        }
+        g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,innerWidth,innerHeight);
+        for(var i=P.length-1;i>=0;i--){
+          var p=P[i];p.l++;if(p.l>p.m){P.splice(i,1);continue}
+          p.x+=p.vx+Math.sin((p.l+i)/6)*.3;p.y+=p.vy;p.vy*=.985;
+          var k=p.l/p.m,al=1-k;
+          if(p.sm){g.globalCompositeOperation='source-over';g.fillStyle='rgba(170,160,150,'+(.09*al).toFixed(3)+')';g.beginPath();g.arc(p.x,p.y,p.z*(1+k*1.6),0,6.2832);g.fill()}
+          else{g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,'+Math.round(210-k*150)+','+Math.round(90-k*80)+','+al.toFixed(3)+')';g.beginPath();g.arc(p.x,p.y,p.z*(1-k*.4),0,6.2832);g.fill()}
+        }
+        if(tEnd&&!fin)finish();
+        if(fin&&(P.length===0||t>last+1800)){if(cv&&cv.parentNode)cv.parentNode.removeChild(cv);cv=null;return}
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+    var burnP=new Promise(function(res){
+      if(reduce){res();return}
+      setTimeout(function(){runBurn(res)},250);
+    });
+    Promise.all([burnP,sp]).then(function(a){result(!!a[1])});
   }
   function endBtn(st,txt,fn){
     var k=mk('button','btn',txt);
@@ -6712,6 +6834,41 @@ var FCM_VAPID_KEY='';
     var hasPin=!isReply&&list.some(function(x){return x.pin}),secDone=0;
     if(!isReply)bxVis=list;
     var bnd={};
+    var anonSet=null;
+    if(isReply&&!rpSelMode){
+      var anonL=list.filter(function(x){return !x.dw&&rpGroup(x)[0]==='anon'});
+      if(anonL.length){
+        anonSet={};anonL.forEach(function(x){anonSet[x.id]=1});
+        var navL=anonL.slice().sort(function(a,b){return a.ts-b.ts}),_rb=rrGet(),nuL=navL.filter(function(x){return !_rb[x.id]});
+        var bs=mk('div','slot bundle'+(nuL.length?' unread':'')),
+            be=mkEnv({id:'anon-bundle',env:'#2c2a52',etype:'night',esh:'classic',seal:'#5a2d91',semb:'key',wsh:'blob',wft:'gloss',mot:'old',paper:'lav',ptype:'old',font:'amiri',ink:'#1f1a17',sch:'',embc:''});
+        be.__bundle=true;be.style.setProperty('--rot','0deg');
+        bs.appendChild(be);bs.appendChild(mk('span','bundleN',String(navL.length)));
+        if(nuL.length)bs.appendChild(mk('span','newChip','جديد'));
+        be.addEventListener('click',function(ev){
+          if(busy)return;
+          if(Date.now()-(window.__lpT||0)<800){ev.stopPropagation();return}
+          var _r=rrGet(),first=navL.filter(function(x){return !_r[x.id]})[0]||navL[0];
+          window.__rdNav={list:navL,mode:'reply'};openLetter(first,be,'reply');
+        });
+        (function(){
+          var tm=null,sx=0,sy=0;
+          be.addEventListener('pointerdown',function(ev){
+            sx=ev.clientX;sy=ev.clientY;clearTimeout(tm);
+            tm=setTimeout(function(){
+              tm=null;window.__lpT=Date.now();try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
+              rpSelMode=true;rpSel={};rpDelArm=false;replies.forEach(function(r){rpOpen[rpGroup(r)[0]]=true});renderShelf(replies,$('shelfR'),true);
+            },520);
+          });
+          ['pointerup','pointercancel','pointerleave'].forEach(function(n){be.addEventListener(n,function(){if(tm){clearTimeout(tm);tm=null}})});
+          be.addEventListener('pointermove',function(ev){if(tm&&(Math.abs(ev.clientX-sx)>10||Math.abs(ev.clientY-sy)>10)){clearTimeout(tm);tm=null}});
+          be.addEventListener('contextmenu',function(ev){ev.preventDefault()});
+        })();
+        var bc=mk('div','cap');bc.appendChild(mk('b','','🤫 رسائل مجهولة'));
+        bc.appendChild(mk('span','',navL.length+(navL.length===1?' رسالة':' رسائل')+(nuL.length?' · '+nuL.length+' جديد':'')+' · كل رسالة بصفحة، قلّب بينها'));
+        bs.appendChild(bc);el.appendChild(bs);
+      }
+    }
     function binderFor(l){
       var g=rpGroup(l),k=g[0];
       if(bnd[k])return bnd[k];
@@ -6730,6 +6887,7 @@ var FCM_VAPID_KEY='';
       B.appendChild(h);B.appendChild(wrap);B.appendChild(cv);el.appendChild(B);bnd[k]=inner;return inner;
     }
     list.forEach(function(l){
+      if(anonSet&&anonSet[l.id])return;
       if(hasPin&&secDone!==(l.pin?1:2)){secDone=l.pin?1:2;el.appendChild(mk('div','shelf-sec',l.pin?'📌 مثبّتة':'كل الرسائل'))}
       var slot=mk('div','slot'+(!isReply&&l.pin?' pinned':'')),env=mkEnv(l);
       if(!isReply&&l.pin)env.appendChild(mk('span','pin-badge','📌'));
@@ -7270,7 +7428,7 @@ var FCM_VAPID_KEY='';
     try{phClear()}catch(e){}
     try{window.DWSAtm&&DWSAtm.base()}catch(e){}
     $('readOv').classList.remove('on');var c=current;
-    setTimeout(function(){if(c)c.env.classList.remove('open','out','cer');[].forEach.call(c.env.querySelectorAll('.env-fold'),function(x){x.remove()});busy=false;current=null},300);
+    setTimeout(function(){if(c)c.env.classList.remove('open','out','cer');[].forEach.call(c.env.querySelectorAll('.env-fold'),function(x){x.remove()});busy=false;current=null;if(c&&c.env&&c.env.__bundle){try{renderShelf(replies,$('shelfR'),true)}catch(e){}}},300);
   }
   setInterval(async function(){
     try{if(!user||guestHash()||rpSelMode||busy)return;
@@ -7562,6 +7720,7 @@ var FCM_VAPID_KEY='';
     [['desk','Desk'],['box','Box'],['replies','Replies'],['read','Read']].forEach(function(v){$('v'+v[1]).classList.toggle('on',v[0]===shown)});
     $('tDesk').classList.toggle('on',mode==='desk');$('tBox').classList.toggle('on',mode==='box');$('tRep').classList.toggle('on',mode==='replies');
     $('sub').textContent=rmode?(ak?'اكتب رسالتك المجهولة 🤫':'اكتب ردّك على الرسالة'):'';
+    try{var _sb=$('sendBtn');if(rmode&&ak)_sb.textContent='إرسال 🔥';else if(_sb.textContent==='إرسال 🔥')_sb.textContent='ختم وإرسال'}catch(e){}
     sync();
     if((mode==='desk'||mode==='reply')&&window.__wz)window.__wz.reset();
     if(mode==='box'){renderShelf(letters,$('shelf'),false);checkReads()}
@@ -8102,7 +8261,7 @@ build($('swMulti'),[['شخص واحد','no'],['عدة أشخاص (رابط وا�
       var box=$('wzSum');if(!box)return;box.innerHTML='';
       if(rmode){
         var ha=document.createElement('h4');ha.textContent='ملخص الإرسال';box.appendChild(ha);
-        [['🤫','الخصوصية','مجهولة تماماً: ما يظهر اسمك'],['📮','الوجهة','صندوق الأسرار عند صاحب الرابط'],['💬','النوع','رسالة مجهولة تطلع بشكل ظرف']].forEach(function(r){
+        [['🤫','الخصوصية','مجهولة تماماً: ما يظهر اسمك'],['📮','الوجهة','صندوق الأسرار عند صاحب الرابط'],['💬','النوع','ورقة مجهولة تنحرق بعد الإرسال وتوصل لصاحب الرابط']].forEach(function(r){
           var b=document.createElement('button');b.type='button';var i=document.createElement('i');i.textContent=r[0];var sp=document.createElement('span');sp.textContent=r[1];var em=document.createElement('em');em.textContent=r[2];
           b.appendChild(i);b.appendChild(sp);b.appendChild(em);box.appendChild(b)});
         return;
@@ -8248,6 +8407,100 @@ build($('swMulti'),[['شخص واحد','no'],['عدة أشخاص (رابط وا�
   $('swEmb').addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button'))embManual=true});
   function autoSeal(){if(embManual||rmode||guest)return;var S=sugFor();if(S[0]&&sel.semb!==S[0]){sel.semb=S[0];sync()}}
   $('swKind').addEventListener('click',autoSeal);$('swPriv').addEventListener('click',autoSeal);
+  /* ===== قوالب جاهزة: ظرف + ورقة + خط + حبر + ختم بضغطة وحدة، وتكتب بس ===== */
+  (function(){
+    var TPLS=[
+      {n:'رسالة حب',e:'💌',kind:'love',s:{env:'#5e1527',etype:'satin',ptype:'frame',paper:'rose',font:'schehe',ink:'#6e0f26',seal:'#a31212',semb:'heart',embc:'',mot:'velvet',esh:'classic',wsh:'heart',wft:'gloss'}},
+      {n:'عيد ميلاد',e:'🎂',kind:'bdaycard',s:{env:'#d9644f',etype:'dots',ptype:'confetti',paper:'yellow',font:'playpen',ink:'#1d3a6b',seal:'#d1507a',semb:'gift',embc:'',mot:'bounce',esh:'card',wsh:'scallop',wft:'gloss'}},
+      {n:'دعوة زفاف',e:'💍',kind:'wedding',s:{env:'#e8dcc0',etype:'lace',ptype:'dframe',paper:'cream',font:'schehe',ink:'#8a6a1f',seal:'#d4a437',semb:'heart',embc:'',mot:'royal',esh:'arch',wsh:'round',wft:'metal'}},
+      {n:'خطوبة',e:'💎',kind:'engage',s:{env:'#b76e79',etype:'satin',ptype:'corners',paper:'peach',font:'schehe',ink:'#6e0f26',seal:'#b76e79',semb:'crown',embc:'',mot:'royal',esh:'arch',wsh:'heart',wft:'metal'}},
+      {n:'رمضان كريم',e:'🌙',kind:'ramadan',s:{env:'#17305a',etype:'night',ptype:'clean',paper:'navy',font:'schehe',ink:'#e0b94a',seal:'#b8892e',semb:'moonstar',embc:'',mot:'smooth',esh:'arch',wsh:'star',wft:'metal'}},
+      {n:'تهنئة عيد',e:'🕌',kind:'eid',s:{env:'#1f4130',etype:'arab',ptype:'corners',paper:'cream',font:'messiri',ink:'#2f4a2b',seal:'#b8892e',semb:'moonstar',embc:'',mot:'royal',esh:'round',wsh:'octagon',wft:'metal'}},
+      {n:'مبروك التخرج',e:'🎓',kind:'grad',s:{env:'#17305a',etype:'royal',ptype:'letterhead',paper:'white',font:'messiri',ink:'#10213f',seal:'#b8892e',semb:'cap',embc:'',mot:'royal',esh:'classic',wsh:'round',wft:'gloss'}},
+      {n:'عيد الأم',e:'🌷',kind:'mothers',s:{env:'#b86b7e',etype:'floral',ptype:'water',paper:'rose',font:'katibeh',ink:'#b83b6b',seal:'#d1507a',semb:'heart',embc:'',mot:'smooth',esh:'scallop',wsh:'heart',wft:'gloss'}},
+      {n:'رسالة شكر',e:'🙏',kind:'thanks',s:{env:'#8fc1a9',etype:'linen',ptype:'clean',paper:'mint',font:'lateef',ink:'#2f4a2b',seal:'#1f6b3f',semb:'cup',embc:'',mot:'linen',esh:'square',wsh:'round',wft:'matte'}},
+      {n:'اعتذار',e:'🤍',kind:'sorry',s:{env:'#5d6168',etype:'smooth',ptype:'creased',paper:'gray',font:'lateef',ink:'#4a4a4a',seal:'#262626',semb:'moon',embc:'',mot:'slow',esh:'slim',wsh:'blob',wft:'matte'}},
+      {n:'ألف مبروك',e:'🎉',kind:'congrats',s:{env:'#b9902f',etype:'glitter',ptype:'confetti',paper:'gold',font:'messiri',ink:'#8a1c1c',seal:'#c9591b',semb:'star',embc:'',mot:'snap',esh:'card',wsh:'star',wft:'metal'}},
+      {n:'مولود جديد',e:'🍼',kind:'newborn',s:{env:'#6f93b8',etype:'dots',ptype:'water',paper:'sky',font:'playpen',ink:'#2b6cb0',seal:'#187a80',semb:'moon',embc:'',mot:'smooth',esh:'round',wsh:'round',wft:'gloss'}},
+      {n:'رسالة قديمة (DWS)',e:'🕯️',kind:'letter',s:{env:'#4a0d1d',etype:'old',ptype:'burnt',paper:'aged',font:'amiri',ink:'#1f1a17',seal:'#6e0f26',semb:'dws3',embc:'',mot:'old',esh:'classic',wsh:'blob',wft:'gloss'}},
+      {n:'رسالة سرية',e:'🗝️',kind:'letter',priv:'secret',s:{env:'#1a1a1d',etype:'carbon',ptype:'torn',paper:'black',font:'amiri',ink:'#f4efe6',seal:'#262626',semb:'key',embc:'',mot:'tear',esh:'slim',wsh:'octagon',wft:'matte'}},
+      {n:'دعوة',e:'📨',kind:'invite',s:{env:'#412660',etype:'royal',ptype:'letterhead',paper:'cream',font:'messiri',ink:'#10213f',seal:'#b8892e',semb:'crown',embc:'',mot:'royal',esh:'card',wsh:'round',wft:'metal'}},
+      {n:'حفلة ميلاد',e:'🎈',kind:'bday',s:{env:'#d9644f',etype:'stripe',ptype:'confetti',paper:'peach',font:'playpen',ink:'#8a1c1c',seal:'#c9591b',semb:'candle',embc:'',mot:'bounce',esh:'wide',wsh:'scallop',wft:'gloss'}},
+      {n:'نص حر',e:'📝',kind:'plain',s:{env:'#e8dcc0',etype:'smooth',ptype:'clean',paper:'white',font:'tajawal',ink:'#1f1a17',seal:'#262626',semb:'feather',embc:'',mot:'smooth',esh:'classic',wsh:'round',wft:'matte'}},
+      {n:'كريسمس',e:'🎄',kind:'xmas',s:{env:'#a4161f',etype:'xmas',ptype:'xmas',paper:'xmas',font:'rakkas',ink:'#14532d',seal:'#c1121f',semb:'xtree',embc:'',mot:'velvet',esh:'classic',wsh:'scallop',wft:'gloss'}},
+      {n:'هالوين',e:'🎃',kind:'halloween',s:{env:'#a4491b',etype:'carbon',ptype:'burnt',paper:'black',font:'katibeh',ink:'#e0b94a',seal:'#c9591b',semb:'skull',embc:'',mot:'tear',esh:'gable',wsh:'octagon',wft:'gloss'}},
+      {n:'رأس السنة · كلاسيكي',e:'🎆',kind:'newyear',s:{env:'#17305a',etype:'galaxy',ptype:'confetti',paper:'navy',font:'messiri',ink:'#e0b94a',seal:'#d4a437',semb:'clock',embc:'',mot:'snap',esh:'card',wsh:'star',wft:'metal'}},
+      {n:'رأس السنة · احتفال',e:'🥂',kind:'newyear',s:{env:'#1a1a1d',etype:'glitter',ptype:'confetti',paper:'black',font:'messiri',ink:'#e0b94a',seal:'#d4a437',semb:'star',embc:'',mot:'bounce',esh:'wide',wsh:'star',wft:'metal'}},
+      {n:'رأس السنة · ثلجي',e:'❄️',kind:'newyear',s:{env:'#6f93b8',etype:'frost',ptype:'clean',paper:'white',font:'lateef',ink:'#1d3a6b',seal:'#16264d',semb:'hourglass',embc:'',mot:'smooth',esh:'round',wsh:'round',wft:'gloss'}},
+      {n:'رأس السنة · ملكي',e:'👑',kind:'newyear',s:{env:'#4a0d1d',etype:'royal',ptype:'dframe',paper:'cream',font:'schehe',ink:'#6e0f26',seal:'#b8892e',semb:'crown',embc:'',mot:'royal',esh:'arch',wsh:'round',wft:'metal'}},
+      {n:'رأس السنة · ليل نجوم',e:'✨',kind:'newyear',s:{env:'#2b2d33',etype:'night',ptype:'clean',paper:'navy',font:'messiri',ink:'#cfd4da',seal:'#b8bcc4',semb:'hourglass',embc:'',mot:'slow',esh:'slim',wsh:'hexagon',wft:'metal'}},
+      {n:'رأس السنة · منتصف الليل',e:'🕛',kind:'newyear',s:{env:'#0f4c5c',etype:'carbon',ptype:'corners',paper:'black',font:'amiri',ink:'#e0b94a',seal:'#e9e4d6',semb:'clock',embc:'',mot:'zip',esh:'trap',wsh:'octagon',wft:'gloss'}},
+      {n:'رأس السنة · روز وذهب',e:'🌹',kind:'newyear',s:{env:'#b76e79',etype:'satin',ptype:'corners',paper:'rose',font:'schehe',ink:'#6e0f26',seal:'#b76e79',semb:'star',embc:'',mot:'velvet',esh:'scallop',wsh:'scallop',wft:'metal'}},
+      {n:'رأس السنة · زمردي',e:'🔔',kind:'newyear',s:{env:'#1f4130',etype:'leather',ptype:'letterhead',paper:'cream',font:'messiri',ink:'#2f4a2b',seal:'#0f7a55',semb:'bell',embc:'',mot:'leather',esh:'wide',wsh:'round',wft:'gloss'}},
+      {n:'فالنتاين',e:'💘',kind:'valentine',s:{env:'#4a0d1d',etype:'hearts',ptype:'dframe',paper:'ruby',font:'katibeh',ink:'#6e0f26',seal:'#d1507a',semb:'heart',embc:'',mot:'flip',esh:'card',wsh:'heart',wft:'gloss'}},
+      {n:'عيد الأب',e:'👔',kind:'fathers',s:{env:'#2b2d33',etype:'leather',ptype:'letterhead',paper:'cream',font:'messiri',ink:'#10213f',seal:'#16264d',semb:'compass',embc:'',mot:'leather',esh:'wide',wsh:'octagon',wft:'metal'}},
+      {n:'عيد المعلم',e:'🍎',kind:'teachers',s:{env:'#1f4130',etype:'linen',ptype:'lined',paper:'cream',font:'lateef',ink:'#1d3a6b',seal:'#a31212',semb:'book',embc:'',mot:'linen',esh:'square',wsh:'round',wft:'gloss'}},
+      {n:'يوم المرأة',e:'🌸',kind:'womens',s:{env:'#9a86c4',etype:'floral',ptype:'water',paper:'lav',font:'katibeh',ink:'#4b2e63',seal:'#5a2d91',semb:'crown',embc:'',mot:'smooth',esh:'scallop',wsh:'scallop',wft:'gloss'}},
+      {n:'عيد الفصح',e:'🐣',kind:'easter',s:{env:'#8fc1a9',etype:'dots',ptype:'water',paper:'yellow',font:'playpen',ink:'#2f4a2b',seal:'#d1507a',semb:'bell',embc:'',mot:'bounce',esh:'round',wsh:'round',wft:'gloss'}},
+      {n:'عيد الشكر',e:'🦃',kind:'thanksgiving',s:{env:'#a4491b',etype:'burlap',ptype:'coffee',paper:'orange',font:'amiri',ink:'#5a3a1e',seal:'#c9591b',semb:'candle',embc:'',mot:'linen',esh:'square',wsh:'scallop',wft:'matte'}},
+      {n:'عيد الأضحى',e:'🐑',kind:'adha',s:{env:'#4b5320',etype:'arab',ptype:'papyrus',paper:'olive',font:'schehe',ink:'#4b5320',seal:'#b8892e',semb:'moon',embc:'',mot:'royal',esh:'round',wsh:'hexagon',wft:'metal'}},
+      {n:'حج مبرور',e:'🕋',kind:'hajj',s:{env:'#1a1a1d',etype:'gold',ptype:'frame',paper:'white',font:'schehe',ink:'#8a6a1f',seal:'#d4a437',semb:'compass',embc:'',mot:'slow',esh:'classic',wsh:'round',wft:'metal'}},
+      {n:'ذكرى سنوية',e:'💞',kind:'anniv',s:{env:'#5e1527',etype:'velvet',ptype:'dframe',paper:'cream',font:'schehe',ink:'#6e0f26',seal:'#b8892e',semb:'heart',embc:'',mot:'velvet',esh:'arch',wsh:'heart',wft:'metal'}},
+      {n:'سلامتك',e:'🌿',kind:'getwell',s:{env:'#8fc1a9',etype:'smooth',ptype:'clean',paper:'mint',font:'lateef',ink:'#2f4a2b',seal:'#1f6b3f',semb:'star',embc:'',mot:'smooth',esh:'round',wsh:'round',wft:'matte'}},
+      {n:'حمداً لله على السلامة',e:'🏠',kind:'welcome',s:{env:'#6f93b8',etype:'air',ptype:'clean',paper:'sky',font:'lateef',ink:'#1d3a6b',seal:'#1c3f8a',semb:'compass',embc:'',mot:'air',esh:'wide',wsh:'round',wft:'matte'}},
+      {n:'مبروك النجاح',e:'🏆',kind:'success',s:{env:'#b8913a',etype:'gold',ptype:'frame',paper:'cream',font:'messiri',ink:'#10213f',seal:'#d4a437',semb:'star',embc:'',mot:'fly',esh:'classic',wsh:'star',wft:'metal'}},
+      {n:'نوروز',e:'🌱',kind:'nowruz',s:{env:'#1e5a60',etype:'floral',ptype:'corners',paper:'mint',font:'schehe',ink:'#2f4a2b',seal:'#a31212',semb:'star',embc:'',mot:'smooth',esh:'scallop',wsh:'hexagon',wft:'gloss'}},
+      {n:'ليلة النهاية',e:'🌑',kind:'omega',s:{env:'#24141c',etype:'omega',ptype:'omega',paper:'omega',font:'reem',ink:'#a8320f',seal:'#d9480f',semb:'comet',embc:'',mot:'slow',esh:'classic',wsh:'octagon',wft:'metal'}}
+    ];
+    var RESET={etype:'old',ptype:'old',paper:'aged',font:'amiri',sch:'',embc:'',mot:'auto',esh:'classic',wsh:'blob',wft:'gloss'};
+    var st=document.createElement('style');st.id='tplCss';
+    st.textContent='#tplOpen{display:block;margin:2px auto 12px;padding:8px 20px;border-radius:20px;border:1px solid var(--gold,#b8892e);background:#2a0d12;color:#f6e0c8;font:700 1.1rem Amiri,serif;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+    +'#tplOv{position:fixed;inset:0;z-index:99990;display:none;background:rgba(5,2,3,.9);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(26px + env(safe-area-inset-bottom,0px))}'
+    +'#tplOv.on{display:block}#tplOv .tplIn{max-width:680px;margin:0 auto}'
+    +'#tplOv h2{margin:0 0 4px;text-align:center;font:700 1.4rem Amiri,serif;color:#f6e0c8}'
+    +'#tplOv p{margin:0 0 14px;text-align:center;color:var(--muted,#b9a58f);font-size:1rem}'
+    +'.tplGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(min-width:560px){.tplGrid{grid-template-columns:repeat(3,1fr)}}'
+    +'.tplC{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px 10px;border-radius:16px;border:1px solid #4a2a24;background:rgba(0,0,0,.4);color:#f1dfc6;font:1.05rem Amiri,serif;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+    +'.tplC:active{border-color:var(--gold,#b8892e);background:#2a0d12}.tplC b{font-weight:700}'
+    +'.tplPv{position:relative;width:104px;height:70px}.tplPv i{position:absolute;display:block}'
+    +'.tplPv .p{left:12px;right:12px;top:0;height:46px;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.4)}'
+    +'.tplPv .e{left:0;right:0;bottom:0;height:52px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.5);clip-path:polygon(0 0,50% 48%,100% 0,100% 100%,0 100%)}'
+    +'.tplPv .s{left:50%;top:50%;width:20px;height:20px;margin:-8px 0 0 -10px;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.6)}'
+    +'#tplCl{display:block;margin:16px auto 0;padding:8px 26px;border-radius:20px;border:1px solid #4a2a24;background:transparent;color:var(--muted,#b9a58f);font:1.05rem Amiri,serif;cursor:pointer}';
+    document.head.appendChild(st);
+    var ov=document.createElement('div');ov.id='tplOv';
+    var inn=document.createElement('div');inn.className='tplIn';
+    inn.appendChild(mk('h2','','🎁 قوالب جاهزة'));
+    inn.appendChild(mk('p','','اختار قالب: الظرف والورقة والخط والحبر والختم والحركة تنضبط كلها، وانت اكتب رسالتك بس. تقدر تعدّل أي شي بعدها.'));
+    var grid=mk('div','tplGrid');inn.appendChild(grid);
+    var cl=mk('button','','إغلاق');cl.id='tplCl';cl.type='button';inn.appendChild(cl);
+    ov.appendChild(inn);document.body.appendChild(ov);
+    function shut(){ov.classList.remove('on');document.body.style.overflow=''}
+    cl.onclick=shut;ov.addEventListener('click',function(e){if(e.target===ov)shut()});
+    function apply(t){
+      Object.keys(RESET).forEach(function(k){sel[k]=RESET[k]});
+      Object.keys(t.s).forEach(function(k){sel[k]=t.s[k]});
+      sel.kind=t.kind;if(t.priv)sel.priv=t.priv;
+      embManual=true;buildDets();sync();shut();
+      try{window.__wz&&window.__wz.go(1,true,true)}catch(e){}
+      var n=$('note');if(n)n.textContent='تم تطبيق قالب «'+t.n+'». اكتب رسالتك وبس.';
+      setTimeout(function(){try{$('msg').focus()}catch(e){}},400);
+    }
+    TPLS.forEach(function(t){
+      var b=mk('button','tplC');b.type='button';
+      var pv=mk('div','tplPv');
+      var p=mk('i','p'),e=mk('i','e'),s=mk('i','s');
+      var P=PAPERS[t.s.paper]||PAPERS.aged;
+      p.style.background=P[1];e.style.background=t.s.env;s.style.background=t.s.seal;
+      pv.appendChild(p);pv.appendChild(e);pv.appendChild(s);
+      b.appendChild(pv);b.appendChild(mk('b','',t.e+' '+t.n));
+      b.onclick=function(){apply(t)};grid.appendChild(b);
+    });
+    var open=mk('button','','🎁 قوالب جاهزة');open.id='tplOpen';open.type='button';
+    open.onclick=function(){ov.classList.add('on');document.body.style.overflow='hidden';ov.scrollTop=0};
+    var hint=$('wzHint');if(hint&&hint.parentNode)hint.parentNode.insertBefore(open,hint.nextSibling);
+  })();
+
   sync();count();route();
   initStore();
   try{if(document.fonts&&document.fonts.load)document.fonts.load('700 17px "Scheherazade New"','حأب').then(function(){sync();if(location.hash==='#box')renderShelf(letters,$('shelf'),false)},function(){})}catch(e){}
