@@ -1483,6 +1483,136 @@ html.locked #gate{display:flex;position:fixed;inset:0;z-index:999;flex-direction
 })();
 @@LT@@/script>
 
+@@LT@@script>
+/* ===== DWSCandles: وحدة مستقلة — لهب عضوي + شمع يسيل + دخان (المرحلة 1) =====
+   تشتغل فوق الحركة الحالية، وتتعطّل عند تقليل الحركة أو window.DWS_CANDLES=false. */
+(function () {
+  if (window.DWS_CANDLES === false) return;
+  var svg = document.getElementById('crest'); if (!svg) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var fxg = svg.querySelector('.fx'), fa = svg.querySelector('.flameA'), fb = svg.querySelector('.flameB');
+  var ga = svg.querySelector('.glowA'), gb = svg.querySelector('.glowB');
+  if (!fxg || !fa || !fb || !svg.animate) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var css = document.createElement('style');
+  css.textContent = '.cfx .flameA,.cfx .flameB,.cfx .glowA,.cfx .glowB{animation:none!important}#candleFX *{transform-box:fill-box}';
+  document.head.appendChild(css);
+
+  /* مواضع (بإحداثيات الشعار 1254) مأخوذة من قطع الشموع الأصلية */
+  var CD = [
+    { fl: fa, gl: ga, p: 0.0,  wick: [344.5, 178], fx: 348, fb: 182, fw: 56, fh: 117, pr: [24, 7] },
+    { fl: fb, gl: gb, p: 3.1,  wick: [242.5, 322], fx: 243, fb: 302, fw: 46, fh: 85,  pr: [17, 5] }
+  ];
+  var BEADS = [ /* x, y (طرف القطرة), طول الانزلاق, نصف القطر, تسقط؟ */
+    [344, 268, 20, 3.4, true], [326, 243, 12, 2.6, false], [369, 272, 15, 3.0, true],
+    [317, 218, 9, 2.2, false], [326, 256, 8, 2.2, false],
+    [240.5, 384, 18, 3.0, true], [258.7, 377, 12, 2.4, false], [224, 359, 9, 2.2, false]
+  ];
+
+  var g = document.createElementNS(NS, 'g'); g.id = 'candleFX'; g.setAttribute('pointer-events', 'none');
+  var h = '<defs>'
+    + '<radialGradient id="cfxCore"><stop offset="0" stop-color="#fffbe8"/><stop offset=".4" stop-color="#ffe7a8"/><stop offset=".8" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a30" stop-opacity="0"/></radialGradient>'
+    + '<radialGradient id="cfxPool"><stop offset="0" stop-color="#ffb060" stop-opacity=".9"/><stop offset=".5" stop-color="#ff7a2a" stop-opacity=".4"/><stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/></radialGradient>'
+    + '<radialGradient id="cfxBead" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9a96"/><stop offset=".3" stop-color="#cf1a26"/><stop offset="1" stop-color="#6e0c14"/></radialGradient>'
+    + '<linearGradient id="cfxWax" x1="0" x2="1"><stop offset="0" stop-color="#7a0f17"/><stop offset=".45" stop-color="#b8131f"/><stop offset=".7" stop-color="#d4303a"/><stop offset="1" stop-color="#6a0b12"/></linearGradient>'
+    + '<filter id="cfxBlur" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter></defs>';
+  CD.forEach(function (c, i) {
+    h += '<ellipse class="pool" data-i="' + i + '" cx="' + c.wick[0] + '" cy="' + (c.wick[1] + 3) + '" rx="' + c.pr[0] + '" ry="' + c.pr[1] + '" fill="url(#cfxPool)" style="mix-blend-mode:screen" opacity="0"/>';
+  });
+  BEADS.forEach(function (b, i) {
+    var w = b[3] * 1.5;
+    h += '<g class="bead" data-i="' + i + '" opacity="0">'
+      + '<rect class="trail" x="' + (b[0] - w / 2) + '" y="' + b[1] + '" width="' + w + '" height="' + b[2] + '" rx="' + (w / 2) + '" fill="url(#cfxWax)"/>'
+      + '<circle class="head" cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[3] + '" fill="url(#cfxBead)"/>'
+      + '<ellipse class="hi" cx="' + (b[0] - b[3] * .35) + '" cy="' + (b[1] - b[3] * .35) + '" rx="' + (b[3] * .28) + '" ry="' + (b[3] * .42) + '" fill="#fff" opacity=".55"/></g>';
+  });
+  CD.forEach(function (c, i) {
+    var rx = c.fw * .13, ry = c.fh * .34;
+    h += '<ellipse class="core" data-i="' + i + '" cx="' + c.fx + '" cy="' + (c.fb - ry * 1.05) + '" rx="' + rx + '" ry="' + ry + '" fill="url(#cfxCore)" style="mix-blend-mode:screen;transform-origin:50% 100%" opacity="0"/>';
+  });
+  h += '<g class="smoke"></g>';
+  g.innerHTML = h; fxg.appendChild(g);
+  var pools = g.querySelectorAll('.pool'), cores = g.querySelectorAll('.core'), smoke = g.querySelector('.smoke');
+
+  /* ضجيج ناعم + هبّات هواء عشوائية */
+  function nz(t, p) { return Math.sin(t * 2.3 + p) * .5 + Math.sin(t * 3.9 + p * 1.7) * .3 + Math.sin(t * 6.1 + p * .6) * .2; }
+  var gusts = CD.map(function () { return { ts: -1, str: 0, dir: 1, next: performance.now() + 2500 + Math.random() * 4000 }; });
+  var lastWisp = -1e9, run = false, raf = 0, t0 = performance.now(), timers = [];
+  function envOf(G, now) {
+    if (now >= G.next) { G.ts = now; G.str = .35 + .65 * Math.random(); G.dir = Math.random() < .5 ? -1 : 1; G.next = now + 4500 + Math.random() * 7500; }
+    if (G.ts < 0) return 0;
+    var dt = (now - G.ts) / 1000;
+    return (dt < .15 ? dt / .15 : Math.exp(-(dt - .15) / .45)) * G.str;
+  }
+  function wisp(c) {
+    var p = document.createElementNS(NS, 'path'), x = c.wick[0], y = c.fb - c.fh * .05;
+    p.setAttribute('d', 'M' + x + ' ' + (y - 4) + ' c3 -10 -7 -18 -1 -30 c6 -11 -5 -22 1 -34 c4 -8 -2 -16 0 -22');
+    p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#d8cfc4'); p.setAttribute('stroke-width', '2.4'); p.setAttribute('stroke-linecap', 'round');
+    p.setAttribute('filter', 'url(#cfxBlur)'); p.setAttribute('pathLength', '100'); p.setAttribute('stroke-dasharray', '100'); p.setAttribute('opacity', '0');
+    smoke.appendChild(p);
+    var a = p.animate([
+      { strokeDashoffset: 100, opacity: 0, transform: 'translate(0px,0px)' },
+      { opacity: .5, offset: .25 },
+      { strokeDashoffset: 0, opacity: .28, offset: .6, transform: 'translate(6px,-14px)' },
+      { strokeDashoffset: -60, opacity: 0, transform: 'translate(14px,-34px)' }
+    ], { duration: 4200, easing: 'ease-out', fill: 'forwards' });
+    a.onfinish = function () { if (p.parentNode) p.parentNode.removeChild(p); };
+  }
+  function frame(now) {
+    if (!run) return;
+    var t = (now - t0) / 1000, shared = envOf({ get ts() { return gusts[0].ts; }, get str() { return gusts[0].str; }, get dir() { return 1; }, get next() { return Infinity; } }, now);
+    CD.forEach(function (c, i) {
+      var G = gusts[i], e = envOf(G, now), p = c.p;
+      var n1 = nz(t, p), n2 = nz(t * 1.3, p + 2), n3 = nz(t * 2.7, p + 4), n4 = nz(t * .8, p + 6), n5 = nz(t, p + 8), n6 = nz(t * 1.9, p + 10);
+      var sx = 1 + .045 * n1 - .05 * e, sy = 1 + .075 * n2 + .03 * n3 - .14 * e;
+      var sk = 2 * n4 + 12 * e * G.dir, rot = .9 * n5 + 3 * e * G.dir;
+      c.fl.style.transform = 'scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ') skewX(' + sk.toFixed(2) + 'deg) rotate(' + rot.toFixed(2) + 'deg)';
+      var I = Math.max(.3, Math.min(1.1, .72 + 2.0 * (sy - 1) + .12 * n6 - .25 * e));
+      if (c.gl) { c.gl.style.opacity = (I * .95).toFixed(3); c.gl.style.transform = 'scale(' + (.93 + .14 * I).toFixed(3) + ')'; }
+      var core = cores[i]; core.style.transform = 'scale(' + (1 + .1 * n3).toFixed(3) + ',' + (1 + .18 * n2).toFixed(3) + ') skewX(' + (sk * 1.1).toFixed(2) + 'deg)';
+      core.setAttribute('opacity', (.5 + .4 * I).toFixed(3));
+      pools[i].setAttribute('opacity', (.3 + .5 * I).toFixed(3));
+      if (e > .6 && now - lastWisp > 6500) { lastWisp = now; wisp(c); }
+    });
+    raf = requestAnimationFrame(frame);
+  }
+  /* الشمع يسيل ببطء: خرزة تنزل على الدربة الأصلية وتمتد، وبعضها تنفصل وتسقط */
+  function bead(i) {
+    var el = g.querySelector('.bead[data-i="' + i + '"]'); if (!el) return;
+    var B = BEADS[i], trail = el.querySelector('.trail'), head = el.querySelector('.head'), hi = el.querySelector('.hi');
+    trail.style.transformOrigin = '50% 0';
+    function cycle() {
+      if (!run) return;
+      var dur = 15000 + Math.random() * 11000, dy = B[2] * (.8 + Math.random() * .4);
+      el.setAttribute('opacity', '1');
+      var k = { duration: dur, fill: 'forwards' };
+      trail.animate([{ transform: 'scaleY(0)', opacity: 1, offset: 0 }, { transform: 'scaleY(1)', opacity: 1, easing: 'cubic-bezier(.45,0,.55,1)', offset: .78 }, { transform: 'scaleY(1)', opacity: 1, offset: .9 }, { transform: 'scaleY(1)', opacity: 0, offset: 1 }], k);
+      var mv = function (y, sc, o) { return { transform: 'translateY(' + y + 'px) scale(' + sc[0] + ',' + sc[1] + ')', opacity: o }; };
+      var hk = [Object.assign(mv(0, [1, 1], 1), { offset: 0 }), Object.assign(mv(dy, [1.18, 1.38], 1), { offset: .78, easing: 'cubic-bezier(.45,0,.55,1)' }), Object.assign(mv(dy, [1.2, 1.4], 1), { offset: .9 }), Object.assign(mv(dy + (B[4] ? 34 : 0), [.9, 1.3], 0), { offset: 1, easing: 'cubic-bezier(.6,0,1,.6)' })];
+      head.animate(hk, k); hi.animate(hk, k);
+      timers.push(setTimeout(cycle, dur + 800 + Math.random() * 5000));
+    }
+    timers.push(setTimeout(cycle, Math.random() * 7000));
+  }
+  function start() {
+    if (run) return; run = true; svg.classList.add('cfx'); t0 = performance.now();
+    raf = requestAnimationFrame(frame);
+    for (var i = 0; i < BEADS.length; i++) bead(i);
+  }
+  function stop() {
+    if (!run && !svg.classList.contains('cfx')) return;
+    run = false; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = [];
+    svg.classList.remove('cfx');
+    [fa, fb].forEach(function (f) { f.style.transform = ''; }); [ga, gb].forEach(function (f) { if (f) { f.style.opacity = ''; f.style.transform = ''; } });
+    g.querySelectorAll('.bead').forEach(function (b) { b.setAttribute('opacity', '0'); b.getAnimations && b.querySelectorAll('*').forEach(function (n) { n.getAnimations().forEach(function (a) { a.cancel(); }); }); });
+    cores.forEach(function (c) { c.setAttribute('opacity', '0'); }); pools.forEach(function (c) { c.setAttribute('opacity', '0'); });
+  }
+  new MutationObserver(function () { svg.classList.contains('live') ? start() : stop(); }).observe(svg, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { run = false; cancelAnimationFrame(raf); } else if (svg.classList.contains('live') && !run) { run = true; raf = requestAnimationFrame(frame); } });
+  if (svg.classList.contains('live')) start();
+})();
+
+@@LT@@/script>
 </body></html></script>
 <script>
 (function(){
