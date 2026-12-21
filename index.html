@@ -9171,7 +9171,8 @@ button{background:linear-gradient(#c1262d,#8c1118);cursor:pointer}button:disable
 <button id="edit" hidden>✏️ قالب الرسالة</button>
 <section id="gate"><button id="go" hidden>حاول مرة ثانية</button></section>
 <section id="app" hidden><div id="cd"></div><div id="count"></div><svg id="tree" viewBox="0 0 400 540"></svg>
-<p id="hint" hidden>اضغط على صندوق صديقك جوّه الشجرة حتى تكتبله 💌</p><div id="form"><input id="nm" maxlength="24" placeholder="اسمك"><p>اختار زينتك (تتعلّق على الشجرة)</p><div id="orn"></div><p>صمّم صندوق هديتك (ينحط جوّه الشجرة)</p><svg id="prev" viewBox="-18 -20 36 38"></svg><div id="pick"></div>
+<p id="hint" hidden>اضغط على صندوق صديقك جوّه الشجرة حتى تكتبله 💌</p><div id="form"><input id="nm" maxlength="24" placeholder="اسمك"><p>اختار زينتك (تتعلّق على الشجرة)</p><div id="orn"></div><textarea id="msg" rows="3" maxlength="600" placeholder="رسالة زينتك (تنقرا للكل يوم الفتح)"></textarea>
+<p>وينحطلك صندوق هدية عشوائي جوّه الشجرة 🎁</p>
 <button id="hang">علّق زينتي وحط صندوقي</button></div></section>
 <p id="note" role="status"></p></main>
 <div id="dlg" hidden><div><h3 id="dt"></h3><div id="db"></div><button id="dx">إغلاق</button></div></div></div>`;
@@ -9235,6 +9236,9 @@ function paintTree(){
   /* خرز ذهبي */
   function chain(y,hw,fn,gap){var n=Math.round(2*hw/gap);for(var i=0;i<=n;i++){var t=i/n,px=200-hw+2*hw*t,py=(1-t)*(1-t)*y+2*t*(1-t)*(y+34)+t*t*(y-8);fn(px,py,i)}}
   [[190,56],[268,90],[352,124],[420,142]].forEach(function(c){chain(c[0],c[1],function(px,py){var g=x.createRadialGradient(px-.7,py-.7,0,px,py,2.400);g.addColorStop(0,'#fff6c8');g.addColorStop(.5,'#d4a32c');g.addColorStop(1,'#5e3f05');x.fillStyle=g;x.beginPath();x.arc(px,py,2.200,0,7);x.fill()},5)});
+  /* ضم الأغصان اللي تطلع من ورا النجمة: قمة مخروطية مرتبة */
+  x.save();x.globalCompositeOperation='destination-out';x.fillStyle='#000';x.beginPath();
+  x.moveTo(0,0);x.lineTo(400,0);x.lineTo(400,104);x.lineTo(224,104);x.lineTo(200,62);x.lineTo(176,104);x.lineTo(0,104);x.closePath();x.fill();x.restore();
   /* النجمة: لابسة على رأس الشجرة */
   (function(){var cx=200,cy=44,R1=40,R2=17;
     function pt(an,r){an=(an-90)*Math.PI/180;return [cx+Math.cos(an)*r,cy+Math.sin(an)*r]}
@@ -9294,16 +9298,8 @@ function box(code){var sh=+code[0],c=BC[+code[1]],r=RC[+code[2]],p=+code[3],w=[2
   s+='<rect x="-2.2" y="'+(y-4)+'" width="4.4" height="6" fill="'+r+'"/>';
   s+='<path d="M0 '+(y-4)+'c-3 -8 -13 -6 -9 -1c2 2 6 2 9 1c3 1 7 1 9 -1c4 -5 -6 -7 -9 1z" fill="'+r+'" stroke="#000" stroke-opacity=".25" stroke-width=".6"/><circle cy="'+(y-4)+'" r="2" fill="'+r+'" stroke="#000" stroke-opacity=".3" stroke-width=".5"/>';
   return s}
-function designer(){var w=$('pick');
-  function row(label,i,n,fill){var r=document.createElement('div');r.className='opt';var l=document.createElement('span');l.textContent=label;r.appendChild(l);
-    for(var v=0;v<n;v++)(function(v){var b=document.createElement('button');b.type='button';b.className=des[i]===v?'on':'';fill(b,v);b.onclick=function(){des[i]=v;[].forEach.call(r.querySelectorAll('button'),function(q){q.className=''});b.className='on';preview()};r.appendChild(b)})(v);w.appendChild(r)}
-  row('الشكل',0,3,function(b,v){b.textContent=['▪️','⚪','▮'][v];b.setAttribute('aria-label',['مربع','مدوّر','طويل'][v])});
-  row('العلبة',1,8,function(b,v){b.style.background=BC[v]});
-  row('الشريط',2,5,function(b,v){b.style.background=RC[v]});
-  row('النقشة',3,5,function(b,v){b.textContent=['—','|||','•••','✦','〰'][v]});
-  preview()}
-function preview(){$('prev').innerHTML=box(des.join(''))}
-designer();
+/* صندوق عشوائي: الشريط دائماً بلون يختلف عن العلبة */
+function randomBox(){var R=function(n){return Math.floor(Math.random()*n)},c=R(8),r;do r=R(5);while(BC[c]===RC[r]||(c===0&&r===2)||(c===2&&r===3)||(c===6&&r===1));des=[R(3),c,r,R(5)]}
 Object.keys(D).forEach(function(k){var b=document.createElement('button');b.type='button';b.innerHTML='<svg viewBox="-16 -18 32 34">'+D[k]+'</svg>';if(k===deco)b.className='on';
   b.onclick=function(){deco=k;[].forEach.call($('orn').children,function(c){c.className=''});b.className='on'};$('orn').appendChild(b)});
 function draw(){
@@ -9322,7 +9318,7 @@ function draw(){
   $('hint').hidden=!n;
 }
 $('tree').onclick=function(e){var g=e.target.closest('[data-i]');if(g){openBox(g.getAttribute('data-i'));return}
-  var o=e.target.closest('[data-orn]');if(o){var b=balls[o.getAttribute('data-orn')];show('زينة '+(b.uid===uid?'مالتك':b.name),b.uid===uid?'هاي زينتك على الشجرة.':'حتى تكتبله، اضغط على صندوقه جوّه الشجرة 🎁')}};
+  var o=e.target.closest('[data-orn]');if(o){var b=balls[o.getAttribute('data-orn')];read(o.getAttribute('data-orn'))}};
 function show(t,b){$('dt').textContent=t;$('db').textContent=b;$('dlg').firstElementChild.style.background='';$('dlg').hidden=false}
 /* ---------- صناديق الأصدقاء والقالب ---------- */
 var PAPERS=['#fbf3e2','#fde4e4','#e4f4e8','#e3eefc','#f3e6fb'],EMO=['🎄','🎁','❄️','⭐','🦌','🕯️','💌','❤️'];
@@ -9372,6 +9368,11 @@ function editTpl(){
   };
 }
 $('dx').onclick=function(){$('dlg').hidden=true};
+function read(i){var b=balls[i],t='زينة '+b.name;
+  if(Date.now()<OPEN&&b.uid!==uid){show(t,'رسالة الزينة مقفولة لحد يوم الفتح 🔒\nوإذا تريد تكتبله، اضغط على صندوقه جوّه الشجرة 🎁');return}
+  show(t,'دا تنفتح...');
+  root.collection('msgs').doc(String(i)).get().then(function(d){$('db').textContent=(d.exists&&d.data().text)||'ما كتب رسالة على زينته.'},function(){$('db').textContent='ما گدرت أفتحها. جرّب بعد شوية.'});
+}
 function tick(){if(!root)return;var s=Math.floor((OPEN-Date.now())/1000);
   if(s>0){$('cd').textContent='تنفتح بعد '+Math.floor(s/86400)+' يوم و'+Math.floor(s/3600)%24+' ساعة و'+Math.floor(s/60)%60+' دقيقة';return}
   $('cd').textContent='انفتحت الشجرة! 🎉 اضغط على صندوقك';$('form').hidden=true;
@@ -9393,11 +9394,12 @@ $('go').onclick=function(){
   }).catch(function(){note('صار خطأ بالدخول. جرّب مرة ثانية.');$('go').hidden=false});
 };
 $('hang').onclick=function(){
-  var name=$('nm').value.trim(),text='';
+  var name=$('nm').value.trim(),text=$('msg').value.trim();
   if(!name){note('اكتب اسمك.');return}
   var free=[];for(var i=0;i<N;i++)if(!balls[i])free.push(i);
   if(!free.length){note('الشجرة امتلت.');return}
   if(busy)return;busy=true;$('hang').disabled=true;note('دا تتعلّق...');
+  randomBox();
   var slot=String(free[Math.floor(Math.random()*free.length)]),w=db.batch();
   w.set(root.collection('members').doc(uid),{slot:slot});
   w.set(root.collection('balls').doc(slot),{uid:uid,name:name,deco:pack()});
