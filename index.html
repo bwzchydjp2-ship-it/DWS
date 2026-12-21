@@ -3,7 +3,7 @@
 <head>
 <script>window.__dwsLang='ar';try{localStorage.removeItem('dwsLang')}catch(e){}</script>
 
-<script>(function(){var m=/^#tree-(admin-)?([A-Za-z0-9]{16,40}\.shelle-[0-9]{6})$/.exec(location.hash);if(m){window.__dwsTree=m[2];window.__dwsOwner=!!m[1]}})()</script>
+<script>(function(){var m=/^#tree-(admin-)?([A-Za-z0-9]{16,40}\.shelle-[0-9]{6})(?:\.([A-Za-z0-9]{28}))?$/.exec(location.hash);if(m){window.__dwsTree=m[2];window.__dwsOwner=!!m[1];window.__dwsAdm=m[1]?m[3]:''}})()</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -9116,16 +9116,25 @@ try{window.DWSAtm.base()}catch(e){}
 </script>
 <script>
 (function(){
-var TK=window.__dwsTree||'',OWNER=!!window.__dwsOwner;
+var TK=window.__dwsTree||'',OWNER=!!window.__dwsOwner,ADM=window.__dwsAdm||'';
 try{localStorage.removeItem('dws_tree');
-  if(OWNER){localStorage.setItem('dws_tree_owner',TK);history.replaceState(null,'',location.pathname+location.search)}
+  if(OWNER){localStorage.setItem('dws_tree_owner',TK);if(ADM)localStorage.setItem('dws_tree_adm',ADM);history.replaceState(null,'',location.pathname+location.search)}
   else if(!TK){TK=localStorage.getItem('dws_tree_owner')||'';OWNER=!!TK}
+  if(OWNER)ADM=localStorage.getItem('dws_tree_adm')||ADM;
 }catch(e){}
+/* تفعيل من داخل الموقع: 5 ضغطات سريعة على الشعار ثم لصق رابط الإدارة */
+(function(){var hd=document.querySelector('header'),logo=hd&&(hd.querySelector('h1')||hd),n=0,last=0;if(!logo)return;
+  logo.addEventListener('click',function(){var now=Date.now();n=now-last<700?n+1:1;last=now;if(n<5)return;n=0;
+    var v=prompt('الصق رابط شجرة الشلة مالتك');if(v===null)return;
+    var m=/#tree-admin-([A-Za-z0-9]{16,40}\.shelle-[0-9]{6})\.([A-Za-z0-9]{28})\s*$/.exec(v.trim());
+    if(!m){alert('هذا مو رابط الإدارة. انسخه كامل من ملف private-link.');return}
+    try{localStorage.setItem('dws_tree_owner',m[1]);localStorage.setItem('dws_tree_adm',m[2])}catch(e){alert('المتصفح ما گدر يحفظ.');return}
+    alert('تفعّلت خانة الشجرة ✓');location.reload()})})();
 if(TK.indexOf('.')<0)return;
 var OPEN=1798743600000,N=60;
 var host=document.createElement('div');host.id='dwsTree';document.body.appendChild(host);
 var sr=host.attachShadow({mode:'open'});
-function vis(on){host.style.cssText='display:block!important;visibility:visible!important;opacity:1!important;position:fixed;z-index:2147483646;'+(on?'inset:0':'left:12px;bottom:12px');$('page').hidden=!on;$('fab').hidden=on}
+function vis(on){host.style.cssText=on?'display:block!important;visibility:visible!important;opacity:1!important;position:fixed;inset:0;z-index:2147483646':'display:none';$('page').hidden=!on;$('fab').hidden=true}
 sr.innerHTML=`<style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 #fab{width:auto;border-radius:30px;padding:10px 16px;box-shadow:0 4px 14px #0008}
@@ -9136,6 +9145,10 @@ button{background:linear-gradient(#c1262d,#8c1118);cursor:pointer}button:disable
 #x{position:absolute;left:12px;top:12px;width:40px;height:40px;margin:0;padding:0;border-radius:50%}
 #tree{width:100%;height:auto;display:block}.o{cursor:pointer}
 #pick{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}#pick button{width:52px;height:56px;padding:2px;margin:0;background:#0d1a36cc}#pick button.on{border:3px solid #f3d98a;background:#2a3f70}#pick svg{width:100%;height:100%}
+#boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}#boxes h3{grid-column:1/-1;margin:4px;color:#f3d98a}
+#boxes button{margin:0;padding:6px 4px;background:#0d1a36cc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#boxes button.me{border:3px solid #f3d98a}#boxes svg{display:block;width:54px;height:54px;margin:auto}
+#dlg input,#dlg textarea{background:#fff;color:#3a1d14}#dlg label{display:block;text-align:right;font-weight:bold;margin-top:8px}#dlg .row{display:flex;gap:8px;justify-content:center}#dlg .row button{width:44px;height:44px;padding:0;border-radius:50%}#dlg .row button.on{outline:4px solid #e7b73f}
+.card{background:var(--paper);border:2px solid #c9a35a;border-radius:12px;padding:10px;margin:10px 0;text-align:right;color:#3a1d14}
 .li{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.3}}
 #dlg{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
 #dlg>div{background:#fbf3e2;color:#3a1d14;border:6px double #a4161f;border-radius:18px;padding:16px;width:100%;max-width:420px;max-height:85vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -9148,12 +9161,13 @@ button{background:linear-gradient(#c1262d,#8c1118);cursor:pointer}button:disable
 <div id="page" hidden><div id="bulbs"><b class="li" style="--c:#ff4d4d;animation-delay:0.0s"></b><b class="li" style="--c:#ffd84d;animation-delay:0.35s"></b><b class="li" style="--c:#4ddb7a;animation-delay:0.7s"></b><b class="li" style="--c:#4db8ff;animation-delay:1.0499999999999998s"></b><b class="li" style="--c:#ff4d4d;animation-delay:0.0s"></b><b class="li" style="--c:#ffd84d;animation-delay:0.35s"></b><b class="li" style="--c:#4ddb7a;animation-delay:0.7s"></b><b class="li" style="--c:#4db8ff;animation-delay:1.0499999999999998s"></b><b class="li" style="--c:#ff4d4d;animation-delay:0.0s"></b><b class="li" style="--c:#ffd84d;animation-delay:0.35s"></b><b class="li" style="--c:#4ddb7a;animation-delay:0.7s"></b><b class="li" style="--c:#4db8ff;animation-delay:1.0499999999999998s"></b></div><div id="sleigh">🦌🦌🛷🎅</div><main><button id="x" aria-label="إغلاق">✕</button>
 <h1>شجرة الشلة</h1>
 <button id="share" hidden>📤 دز الرابط للشلة</button>
+<button id="edit" hidden>✏️ قالب الرسالة</button>
 <section id="gate"><button id="go" hidden>حاول مرة ثانية</button></section>
 <section id="app" hidden><div id="cd"></div><div id="count"></div><svg id="tree" viewBox="0 0 400 540"></svg>
-<div id="form"><input id="nm" maxlength="24" placeholder="اسمك"><p>اختار زينتك</p><div id="pick"></div>
-<textarea id="msg" rows="4" maxlength="600" placeholder="رسالتك للشلة (تنقرا يوم الفتح)"></textarea><button id="hang">علّق على الشجرة</button></div></section>
+<div id="boxes"></div><div id="form"><input id="nm" maxlength="24" placeholder="اسمك"><p>اختار زينتك</p><div id="pick"></div>
+<textarea id="msg" rows="4" maxlength="600" placeholder="كلمة للشلة كلها (اختياري)"></textarea><button id="hang">علّق على الشجرة</button></div></section>
 <p id="note" role="status"></p></main>
-<div id="dlg" hidden><div><h3 id="dt"></h3><p id="db"></p><button id="dx">إغلاق</button></div></div></div>`;
+<div id="dlg" hidden><div><h3 id="dt"></h3><div id="db"></div><button id="dx">إغلاق</button></div></div></div>`;
 function $(i){return sr.getElementById(i)}
 /* ---------- الرسم ---------- */
 function rg(id,stops,a){return `<radialGradient id="${id}" ${a||'cx=".36" cy=".32" r=".72"'}>${stops.map(s=>`<stop offset="${s[0]}" stop-color="${s[1]}" stop-opacity="${s[2]==null?1:s[2]}"/>`).join('')}</radialGradient>`}
@@ -9248,11 +9262,65 @@ function draw(){
   $('form').hidden=Date.now()>=OPEN||n>=N||Object.keys(balls).some(function(k){return balls[k].uid===uid});
 }
 $('tree').onclick=function(e){var g=e.target.closest('[data-i]');if(g)read(g.getAttribute('data-i'))};
-function show(t,b){$('dt').textContent=t;$('db').textContent=b;$('dlg').hidden=false}
+function show(t,b){$('dt').textContent=t;$('db').textContent=b;$('dlg').firstElementChild.style.background='';$('dlg').hidden=false}
+/* ---------- صناديق الأصدقاء والقالب ---------- */
+var PAPERS=['#fbf3e2','#fde4e4','#e4f4e8','#e3eefc','#f3e6fb'],EMO=['🎄','🎁','❄️','⭐','🦌','🕯️','💌','❤️'];
+var DEF={title:'رسالة إلك',q:['أكثر شي أحبه بيك','ذكرى ما أنساها وياك','أمنيتي إلك بالسنة الجديدة'],color:PAPERS[0],emoji:'🎄',anon:true},tpl=DEF;
+function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function boxes(){
+  var w=$('boxes');w.textContent='';var ks=Object.keys(balls);if(!ks.length)return;
+  w.appendChild(mk('h3','','🎁 صناديق الشلة'));
+  ks.sort(function(a,b){return (balls[b].uid===uid)-(balls[a].uid===uid)||a-b}).forEach(function(k){
+    var b=mk('button',balls[k].uid===uid?'me':''),g=['rd','gb','gp','gr'][k%4];b.type='button';
+    b.innerHTML='<svg viewBox="0 0 60 60">'+gift(9,20,42,32,g)+'</svg>';
+    b.appendChild(mk('span','',balls[k].uid===uid?'صندوقي':balls[k].name));b.onclick=function(){openBox(k)};w.appendChild(b)});
+}
+function openBox(k){
+  var b=balls[k],mine=b.uid===uid,col=root.collection('box').doc(String(k)).collection('letters'),over=Date.now()>=OPEN;
+  if(mine){
+    if(!over){show('🎁 صندوقك','أصدقاؤك يكتبولك هنا. ينفتح يوم 31 الساعة 10 بالليل 🔒');return}
+    show('🎁 صندوقك','دا ينفتح...');
+    col.get().then(function(q){var d=$('db');d.textContent='';var n=0;
+      q.forEach(function(x){n++;var l=x.data(),c=mk('div','card');c.style.setProperty('--paper',tpl.color);c.appendChild(mk('b','',tpl.emoji+' من: '+(l.from||'مجهول')));
+        (l.a||[]).forEach(function(a,i){if(!a)return;c.appendChild(mk('div','',(l.q&&l.q[i]||'')+':'));c.appendChild(mk('p','',a))});d.appendChild(c)});
+      if(!n)d.textContent='ما وصلتك رسائل بالصندوق.'},function(){$('db').textContent='ما گدرت أفتحه. جرّب بعد شوية من نفس المتصفح.'});
+    return}
+  if(over){show('🎁 صندوق '+b.name,'انسدّت الكتابة. بس صاحب الصندوق يفتحه.');return}
+  show(tpl.emoji+' '+tpl.title+' · '+b.name,'دا يتحمّل...');$('dlg').firstElementChild.style.background=tpl.color;
+  col.doc(uid).get().then(function(x){return x.exists?x.data():{}},function(){return {}}).then(function(old){
+    var d=$('db');d.textContent='';var T=tpl,areas=T.q.map(function(q,i){d.appendChild(mk('label','',q));var a=mk('textarea');a.rows=2;a.maxLength=400;a.value=(old.a&&old.a[i])||'';d.appendChild(a);return a});
+    d.appendChild(mk('label','',T.anon?'من (خليه فارغ إذا تريد تبقى مجهول)':'من'));
+    var f=mk('input');f.maxLength=24;var me=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];f.value=old.from!=null?old.from:(me!=null?balls[me].name:'');d.appendChild(f);
+    var s=mk('button','',x_label(old)),m=mk('p');d.appendChild(s);d.appendChild(m);
+    s.onclick=function(){var ans=areas.map(function(a){return a.value.trim()}),from=f.value.trim();
+      if(!ans.some(Boolean)){m.textContent='اكتب شي أول.';return}
+      if(!T.anon&&!from){m.textContent='اكتب اسمك.';return}
+      s.disabled=true;m.textContent='دا تنحفظ...';
+      col.doc(uid).set({uid:uid,from:from,q:T.q,a:ans}).then(function(){m.textContent='انحطت بالصندوق ✓'},function(){m.textContent='ما انحفظت. جرّب مرة ثانية.'}).then(function(){s.disabled=false})};
+  });
+}
+function x_label(o){return o.a?'حفظ التعديل':'حطها بالصندوق 🎁'}
+function editTpl(){
+  show('✏️ قالب الرسالة','');var d=$('db');
+  function field(l,el){d.appendChild(mk('label','',l));d.appendChild(el);return el}
+  var ti=field('العنوان',mk('input'));ti.maxLength=40;ti.value=tpl.title;
+  var qs=field('الأسئلة (كل سؤال بسطر، أكثر شي 5)',mk('textarea'));qs.rows=6;qs.value=tpl.q.join('\n');
+  var color=tpl.color,emoji=tpl.emoji;
+  function row(l,list,cur,fill,pick){var r=field(l,mk('div','row'));r.style.flexWrap='wrap';list.forEach(function(v){var b=mk('button',v===cur?'on':'');b.type='button';fill(b,v);b.onclick=function(){[].forEach.call(r.children,function(c){c.className=''});b.className='on';pick(v)};r.appendChild(b)})}
+  row('لون الورقة',PAPERS,color,function(b,v){b.style.background=v},function(v){color=v;$('dlg').firstElementChild.style.background=v});
+  row('الزخرفة',EMO,emoji,function(b,v){b.textContent=v;b.style.background='#fff'},function(v){emoji=v});
+  var an=mk('input');an.type='checkbox';an.checked=tpl.anon;an.style.width='auto';var al=mk('label');al.appendChild(an);al.appendChild(document.createTextNode(' أسمح برسائل مجهولة'));d.appendChild(al);
+  var s=mk('button','','حفظ القالب'),m=mk('p');d.appendChild(s);d.appendChild(m);$('dlg').firstElementChild.style.background=color;
+  s.onclick=function(){var q=qs.value.split('\n').map(function(v){return v.trim().slice(0,80)}).filter(Boolean).slice(0,5);
+    if(!q.length){m.textContent='اكتب سؤال واحد على الأقل.';return}
+    var n={title:ti.value.trim()||DEF.title,q:q,color:color,emoji:emoji,anon:an.checked};m.textContent='دا ينحفظ...';
+    root.collection('admins').doc(uid).set({s:ADM}).then(function(){return root.collection('config').doc('tpl').set(n)}).then(function(){tpl=n;m.textContent='انحفظ القالب ✓'},function(){m.textContent='ما انحفظ. تأكد من قواعد Firebase الجديدة ومن رابطك الجديد.'});
+  };
+}
 $('dx').onclick=function(){$('dlg').hidden=true};
 function read(i){var b=balls[i];
   if(Date.now()<OPEN&&b.uid!==uid){show(b.name,'الرسالة مقفولة لحد يوم الفتح 🔒');return}
-  root.collection('msgs').doc(String(i)).get().then(function(d){show(b.name,d.exists?d.data().text:'')},function(){show(b.name,'ما گدرت أفتحها. تأكد من ساعة جهازك وجرّب بعد شوية.')});
+  root.collection('msgs').doc(String(i)).get().then(function(d){show(b.name,(d.exists&&d.data().text)||'ما كتب كلمة للشلة.')},function(){show(b.name,'ما گدرت أفتحها. تأكد من ساعة جهازك وجرّب بعد شوية.')});
 }
 function tick(){if(!root)return;var s=Math.floor((OPEN-Date.now())/1000);
   if(s>0){$('cd').textContent='تنفتح بعد '+Math.floor(s/86400)+' يوم و'+Math.floor(s/3600)%24+' ساعة و'+Math.floor(s/60)%60+' دقيقة';return}
@@ -9268,13 +9336,15 @@ $('go').onclick=function(){
     uid=u.uid;return sha(TK.replace('.','|'))}).then(function(k){
     var r=db.collection('dwsTrees').doc(k);
     r.collection('balls').onSnapshot(function(q){balls={};q.forEach(function(d){balls[d.id]=d.data()});root=r;
-      if(!started){started=true;$('gate').hidden=true;$('app').hidden=false;note('');setInterval(tick,30000)}draw();tick()},
+      if(!started){r.collection('config').doc('tpl').onSnapshot(function(d){if(d.exists)tpl=d.data();if(OWNER&&ADM)$('edit').hidden=false},function(){})}
+     
+      if(!started){started=true;$('gate').hidden=true;$('app').hidden=false;note('');setInterval(tick,30000)}draw();boxes();tick()},
       function(){note('ما انفتحت الشجرة. تأكد من الرابط.');$('go').hidden=false});
   }).catch(function(){note('صار خطأ بالدخول. جرّب مرة ثانية.');$('go').hidden=false});
 };
 $('hang').onclick=function(){
   var name=$('nm').value.trim(),text=$('msg').value.trim();
-  if(!name||!text){note('اكتب اسمك ورسالتك.');return}
+  if(!name){note('اكتب اسمك.');return}
   var free=[];for(var i=0;i<N;i++)if(!balls[i])free.push(i);
   if(!free.length){note('الشجرة امتلت.');return}
   if(busy)return;busy=true;$('hang').disabled=true;note('دا تتعلّق...');
@@ -9286,7 +9356,10 @@ $('hang').onclick=function(){
 };
 var opened=false;function open_(){vis(true);mood();if(!opened){opened=true;$('go').onclick()}}
 $('fab').onclick=open_;$('x').onclick=function(){vis(false)};
-if(OWNER){$('share').hidden=false;
+if(OWNER){$('share').hidden=false;$('edit').onclick=editTpl;
+  var nav=document.getElementById('tRep');
+  if(nav){var tab=document.createElement('a');tab.id='tTree';tab.href='#';tab.textContent='🌲 شجرة الشلة';tab.onclick=function(e){e.preventDefault();e.stopPropagation();open_()};nav.parentNode.appendChild(tab);
+    var st=document.createElement('style');st.textContent='nav:has(>#tTree){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;width:100%;max-width:560px;margin-inline:auto;box-sizing:border-box}nav:has(>#tTree)>a{margin:0!important;padding:8px 2px!important;font-size:13px!important;min-width:0!important;text-align:center;box-sizing:border-box}';document.head.appendChild(st)}
   $('share').onclick=function(){var u=location.href.split('#')[0]+'#tree-'+TK;
     function copy(){(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){note('انتسخ الرابط ✓ دزه للشلة')},function(){prompt('انسخ الرابط',u)})}
     if(navigator.share)navigator.share({title:'شجرة الشلة',url:u}).catch(function(e){if(!e||e.name!=='AbortError')copy()});else copy()};
