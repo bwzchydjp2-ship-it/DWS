@@ -9827,9 +9827,25 @@ $('hang').onclick=function(){
 /* ---------- فيديو الشجرة 15 ثانية (HD + زينة) ---------- */
 var recording=false,TITLE=sr.querySelector('h1').textContent;
 function treeImage(){
-  var svg=$('tree').cloneNode(true),vb=svg.getAttribute('viewBox').split(' '),H=+vb[3];
+  var svg=$('tree').cloneNode(true),H;
+  /* الفيديو: بدون أسماء، والهدايا مرتبة ومتكدسة بشكل هرم تحت الشجرة */
+  [].forEach.call(svg.querySelectorAll('[data-i]'),function(g){g.parentNode.removeChild(g)});
+  var gp=svg.querySelector('path[fill="#a9c4e6"]'),gimg=svg.querySelector('image[width="400"][height="540"]'),
+    ks=Object.keys(balls).sort(function(a,b){return a-b}),W=[],left=ks.length,c;
+  while(left>55){W.push(10);left-=10}
+  c=1;while(c*(c+1)/2<left)c++;
+  for(;left>0&&c>0;c--){var tk=Math.min(c,left);W.push(tk);left-=tk}
+  W.reverse();
+  var G='',idx=0,YB=516,SP=24;
+  W.forEach(function(cnt,r){for(var j=0;j<cnt;j++){var i=ks[idx++],b=balls[i],px=200+(j-(cnt-1)/2)*34,py=YB+r*SP-15;
+    G+='<g transform="translate('+px+' '+py+')"><g transform="scale(1.25)">'+box(codeOf(b,i))+'</g></g>'}});
+  H=Math.max(560,Math.round(YB+Math.max(W.length-1,0)*SP+48));
+  if(gp)gp.parentNode.removeChild(gp);
+  if(gimg)gimg.insertAdjacentHTML('beforebegin','<path d="M0 498Q100 470 200 486T400 480V'+(H-16)+'Q400 '+H+' 384 '+H+'H16Q0 '+H+' 0 '+(H-16)+'Z" fill="#a9c4e6"/>');
+  svg.insertAdjacentHTML('beforeend',G);
+  [].forEach.call(svg.querySelectorAll('text'),function(t){t.parentNode.removeChild(t)});
+  svg.setAttribute('viewBox','0 0 400 '+H);
   svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width',1600);svg.setAttribute('height',H*4);
-  [].forEach.call(svg.querySelectorAll('[data-i]'),function(g){var b=balls[g.getAttribute('data-i')],t=g.querySelector('text');if(b&&t&&b.uid===uid)t.textContent=Array.from(String(b.name)).slice(0,7).join('')});
   return new Promise(function(ok,no){var im=new Image();im.onload=function(){setTimeout(function(){ok(im)},400)};im.onerror=no;
     im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg))});
 }
