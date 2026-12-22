@@ -9125,6 +9125,79 @@ try{window.DWSAtm.base()}catch(e){}
 })();
 </script>
 <script>
+/* إدارة الأشجار: تظهر بس لصاحب رابط إدارة GSG */
+(function(){
+var KEY='122df1783062a8a2d9968137307002951cb46030678961e9b78cd6e36d93e5fa',check=null;
+function isBoss(){
+  if(check)return check;
+  var adm='';try{adm=localStorage.getItem('dws_tree_adm')||''}catch(e){}
+  var u=window.firebase&&firebase.apps.length&&firebase.auth().currentUser;
+  if(!adm||!u)return Promise.resolve(false);
+  return check=firebase.firestore().collection('dwsTrees').doc(KEY).collection('admins').doc(u.uid).set({s:adm})
+    .then(function(){return true},function(){check=null;return false});
+}
+function remove(root,id,b){
+  var box=root.collection('box').doc(id).collection('letters');
+  return box.get().then(function(q){
+    var w=root.firestore.batch();
+    q.forEach(function(d){w.delete(d.ref)});
+    w.delete(root.collection('msgs').doc(id));
+    w.delete(root.collection('members').doc(b.uid));
+    w.delete(root.collection('balls').doc(id));
+    return w.commit();
+  });
+}
+function fail(e){alert('ما تمت العملية. تأكد إنك نشرت القواعد الجديدة.\n'+((e&&e.code)||''))}
+function el(tag,text,fn){var e=document.createElement(tag);if(text)e.textContent=text;if(fn)e.onclick=fn;return e}
+function panel(sr,root){
+  var dlg=sr.getElementById('dlg'),db=sr.getElementById('db');
+  sr.getElementById('dt').textContent='⚙️ إدارة الشجرة';
+  dlg.firstElementChild.style.background='';db.textContent='دا يتحمّل...';dlg.hidden=false;
+  root.collection('balls').get().then(function(q){
+    var all=[];q.forEach(function(d){all.push([d.id,d.data()])});
+    db.textContent=all.length?'':'الشجرة فارغة.';
+    all.forEach(function(x){
+      var row=el('div');row.appendChild(el('b',x[1].name));
+      row.appendChild(el('button','✏️ تعديل الاسم',function(){
+        var n=prompt('الاسم الجديد',x[1].name);if(!n||!n.trim())return;
+        root.collection('balls').doc(x[0]).update({name:n.trim().slice(0,24)}).then(function(){panel(sr,root)},fail);
+      }));
+      row.appendChild(el('button','🗑️ حذف الزينة والصندوق',function(){
+        if(confirm('تحذف زينة وصندوق '+x[1].name+'؟'))remove(root,x[0],x[1]).then(function(){panel(sr,root)},fail);
+      }));
+      db.appendChild(row);
+    });
+    if(all.length)db.appendChild(el('button','🧹 فرمتة الشجرة كلها',function(){
+      if(prompt('راح تنمسح كل الزينة والصناديق والرسائل وما ترجع. اكتب: فرمتة')!=='فرمتة')return;
+      all.reduce(function(p,x){return p.then(function(){return remove(root,x[0],x[1])})},Promise.resolve())
+        .then(function(){panel(sr,root)},fail);
+    }));
+  },fail);
+}
+var wiped=false;
+function wipeGSG(db){
+  if(wiped||Date.now()>Date.parse('2026-12-25T00:00:00+03:00'))return;wiped=true;
+  var g=db.collection('dwsTrees').doc(KEY),flag=g.collection('config').doc('reset1');
+  flag.get().then(function(f){
+    if(f.exists)return;
+    return g.collection('balls').get().then(function(q){
+      var all=[];q.forEach(function(d){all.push(d)});
+      return all.reduce(function(p,d){return p.then(function(){return remove(g,d.id,d.data())})},Promise.resolve());
+    }).then(function(){return flag.set({at:Date.now()})}).then(function(){alert('تفرمتت شجرة GSG ✓')});
+  }).catch(function(e){wiped=false;fail(e)});
+}
+window.__dwsBoss=function(sr,root){
+  if(!root)return;
+  isBoss().then(function(ok){
+    if(ok)wipeGSG(root.firestore);
+    if(!ok||sr.getElementById('boss'))return;
+    var b=el('button','⚙️ إدارة الشجرة',function(){panel(sr,root)});b.id='boss';
+    sr.getElementById('app').prepend(b);
+  });
+};
+})();
+</script>
+<script>
 (function(){
 /* خارج موسم الكريسمس: الشجرة مخفية */
 if(!window.DWSX){if(((window.__dwsTree&&!window.__dwsOwner)||(window.__dwsTree2&&!window.__dwsOwner2)||(window.__dwsTree3&&!window.__dwsOwner3))&&!document.getElementById('dwsSleep')){var c=document.createElement('div');c.id='dwsSleep';c.textContent='🌲 الشجرة نايمة هسه، وترجع يوم 1 كانون الأول.';c.style.cssText='position:fixed;inset:0;z-index:2147483646;display:flex!important;visibility:visible!important;align-items:center;justify-content:center;text-align:center;padding:30px;background:#0b1634;color:#f6efe0;font:20px Tahoma,sans-serif;direction:rtl';document.body.appendChild(c)}return}
@@ -9344,6 +9417,7 @@ function randomBox(){var R=function(n){return Math.floor(Math.random()*n)},c=R(8
 Object.keys(D).forEach(function(k){var b=document.createElement('button');b.type='button';b.innerHTML='<svg viewBox="-16 -18 32 34">'+D[k]+'</svg>';if(k===deco)b.className='on';
   b.onclick=function(){deco=k;[].forEach.call($('orn').children,function(c){c.className=''});b.className='on'};$('orn').appendChild(b)});
 function draw(){
+  window.__dwsBoss&&window.__dwsBoss(sr,root);
   var ks=Object.keys(balls).sort(function(a,b){return (balls[b].uid===uid)-(balls[a].uid===uid)||a-b});
   var PER=7,rows=Math.ceil(ks.length/PER),H=Math.max(560,500+rows*42+14);
   $('tree').setAttribute('viewBox','0 0 400 '+H);
@@ -9409,10 +9483,10 @@ function editTpl(){
   };
 }
 $('dx').onclick=function(){$('dlg').hidden=true};
-function read(i){var b=balls[i],t='زينة '+b.name;
-  if(Date.now()<OPEN&&b.uid!==uid){show(t,'رسالة الزينة مقفولة لحد يوم الفتح 🔒\nوإذا تريد تكتبله، اضغط على صندوقه جوّه الشجرة 🎁');return}
+function read(i){var b=balls[i],t=b.name;
+  if(Date.now()<OPEN&&b.uid!==uid){show(t,'الرسالة مقفولة لحد يوم الفتح 🔒\nوإذا تريد تكتبله، اضغط على صندوقه جوّه الشجرة 🎁');return}
   show(t,'دا تنفتح...');
-  root.collection('msgs').doc(String(i)).get().then(function(d){$('db').textContent=(d.exists&&d.data().text)||'ما كتب رسالة على زينته.'},function(){$('db').textContent='ما گدرت أفتحها. جرّب بعد شوية.'});
+  root.collection('msgs').doc(String(i)).get().then(function(d){$('db').textContent=(d.exists&&d.data().text)||'ما كتب رسالة.'},function(){$('db').textContent='ما گدرت أفتحها. جرّب بعد شوية.'});
 }
 function tick(){if(!root)return;var s=Math.floor((OPEN-Date.now())/1000);
   $('vid').hidden=!(s<=0||OWNER);
@@ -9783,6 +9857,7 @@ function randomBox(){var R=function(n){return Math.floor(Math.random()*n)},c=R(8
 Object.keys(D).forEach(function(k){var b=document.createElement('button');b.type='button';b.innerHTML='<svg viewBox="-16 -18 32 34">'+D[k]+'</svg>';if(k===deco)b.className='on';
   b.onclick=function(){deco=k;[].forEach.call($('orn').children,function(c){c.className=''});b.className='on'};$('orn').appendChild(b)});
 function draw(){
+  window.__dwsBoss&&window.__dwsBoss(sr,root);
   var ks=Object.keys(balls).sort(function(a,b){return (balls[b].uid===uid)-(balls[a].uid===uid)||a-b});
   var PER=7,rows=Math.ceil(ks.length/PER),H=Math.max(560,500+rows*42+14);
   $('tree').setAttribute('viewBox','0 0 400 '+H);
@@ -9848,10 +9923,10 @@ function editTpl(){
   };
 }
 $('dx').onclick=function(){$('dlg').hidden=true};
-function read(i){var b=balls[i],t='زينة '+b.name;
-  if(Date.now()<OPEN&&b.uid!==uid){show(t,'رسالة الزينة مقفولة لحد يوم الفتح 🔒\nوإذا تريد تكتبله، اضغط على صندوقه جوّه الشجرة 🎁');return}
+function read(i){var b=balls[i],t=b.name;
+  if(Date.now()<OPEN&&b.uid!==uid){show(t,'الرسالة مقفولة لحد يوم الفتح 🔒\nوإذا تريد تكتبله، اضغط على صندوقه جوّه الشجرة 🎁');return}
   show(t,'دا تنفتح...');
-  root.collection('msgs').doc(String(i)).get().then(function(d){$('db').textContent=(d.exists&&d.data().text)||'ما كتب رسالة على زينته.'},function(){$('db').textContent='ما گدرت أفتحها. جرّب بعد شوية.'});
+  root.collection('msgs').doc(String(i)).get().then(function(d){$('db').textContent=(d.exists&&d.data().text)||'ما كتب رسالة.'},function(){$('db').textContent='ما گدرت أفتحها. جرّب بعد شوية.'});
 }
 function tick(){if(!root)return;var s=Math.floor((OPEN-Date.now())/1000);
   $('vid').hidden=!(s<=0||OWNER);
@@ -10276,6 +10351,7 @@ function randomBox(){var R=function(n){return Math.floor(Math.random()*n)},c=R(8
 Object.keys(D).forEach(function(k){var b=document.createElement('button');b.type='button';b.innerHTML='<svg viewBox="-16 -18 32 34">'+D[k]+'</svg>';if(k===deco)b.className='on';
   b.onclick=function(){deco=k;[].forEach.call($('orn').children,function(c){c.className=''});b.className='on'};$('orn').appendChild(b)});
 function draw(){
+  window.__dwsBoss&&window.__dwsBoss(sr,root);
   var ks=Object.keys(balls).sort(function(a,b){return (balls[b].uid===uid)-(balls[a].uid===uid)||a-b});
   var PER=7,rows=Math.ceil(ks.length/PER),H=Math.max(560,500+rows*42+14);
   $('tree').setAttribute('viewBox','0 0 400 '+H);
@@ -10314,7 +10390,7 @@ function openBox(k){
   show('🎁 هدية لصندوق '+b.name,'دا يتحمّل...');
   col.doc(uid).get().then(function(y){return y.exists?y.data():{}},function(){return {}}).then(function(old){
     var d=$('db');d.textContent='';d.appendChild(mk('label','','اختار لحد 3 ألعاب'));
-    var oq=old.q||[],picked=(old.a||[]).filter(function(v,i){return oq[i]!=='card'}).slice(0,3),grid=mk('div','row');grid.style.flexWrap='wrap';d.appendChild(grid);
+    var oq=old.q||[],picked=(old.a||[]).filter(function(v,i){return oq[i]!=='card'&&Object.prototype.hasOwnProperty.call(TA,v)}).slice(0,3),grid=mk('div','row');grid.style.flexWrap='wrap';d.appendChild(grid);
     TOYS.forEach(function(v){var btn=mk('button',picked.indexOf(v[0])>=0?'on':'');btn.innerHTML=toyArt(v[0]);btn.type='button';btn.title=v[1];btn.setAttribute('aria-label',v[1]);btn.style.cssText='width:64px;height:68px;padding:3px;background:#fff;border-radius:14px';
       btn.onclick=function(){var i=picked.indexOf(v[0]);if(i>=0)picked.splice(i,1);else if(picked.length<3)picked.push(v[0]);else return;btn.className=i>=0?'':'on'};grid.appendChild(btn)});
     d.appendChild(mk('label','','💌 البطاقة (اختياري)'));var card=mk('textarea');card.rows=3;card.maxLength=300;card.placeholder='اكتب كلمة حلوة ويّة هديتك';card.value=oq.indexOf('card')>=0?old.a[oq.indexOf('card')]:'';d.appendChild(card);
@@ -10552,7 +10628,7 @@ button{background:linear-gradient(#c1262d,#8c1118);cursor:pointer}button:disable
 <h1>شجرتي</h1>
 <button id="modify" hidden>✏️ عدّل الشجرة</button>
 <button id="share" hidden>📤 دز الرابط للشلة</button>
-<section id="make" hidden><p>سمّي شجرتك</p><input id="mn" maxlength="24" placeholder="اسم الشجرة"><p>اختار اللون</p><div id="mc" class="ch"></div><p>اختار النوع</p><div id="mt" class="ch"></div><button id="create">🌲 سوّي شجرتي</button><button id="cancel" type="button" hidden>إلغاء</button></section>
+<section id="make" hidden><p>سمّي شجرتك</p><input id="mn" maxlength="24" placeholder="اسم الشجرة"><p>اختار اللون</p><div id="mc" class="ch"></div><div id="mt" class="ch" hidden></div><button id="create">🌲 سوّي شجرتي</button><button id="cancel" type="button" hidden>إلغاء</button></section>
 <section id="gate"><button id="go" hidden>حاول مرة ثانية</button></section>
 <section id="app" hidden><div id="cd"></div><div id="count"></div><button id="vid" hidden>🎬 فيديو الشجرة (15 ثانية)</button><svg id="tree" viewBox="0 0 400 540"></svg>
 <p id="hint" hidden>اضغط على صندوق صديقك جوّه الشجرة حتى تحطله لعبة 🧸</p><div id="form"><input id="nm" maxlength="24" placeholder="اسمك"><p>اختار زينتك (تتعلّق على الشجرة)</p><div id="orn"></div><p id="bx">وينحطلك صندوق هدية عشوائي جوّه الشجرة 🎁</p>
@@ -10762,7 +10838,44 @@ function box(code){var sh=+code[0],c=BC[+code[1]],r=RC[+code[2]],p=+code[3],w=[2
 function randomBox(){var R=function(n){return Math.floor(Math.random()*n)},c=R(8),r;do r=R(5);while(BC[c]===RC[r]||(c===0&&r===2)||(c===2&&r===3)||(c===6&&r===1));des=[R(3),c,r,R(5)]}
 Object.keys(D).forEach(function(k){var b=document.createElement('button');b.type='button';b.innerHTML='<svg viewBox="-16 -18 32 34">'+D[k]+'</svg>';if(k===deco)b.className='on';
   b.onclick=function(){deco=k;[].forEach.call($('orn').children,function(c){c.className=''});b.className='on'};$('orn').appendChild(b)});
+var asked=false;
+/* إكمال الخيارات الناقصة بعد تغيير نوع الشجرة */
+function missing(){
+  if(asked||TYPE==='orn'||Date.now()>=OPEN)return;
+  var mine=Object.keys(balls).filter(function(k){return balls[k].uid===uid})[0];
+  if(mine==null)return;asked=true;
+  var none=function(){return null};
+  var own=root.collection('msgs').doc(mine).get().then(function(d){return !d.exists||!d.data().text},function(){return true});
+  var boxes=Promise.all(Object.keys(balls).filter(function(k){return k!==mine}).map(function(k){
+    return root.collection('box').doc(k).collection('letters').doc(uid).get().then(function(d){
+      if(!d.exists)return k;
+      var l=d.data(),toy=(l.q||[]).indexOf('card')>=0||(l.a||[]).some(function(v){return Object.prototype.hasOwnProperty.call(TA,v)});
+      return toy===(TYPE==='toy')?null:k;
+    },none);
+  }));
+  Promise.all([own,boxes]).then(function(r){
+    var need=r[0],list=r[1].filter(function(k){return k!==null});
+    if(!need&&!list.length)return;
+    var b=document.createElement('button');b.type='button';b.textContent='✨ أكمل الناقص';
+    function open(){
+      show('✨ ناقصك','');var d=$('db');
+      if(need){
+        var t=document.createElement('textarea');t.rows=3;t.maxLength=600;t.placeholder='رسالة زينتك';
+        var sv=document.createElement('button');sv.textContent='حفظ رسالة زينتي';
+        sv.onclick=function(){var v=t.value.trim();if(!v)return;sv.disabled=true;
+          root.collection('msgs').doc(mine).set({uid:uid,text:v}).then(function(){need=false;sv.textContent='انحفظت ✓'},function(e){sv.disabled=false;sv.textContent=why(e)})};
+        d.appendChild(t);d.appendChild(sv);
+      }
+      list.forEach(function(k){if(!balls[k])return;var x=document.createElement('button');
+        x.textContent=(TYPE==='msg'?'💌 اكتب رسالة إلى ':'🧸 حط هدية لـ ')+balls[k].name;
+        x.onclick=function(){list=list.filter(function(n){return n!==k});openBox(k)};d.appendChild(x)});
+    }
+    b.onclick=open;$('app').prepend(b);open();
+  });
+}
 function draw(){
+  setTimeout(missing,0);
+  window.__dwsBoss&&window.__dwsBoss(sr,root);
   var ks=Object.keys(balls).sort(function(a,b){return (balls[b].uid===uid)-(balls[a].uid===uid)||a-b});
   var PER=7,rows=Math.ceil(ks.length/PER),H=Math.max(560,500+rows*42+14);
   $('tree').setAttribute('viewBox','0 0 400 '+H);
@@ -10802,7 +10915,7 @@ function openToy(k){
   show('🎁 هدية لصندوق '+b.name,'دا يتحمّل...');
   col.doc(uid).get().then(function(y){return y.exists?y.data():{}},function(){return {}}).then(function(old){
     var d=$('db');d.textContent='';d.appendChild(mk('label','','اختار لحد 3 ألعاب'));
-    var oq=old.q||[],picked=(old.a||[]).filter(function(v,i){return oq[i]!=='card'}).slice(0,3),grid=mk('div','row');grid.style.flexWrap='wrap';d.appendChild(grid);
+    var oq=old.q||[],picked=(old.a||[]).filter(function(v,i){return oq[i]!=='card'&&Object.prototype.hasOwnProperty.call(TA,v)}).slice(0,3),grid=mk('div','row');grid.style.flexWrap='wrap';d.appendChild(grid);
     TOYS.forEach(function(v){var btn=mk('button',picked.indexOf(v[0])>=0?'on':'');btn.innerHTML=toyArt(v[0]);btn.type='button';btn.title=v[1];btn.setAttribute('aria-label',v[1]);btn.style.cssText='width:64px;height:68px;padding:3px;background:#fff;border-radius:14px';
       btn.onclick=function(){var i=picked.indexOf(v[0]);if(i>=0)picked.splice(i,1);else if(picked.length<3)picked.push(v[0]);else return;btn.className=i>=0?'':'on'};grid.appendChild(btn)});
     d.appendChild(mk('label','','💌 البطاقة (اختياري)'));var card=mk('textarea');card.rows=3;card.maxLength=300;card.placeholder='اكتب كلمة حلوة ويّة هديتك';card.value=oq.indexOf('card')>=0?old.a[oq.indexOf('card')]:'';d.appendChild(card);
@@ -10844,13 +10957,13 @@ function openLetter(k){
   });
 }
 function x_label(o){return o.a?'حفظ التعديل':'حطها بالصندوق 🎁'}
-function readMsg(i){var b=balls[i],t='زينة '+b.name;
-  if(Date.now()<OPEN&&b.uid!==uid){show(t,'رسالة الزينة مقفولة لحد يوم الفتح 🔒\nوإذا تريد تكتبله، اضغط على صندوقه جوّه الشجرة 🎁');return}
+function readMsg(i){var b=balls[i],t=b.name;
+  if(Date.now()<OPEN&&b.uid!==uid){show(t,'الرسالة مقفولة لحد يوم الفتح 🔒\nوإذا تريد تكتبله، اضغط على صندوقه جوّه الشجرة 🎁');return}
   show(t,'دا تنفتح...');
-  root.collection('msgs').doc(String(i)).get().then(function(d){$('db').textContent=(d.exists&&d.data().text)||'ما كتب رسالة على زينته.'},function(){$('db').textContent='ما گدرت أفتحها. جرّب بعد شوية.'});
+  root.collection('msgs').doc(String(i)).get().then(function(d){$('db').textContent=(d.exists&&d.data().text)||'ما كتب رسالة.'},function(){$('db').textContent='ما گدرت أفتحها. جرّب بعد شوية.'});
 }
 function openBox(k){if(TYPE==='msg')openLetter(k);else if(TYPE==='toy')openToy(k)}
-function read(i){if(TYPE==='msg')readMsg(i);else show('زينة '+balls[i].name,'🎄')}
+function read(i){readMsg(i)}
 function tick(){if(!root)return;var s=Math.floor((OPEN-Date.now())/1000);
   $('vid').hidden=!(s<=0||OWNER);
   if(s>0){$('cd').textContent='تنفتح بعد '+Math.floor(s/86400)+' يوم و'+Math.floor(s/3600)%24+' ساعة و'+Math.floor(s/60)%60+' دقيقة';return}
@@ -10876,9 +10989,9 @@ function load(){
     var r=db.collection('userTrees').doc(TK);
     return r.get().then(function(d){
       if(!d.exists){fail('ما لگيت هاي الشجرة. تأكد من الرابط.');return}
-      var t=d.data();NAME=String(t.name);COLOR=has(COLORS,t.color)?t.color:'snow';TYPE=has(TYPES,t.type)?t.type:'toy';
+      var t=d.data();NAME=String(t.name);COLOR=has(COLORS,t.color)?t.color:'snow';TYPE='toy';
       TITLE_EL.textContent=NAME;TITLE=NAME;$('modify').hidden=!(OWNER&&t.owner===uid);
-      $('msg').hidden=TYPE!=='msg';$('bx').hidden=TYPE==='orn';
+      $('msg').hidden=false;$('msg').placeholder='رسالة (اختياري)';$('nm').placeholder='اسمك (اختياري)';$('bx').hidden=TYPE==='orn';
       $('hint').textContent=TYPE==='msg'?'اضغط على صندوق صديقك جوّه الشجرة حتى تكتبله 💌':'اضغط على صندوق صديقك جوّه الشجرة حتى تحطله لعبة 🧸';
       r.collection('balls').onSnapshot(function(q){balls={};q.forEach(function(d){balls[d.id]=d.data()});root=r;
         if(!started){started=true;$('gate').hidden=true;$('app').hidden=false;note('');setInterval(tick,30000)}draw();tick()},
@@ -10908,8 +11021,8 @@ $('create').onclick=function(){
   }).catch(function(e){note(why(e));$('create').disabled=false});
 };
 $('hang').onclick=function(){
-  var name=$('nm').value.trim(),text=TYPE==='msg'?$('msg').value.trim():'';
-  if(!name){note('اكتب اسمك.');return}
+  var name=$('nm').value.trim(),text=$('msg').value.trim();
+  name=name||'مجهول';
   var free=[],lim=60*(1+Math.floor(Object.keys(balls).length/45));for(var i=0;i<lim;i++)if(!balls[i])free.push(i);
   if(!free.length){note('الشجرة امتلت.');return}
   if(busy)return;busy=true;$('hang').disabled=true;note('دا تتعلّق...');
