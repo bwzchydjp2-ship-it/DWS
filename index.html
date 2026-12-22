@@ -9126,27 +9126,27 @@ try{window.DWSAtm.base()}catch(e){}
 </script>
 <script>
 /* فيديو الشجرة: الزينة والصناديق تنضاف بالتدريج */
-window.__dwsLayers=function(tree,makeBase){
+window.__dwsLayers=function(svg){
   var ser=new XMLSerializer(),NS='http://www.w3.org/2000/svg';
-  var defs=Array.prototype.map.call(tree.querySelectorAll('defs'),function(d){return ser.serializeToString(d)}).join('');
-  var nodes=Array.prototype.slice.call(tree.querySelectorAll('g[data-orn],g[data-i]:not(.bead)'));
-  var items=nodes.map(function(g){
+  var defs=Array.prototype.map.call(svg.querySelectorAll('defs'),function(d){return ser.serializeToString(d)}).join('');
+  var items=Array.prototype.slice.call(svg.querySelectorAll('g[data-orn],g.vg,g[data-i]:not(.bead)')).map(function(g){
     var m=/translate\(\s*([-\d.]+)[ ,]+([-\d.]+)/.exec(g.getAttribute('transform')||'')||[0,200,300];
-    return {x:+m[1],y:+m[2],box:!g.hasAttribute('data-orn'),
+    var a={x:+m[1],y:+m[2],box:!g.hasAttribute('data-orn'),
       src:'<svg xmlns="'+NS+'" viewBox="'+(m[1]-32)+' '+(m[2]-36)+' 64 68" width="256" height="272">'+defs+ser.serializeToString(g)+'</svg>'};
+    g.parentNode.removeChild(g);return a;
   });
-  /* الزينة أول من الوسط للأطراف، وبعدها الصناديق */
+  /* الزينة من الوسط للأطراف، وبعدها الهدايا تتكدس من جوه لفوق. ترتيب الرسم يبقى مثل ما هو */
   function far(a){return Math.hypot(a.x-200,a.y-300)}
-  items.sort(function(a,b){return a.box-b.box||(a.box?0:far(a)-far(b))});
-  var holes=nodes.map(function(g){var h=document.createComment('');g.parentNode.replaceChild(h,g);return h});
-  var base;
-  try{base=makeBase()}finally{holes.forEach(function(h,i){h.parentNode.replaceChild(nodes[i],h)})}
-  var orn=items.filter(function(a){return !a.box}).length,box=items.length-orn,oi=0,bi=0;
-  items.forEach(function(a){a.at=a.box?8.5+4*(bi++)/Math.max(box,1):1.2+7*(oi++)/Math.max(orn,1)});
-  return Promise.all([base].concat(items.map(function(a){return new Promise(function(ok){
-    var im=new Image();im.onload=function(){a.im=im;ok()};im.onerror=function(){ok()};
-    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(a.src);
-  })}))).then(function(r){r[0].items=items;return r[0]});
+  var orn=items.filter(function(a){return !a.box}).sort(function(a,b){return far(a)-far(b)});
+  var box=items.filter(function(a){return a.box}).sort(function(a,b){return b.y-a.y||a.x-b.x});
+  orn.forEach(function(a,i){a.at=1.2+7*i/orn.length});
+  box.forEach(function(a,i){a.at=8.5+4*i/box.length});
+  return function(im){
+    return Promise.all(items.map(function(a){return new Promise(function(ok){
+      var s=new Image();s.onload=function(){a.im=s;ok()};s.onerror=function(){ok()};
+      s.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(a.src);
+    })})).then(function(){im.items=items;return im});
+  };
 };
 window.__dwsDrop=function(x,items,t,ox,oy,u){
   (items||[]).forEach(function(a){
@@ -9658,7 +9658,8 @@ function treeImage(){
   var svg=$('tree').cloneNode(true),vb=svg.getAttribute('viewBox').split(' '),H=+vb[3];
   svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width',1600);svg.setAttribute('height',H*4);
   [].forEach.call(svg.querySelectorAll('[data-i]'),function(g){var b=balls[g.getAttribute('data-i')],t=g.querySelector('text');if(b&&t&&b.uid===uid)t.textContent=Array.from(String(b.name)).slice(0,7).join('')});
-  return new Promise(function(ok,no){var im=new Image();im.onload=function(){setTimeout(function(){ok(im)},400)};im.onerror=no;
+  var add=window.__dwsLayers(svg);
+  return new Promise(function(ok,no){var im=new Image();im.onload=function(){setTimeout(function(){add(im).then(ok)},400)};im.onerror=no;
     im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg))});
 }
 function glowSprite(rgb){var s=document.createElement('canvas');s.width=s.height=64;var g=s.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
@@ -9670,7 +9671,7 @@ function makeVideo(){
   if(!window.MediaRecorder||!cv.captureStream){show('🎬','هذا المتصفح ما يدعم تسجيل الفيديو. جرّب Chrome أو Safari محدّث.');return}
   recording=true;$('vid').disabled=true;show('🎬 فيديو الشجرة','دا يتسجّل... خلي الصفحة مفتوحة 15 ثانية.');
   function fail(){recording=false;$('vid').disabled=false;$('db').textContent='ما گدرت أسوي الفيديو. جرّب مرة ثانية.'}
-  window.__dwsLayers($('tree'),treeImage).then(function(im){
+  treeImage().then(function(im){
     var x=cv.getContext('2d'),type=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0];
     var ro={videoBitsPerSecond:12000000};if(type)ro.mimeType=type;
     var rec=new MediaRecorder(cv.captureStream(30),ro),parts=[],t0=null;
@@ -10155,7 +10156,7 @@ function treeImage(){
   W.reverse();
   var G='',idx=0,YB=516,SP=24;
   W.forEach(function(cnt,r){for(var j=0;j<cnt;j++){var i=ks[idx++],b=balls[i],px=200+(j-(cnt-1)/2)*34,py=YB+r*SP-15;
-    G+='<g transform="translate('+px+' '+py+')"><g transform="scale(1.25)">'+box(codeOf(b,i))+'</g></g>'}});
+    G+='<g class="vg" transform="translate('+px+' '+py+')"><g transform="scale(1.25)">'+box(codeOf(b,i))+'</g></g>'}});
   H=Math.max(560,Math.round(YB+Math.max(W.length-1,0)*SP+48));
   if(gp)gp.parentNode.removeChild(gp);
   if(gimg)gimg.insertAdjacentHTML('beforebegin','<path d="M0 498Q100 470 200 486T400 480V'+(H-16)+'Q400 '+H+' 384 '+H+'H16Q0 '+H+' 0 '+(H-16)+'Z" fill="#a9c4e6"/>');
@@ -10163,7 +10164,8 @@ function treeImage(){
   [].forEach.call(svg.querySelectorAll('text'),function(t){t.parentNode.removeChild(t)});
   svg.setAttribute('viewBox','0 0 400 '+H);
   svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width',1600);svg.setAttribute('height',H*4);
-  return new Promise(function(ok,no){var im=new Image();im.onload=function(){setTimeout(function(){ok(im)},400)};im.onerror=no;
+  var add=window.__dwsLayers(svg);
+  return new Promise(function(ok,no){var im=new Image();im.onload=function(){setTimeout(function(){add(im).then(ok)},400)};im.onerror=no;
     im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg))});
 }
 function glowSprite(rgb){var s=document.createElement('canvas');s.width=s.height=64;var g=s.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
@@ -10175,7 +10177,7 @@ function makeVideo(){
   if(!window.MediaRecorder||!cv.captureStream){show('🎬','هذا المتصفح ما يدعم تسجيل الفيديو. جرّب Chrome أو Safari محدّث.');return}
   recording=true;$('vid').disabled=true;show('🎬 فيديو الشجرة','دا يتسجّل... خلي الصفحة مفتوحة 15 ثانية.');
   function fail(){recording=false;$('vid').disabled=false;$('db').textContent='ما گدرت أسوي الفيديو. جرّب مرة ثانية.'}
-  window.__dwsLayers($('tree'),treeImage).then(function(im){
+  treeImage().then(function(im){
     var x=cv.getContext('2d'),type=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0];
     var ro={videoBitsPerSecond:12000000};if(type)ro.mimeType=type;
     var rec=new MediaRecorder(cv.captureStream(30),ro),parts=[],t0=null;
@@ -10640,7 +10642,7 @@ function treeImage(){
   W.reverse();
   var G='',idx=0,YB=516,SP=24;
   W.forEach(function(cnt,r){for(var j=0;j<cnt;j++){var i=ks[idx++],b=balls[i],px=200+(j-(cnt-1)/2)*34,py=YB+r*SP-15;
-    G+='<g transform="translate('+px+' '+py+')"><g transform="scale(1.25)">'+box(codeOf(b,i))+'</g></g>'}});
+    G+='<g class="vg" transform="translate('+px+' '+py+')"><g transform="scale(1.25)">'+box(codeOf(b,i))+'</g></g>'}});
   H=Math.max(560,Math.round(YB+Math.max(W.length-1,0)*SP+48));
   if(gp)gp.parentNode.removeChild(gp);
   if(gimg)gimg.insertAdjacentHTML('beforebegin','<path d="M0 498Q100 470 200 486T400 480V'+(H-16)+'Q400 '+H+' 384 '+H+'H16Q0 '+H+' 0 '+(H-16)+'Z" fill="#a9c4e6"/>');
@@ -10648,7 +10650,8 @@ function treeImage(){
   [].forEach.call(svg.querySelectorAll('text'),function(t){t.parentNode.removeChild(t)});
   svg.setAttribute('viewBox','0 0 400 '+H);
   svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width',1600);svg.setAttribute('height',H*4);
-  return new Promise(function(ok,no){var im=new Image();im.onload=function(){setTimeout(function(){ok(im)},400)};im.onerror=no;
+  var add=window.__dwsLayers(svg);
+  return new Promise(function(ok,no){var im=new Image();im.onload=function(){setTimeout(function(){add(im).then(ok)},400)};im.onerror=no;
     im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg))});
 }
 function glowSprite(rgb){var s=document.createElement('canvas');s.width=s.height=64;var g=s.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
@@ -10660,7 +10663,7 @@ function makeVideo(){
   if(!window.MediaRecorder||!cv.captureStream){show('🎬','هذا المتصفح ما يدعم تسجيل الفيديو. جرّب Chrome أو Safari محدّث.');return}
   recording=true;$('vid').disabled=true;show('🎬 فيديو الشجرة','دا يتسجّل... خلي الصفحة مفتوحة 15 ثانية.');
   function fail(){recording=false;$('vid').disabled=false;$('db').textContent='ما گدرت أسوي الفيديو. جرّب مرة ثانية.'}
-  window.__dwsLayers($('tree'),treeImage).then(function(im){
+  treeImage().then(function(im){
     var x=cv.getContext('2d'),type=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0];
     var ro={videoBitsPerSecond:12000000};if(type)ro.mimeType=type;
     var rec=new MediaRecorder(cv.captureStream(30),ro),parts=[],t0=null;
@@ -11200,7 +11203,7 @@ function treeImage(){
   W.reverse();
   var G='',idx=0,YB=516,SP=24;
   W.forEach(function(cnt,r){for(var j=0;j<cnt;j++){var i=ks[idx++],b=balls[i],px=200+(j-(cnt-1)/2)*34,py=YB+r*SP-15;
-    G+='<g transform="translate('+px+' '+py+')"><g transform="scale(1.25)">'+box(codeOf(b,i))+'</g></g>'}});
+    G+='<g class="vg" transform="translate('+px+' '+py+')"><g transform="scale(1.25)">'+box(codeOf(b,i))+'</g></g>'}});
   H=Math.max(560,Math.round(YB+Math.max(W.length-1,0)*SP+48));
   if(gp)gp.parentNode.removeChild(gp);
   if(gimg)gimg.insertAdjacentHTML('beforebegin','<path d="M0 498Q100 470 200 486T400 480V'+(H-16)+'Q400 '+H+' 384 '+H+'H16Q0 '+H+' 0 '+(H-16)+'Z" fill="#a9c4e6"/>');
@@ -11208,7 +11211,8 @@ function treeImage(){
   [].forEach.call(svg.querySelectorAll('text'),function(t){t.parentNode.removeChild(t)});
   svg.setAttribute('viewBox','0 0 400 '+H);
   svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width',1600);svg.setAttribute('height',H*4);
-  return new Promise(function(ok,no){var im=new Image();im.onload=function(){setTimeout(function(){ok(im)},400)};im.onerror=no;
+  var add=window.__dwsLayers(svg);
+  return new Promise(function(ok,no){var im=new Image();im.onload=function(){setTimeout(function(){add(im).then(ok)},400)};im.onerror=no;
     im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg))});
 }
 function glowSprite(rgb){var s=document.createElement('canvas');s.width=s.height=64;var g=s.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
@@ -11220,7 +11224,7 @@ function makeVideo(){
   if(!window.MediaRecorder||!cv.captureStream){show('🎬','هذا المتصفح ما يدعم تسجيل الفيديو. جرّب Chrome أو Safari محدّث.');return}
   recording=true;$('vid').disabled=true;show('🎬 فيديو الشجرة','دا يتسجّل... خلي الصفحة مفتوحة 15 ثانية.');
   function fail(){recording=false;$('vid').disabled=false;$('db').textContent='ما گدرت أسوي الفيديو. جرّب مرة ثانية.'}
-  window.__dwsLayers($('tree'),treeImage).then(function(im){
+  treeImage().then(function(im){
     var x=cv.getContext('2d'),type=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0];
     var ro={videoBitsPerSecond:12000000};if(type)ro.mimeType=type;
     var rec=new MediaRecorder(cv.captureStream(30),ro),parts=[],t0=null;
