@@ -9752,10 +9752,16 @@ function makeVideo(){
 }
 $('vid').onclick=makeVideo;
 /* ---------- أغنية الشجرة ---------- */
-var SONGS=['Jingle_Bells_Violin_Orchestra.mp3','We_Wish_You_a_Merry_Christmas.mp3'];
-var song=new Audio(SONGS[0]),wantSong=false,muted=false;song.loop=true;song.preload='none';
-function pickSong(){song.src=SONGS[Math.floor(Math.random()*SONGS.length)]}
-song.onerror=function(){if(song.getAttribute('src')!==SONGS[0]){song.src=SONGS[0];tryPlay()}};
+var SONGS=['Jingle_Bells_Violin_Orchestra.mp3','We_Wish_You_a_Merry_Christmas.mp3','Joy_to_the_World.mp3','Deck_the_Halls.mp3'];
+var song=new Audio(SONGS[0]),wantSong=false,muted=false;song.loop=false;song.preload='none';
+song.onended=function(){pickSong();tryPlay()};
+var bag=[],lastSong='',fails=0;
+function pickSong(){try{lastSong=localStorage.getItem('dws_song')||lastSong}catch(e){}
+  var other=function(x){return x!==lastSong},c=bag.filter(other);if(!c.length){bag=SONGS.slice();c=bag.filter(other)}
+  lastSong=c[Math.floor(Math.random()*c.length)];bag.splice(bag.indexOf(lastSong),1);song.src=lastSong;
+  try{localStorage.setItem('dws_song',lastSong)}catch(e){}}
+song.onplaying=function(){fails=0};
+song.onerror=function(){if(++fails<SONGS.length){pickSong();tryPlay()}};
 var sndBtn=document.createElement('button');sndBtn.type='button';sndBtn.setAttribute('aria-label','صوت الأغنية');
 sndBtn.style.cssText='position:fixed;right:12px;top:12px;width:40px;height:40px;margin:0;padding:0;border-radius:50%;z-index:4';$('page').appendChild(sndBtn);
 function sndIcon(){sndBtn.textContent=song.paused?'🔇':'🔊'}
@@ -10260,10 +10266,16 @@ function makeVideo(){
 }
 $('vid').onclick=makeVideo;
 /* ---------- أغنية الشجرة ---------- */
-var SONGS=['Jingle_Bells_Violin_Orchestra.mp3','We_Wish_You_a_Merry_Christmas.mp3'];
-var song=new Audio(SONGS[0]),wantSong=false,muted=false;song.loop=true;song.preload='none';
-function pickSong(){song.src=SONGS[Math.floor(Math.random()*SONGS.length)]}
-song.onerror=function(){if(song.getAttribute('src')!==SONGS[0]){song.src=SONGS[0];tryPlay()}};
+var SONGS=['Jingle_Bells_Violin_Orchestra.mp3','We_Wish_You_a_Merry_Christmas.mp3','Joy_to_the_World.mp3','Deck_the_Halls.mp3'];
+var song=new Audio(SONGS[0]),wantSong=false,muted=false;song.loop=false;song.preload='none';
+song.onended=function(){pickSong();tryPlay()};
+var bag=[],lastSong='',fails=0;
+function pickSong(){try{lastSong=localStorage.getItem('dws_song')||lastSong}catch(e){}
+  var other=function(x){return x!==lastSong},c=bag.filter(other);if(!c.length){bag=SONGS.slice();c=bag.filter(other)}
+  lastSong=c[Math.floor(Math.random()*c.length)];bag.splice(bag.indexOf(lastSong),1);song.src=lastSong;
+  try{localStorage.setItem('dws_song',lastSong)}catch(e){}}
+song.onplaying=function(){fails=0};
+song.onerror=function(){if(++fails<SONGS.length){pickSong();tryPlay()}};
 var sndBtn=document.createElement('button');sndBtn.type='button';sndBtn.setAttribute('aria-label','صوت الأغنية');
 sndBtn.style.cssText='position:fixed;right:12px;top:12px;width:40px;height:40px;margin:0;padding:0;border-radius:50%;z-index:4';$('page').appendChild(sndBtn);
 function sndIcon(){sndBtn.textContent=song.paused?'🔇':'🔊'}
@@ -10746,10 +10758,16 @@ function makeVideo(){
 }
 $('vid').onclick=makeVideo;
 /* ---------- أغنية الشجرة ---------- */
-var SONGS=['Jingle_Bells_Violin_Orchestra.mp3','We_Wish_You_a_Merry_Christmas.mp3'];
-var song=new Audio(SONGS[0]),wantSong=false,muted=false;song.loop=true;song.preload='none';
-function pickSong(){song.src=SONGS[Math.floor(Math.random()*SONGS.length)]}
-song.onerror=function(){if(song.getAttribute('src')!==SONGS[0]){song.src=SONGS[0];tryPlay()}};
+var SONGS=['Jingle_Bells_Violin_Orchestra.mp3','We_Wish_You_a_Merry_Christmas.mp3','Joy_to_the_World.mp3','Deck_the_Halls.mp3'];
+var song=new Audio(SONGS[0]),wantSong=false,muted=false;song.loop=false;song.preload='none';
+song.onended=function(){pickSong();tryPlay()};
+var bag=[],lastSong='',fails=0;
+function pickSong(){try{lastSong=localStorage.getItem('dws_song')||lastSong}catch(e){}
+  var other=function(x){return x!==lastSong},c=bag.filter(other);if(!c.length){bag=SONGS.slice();c=bag.filter(other)}
+  lastSong=c[Math.floor(Math.random()*c.length)];bag.splice(bag.indexOf(lastSong),1);song.src=lastSong;
+  try{localStorage.setItem('dws_song',lastSong)}catch(e){}}
+song.onplaying=function(){fails=0};
+song.onerror=function(){if(++fails<SONGS.length){pickSong();tryPlay()}};
 var sndBtn=document.createElement('button');sndBtn.type='button';sndBtn.setAttribute('aria-label','صوت الأغنية');
 sndBtn.style.cssText='position:fixed;right:12px;top:12px;width:40px;height:40px;margin:0;padding:0;border-radius:50%;z-index:4';$('page').appendChild(sndBtn);
 function sndIcon(){sndBtn.textContent=song.paused?'🔇':'🔊'}
@@ -11307,10 +11325,16 @@ function makeVideo(){
 }
 $('vid').onclick=makeVideo;
 /* ---------- أغنية الشجرة ---------- */
-var SONGS=['Jingle_Bells_Violin_Orchestra.mp3','We_Wish_You_a_Merry_Christmas.mp3'];
-var song=new Audio(SONGS[0]),wantSong=false,muted=false;song.loop=true;song.preload='none';
-function pickSong(){song.src=SONGS[Math.floor(Math.random()*SONGS.length)]}
-song.onerror=function(){if(song.getAttribute('src')!==SONGS[0]){song.src=SONGS[0];tryPlay()}};
+var SONGS=['Jingle_Bells_Violin_Orchestra.mp3','We_Wish_You_a_Merry_Christmas.mp3','Joy_to_the_World.mp3','Deck_the_Halls.mp3'];
+var song=new Audio(SONGS[0]),wantSong=false,muted=false;song.loop=false;song.preload='none';
+song.onended=function(){pickSong();tryPlay()};
+var bag=[],lastSong='',fails=0;
+function pickSong(){try{lastSong=localStorage.getItem('dws_song')||lastSong}catch(e){}
+  var other=function(x){return x!==lastSong},c=bag.filter(other);if(!c.length){bag=SONGS.slice();c=bag.filter(other)}
+  lastSong=c[Math.floor(Math.random()*c.length)];bag.splice(bag.indexOf(lastSong),1);song.src=lastSong;
+  try{localStorage.setItem('dws_song',lastSong)}catch(e){}}
+song.onplaying=function(){fails=0};
+song.onerror=function(){if(++fails<SONGS.length){pickSong();tryPlay()}};
 var sndBtn=document.createElement('button');sndBtn.type='button';sndBtn.setAttribute('aria-label','صوت الأغنية');
 sndBtn.style.cssText='position:fixed;right:12px;top:12px;width:40px;height:40px;margin:0;padding:0;border-radius:50%;z-index:4';$('page').appendChild(sndBtn);
 function sndIcon(){sndBtn.textContent=song.paused?'🔇':'🔊'}
