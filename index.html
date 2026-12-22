@@ -9154,6 +9154,9 @@ input,textarea,button{font:inherit;color:#f6efe0;border-radius:14px;border:1px s
 button{background:linear-gradient(#c1262d,#8c1118);cursor:pointer}button:disabled{opacity:.5}
 #x{position:absolute;left:12px;top:12px;width:40px;height:40px;margin:0;padding:0;border-radius:50%}
 #tree{width:100%;height:auto;display:block}.o{cursor:pointer}
+#tree3d{width:100%;height:clamp(440px,68vh,620px);position:relative;overflow:hidden;border-radius:18px;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 45%,#243b63aa,#07112600 72%)}
+#tree3d:active{cursor:grabbing}#tree3d canvas{display:block;width:100%;height:100%;touch-action:none}
+#tree3d .tree3d-tip{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#f7e7b5;font:12px Tahoma,sans-serif;text-shadow:0 1px 5px #000;pointer-events:none;opacity:.8}
 #pick{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}#pick button{padding:2px;margin:0;background:#0d1a36cc}#pick button.on{border:3px solid #f3d98a;background:#2a3f70}#pick svg{width:100%;height:100%}
 #boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}#boxes h3{grid-column:1/-1;margin:4px;color:#f3d98a}
 #boxes button{margin:0;padding:6px 4px;background:#0d1a36cc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#boxes button.me{border:3px solid #f3d98a}#boxes svg{display:block;width:54px;height:54px;margin:auto}
@@ -9180,7 +9183,7 @@ button{background:linear-gradient(#c1262d,#8c1118);cursor:pointer}button:disable
 <button id="share" hidden>📤 دز الرابط للشلة</button>
 <button id="edit" hidden>✏️ قالب الرسالة</button>
 <section id="gate"><button id="go" hidden>حاول مرة ثانية</button></section>
-<section id="app" hidden><div id="cd"></div><div id="count"></div><button id="vid" hidden>🎬 فيديو الشجرة (15 ثانية)</button><svg id="tree" viewBox="0 0 400 540"></svg>
+<section id="app" hidden><div id="cd"></div><div id="count"></div><button id="vid" hidden>🎬 فيديو الشجرة (15 ثانية)</button><div id="tree3d" aria-label="شجرة ثلاثية الأبعاد"><div class="tree3d-tip">اسحب بإصبعك لتدوير الشجرة 360° · قرّب بإصبعين</div></div><svg id="tree" viewBox="0 0 400 540"></svg>
 <p id="hint" hidden>اضغط على صندوق صديقك جوّه الشجرة حتى تكتبله 💌</p><div id="form"><input id="nm" maxlength="24" placeholder="اسمك"><p>اختار زينتك (تتعلّق على الشجرة)</p><div id="orn"></div><textarea id="msg" rows="3" maxlength="600" placeholder="رسالة زينتك (تنقرا للكل يوم الفتح)"></textarea>
 <p>وينحطلك صندوق هدية عشوائي جوّه الشجرة 🎁</p>
 <button id="hang">علّق زينتي وحط صندوقي</button></div></section>
@@ -9312,6 +9315,159 @@ function box(code){var sh=+code[0],c=BC[+code[1]],r=RC[+code[2]],p=+code[3],w=[2
 function randomBox(){var R=function(n){return Math.floor(Math.random()*n)},c=R(8),r;do r=R(5);while(BC[c]===RC[r]||(c===0&&r===2)||(c===2&&r===3)||(c===6&&r===1));des=[R(3),c,r,R(5)]}
 Object.keys(D).forEach(function(k){var b=document.createElement('button');b.type='button';b.innerHTML='<svg viewBox="-16 -18 32 34">'+D[k]+'</svg>';if(k===deco)b.className='on';
   b.onclick=function(){deco=k;[].forEach.call($('orn').children,function(c){c.className=''});b.className='on'};$('orn').appendChild(b)});
+
+/* ---------- شجرة ثلاثية الأبعاد قابلة للدوران ---------- */
+var _tree3d=null,_tree3dLoading=false;
+function loadTree3D(done){
+  if(window.THREE){done();return}
+  if(_tree3dLoading)return;
+  _tree3dLoading=true;
+  var sc=document.createElement('script');
+  sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  sc.onload=function(){_tree3dLoading=false;done()};
+  sc.onerror=function(){_tree3dLoading=false;};
+  document.head.appendChild(sc);
+}
+function renderTree3D(){
+  var mount=$('tree3d');if(!mount)return;
+  if(!window.THREE){loadTree3D(function(){renderTree3D()});return}
+  var T=window.THREE;
+  if(!_tree3d){
+    mount.innerHTML='<div class="tree3d-tip">اسحب بإصبعك لتدوير الشجرة 360° · قرّب بإصبعين</div>';
+    var scene=new T.Scene();
+    scene.fog=new T.FogExp2(0x081329,.075);
+    var camera=new T.PerspectiveCamera(34,1,.1,100);camera.position.set(0,1.05,7.7);
+    var renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
+    renderer.setClearColor(0x000000,0);
+    renderer.outputEncoding=T.sRGBEncoding;
+    renderer.toneMapping=T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=1.12;
+    renderer.shadowMap.enabled=true;
+    renderer.shadowMap.type=T.PCFSoftShadowMap;
+    mount.insertBefore(renderer.domElement,mount.firstChild);
+    var group=new T.Group();scene.add(group);
+    scene.add(new T.HemisphereLight(0xdceaff,0x172033,1.45));
+    var key=new T.DirectionalLight(0xfff1d1,2.1);key.position.set(-3,5,5);key.castShadow=true;scene.add(key);
+    var fill=new T.PointLight(0x9fcaff,1.2,12);fill.position.set(3,1,3);scene.add(fill);
+    var starLight=new T.PointLight(0xffd56a,1.7,5);starLight.position.set(0,2.25,0);scene.add(starLight);
+    var floor=new T.Mesh(new T.CircleGeometry(2.35,64),new T.MeshStandardMaterial({color:0xdce8f7,roughness:.92}));
+    floor.rotation.x=-Math.PI/2;floor.position.y=-1.68;floor.receiveShadow=true;scene.add(floor);
+    var trunk=new T.Mesh(new T.CylinderGeometry(.12,.19,.62,12),new T.MeshStandardMaterial({color:0x68452c,roughness:.9}));
+    trunk.position.y=-1.43;trunk.castShadow=true;group.add(trunk);
+    var green=new T.MeshStandardMaterial({color:0x183c2e,roughness:.96});
+    var snow=new T.MeshStandardMaterial({color:0xeaf4ff,roughness:.86});
+    /* طبقات أغصان مخروطية متداخلة مع طبقة ثلج */
+    for(var tier=0;tier<7;tier++){
+      var y=-1.18+tier*.43, h=1.02, r=1.38-tier*.165;
+      var cone=new T.Mesh(new T.ConeGeometry(r,h,18,3),green);
+      cone.position.y=y;cone.castShadow=true;cone.receiveShadow=true;group.add(cone);
+      var cap=new T.Mesh(new T.ConeGeometry(r*.985,h*.93,18,3),snow);
+      cap.position.y=y+.045;cap.castShadow=true;group.add(cap);
+    }
+    /* إبر ثلجية قصيرة موزعة حول كامل الشجرة */
+    var needleMat=new T.MeshStandardMaterial({color:0xf4f8ff,roughness:.72});
+    var needleGeo=new T.ConeGeometry(.018,.22,4);
+    for(var n=0;n<560;n++){
+      var yy=-1.48+Math.random()*3.35, frac=(yy+1.5)/3.55, rr=1.36*(1-frac)+.035;
+      var a=Math.random()*Math.PI*2,rad=rr*(.78+Math.random()*.22);
+      var needle=new T.Mesh(needleGeo,needleMat);
+      needle.position.set(Math.cos(a)*rad,yy,Math.sin(a)*rad);
+      needle.rotation.set((Math.random()-.5)*.9,a,(Math.random()-.5)*.9);
+      group.add(needle);
+    }
+    /* سلسلة ذهبية حلزونية تلف الشجرة */
+    var pts=[];
+    for(var j=0;j<=260;j++){var u=j/260,yy=-1.36+u*3.25,rr=1.34*(1-u)+.055,a=u*Math.PI*2*5.4;pts.push(new T.Vector3(Math.cos(a)*rr,yy,Math.sin(a)*rr))}
+    var garland=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),520,.018,7,false),new T.MeshStandardMaterial({color:0xd7a638,metalness:.78,roughness:.28,emissive:0x4a2b05}));
+    group.add(garland);
+    /* نجمة ذهبية مجسمة */
+    var starShape=new T.Shape();
+    for(var si=0;si<10;si++){var an=Math.PI/2+si*Math.PI/5,rad=si%2?.19:.43,x=Math.cos(an)*rad,y=Math.sin(an)*rad;if(si===0)starShape.moveTo(x,y);else starShape.lineTo(x,y)}
+    starShape.closePath();
+    var star=new T.Mesh(new T.ExtrudeGeometry(starShape,{depth:.11,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.035,bevelThickness:.035}),new T.MeshStandardMaterial({color:0xffd15b,metalness:.72,roughness:.2,emissive:0x68420b}));
+    star.position.set(0,2.04,0);star.castShadow=true;group.add(star);
+    var clickables=[],ornGroup=new T.Group();group.add(ornGroup);
+    /* لمبات ملونة */
+    var bulbMats=[0xff4c54,0xffd65b,0x75d9ff,0x75e6a0,0xffa6df].map(function(c){return new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:1.6,roughness:.22})});
+    for(var li=0;li<72;li++){
+      var u=li/72,yy=-1.27+u*3.05,rr=1.31*(1-u)+.08,a=u*Math.PI*2*5.4;
+      var bulb=new T.Mesh(new T.SphereGeometry(.027,8,8),bulbMats[li%bulbMats.length]);
+      bulb.position.set(Math.cos(a)*rr,yy,Math.sin(a)*rr);bulb.userData.blink=li*.31;ornGroup.add(bulb);
+    }
+    /* ثلج متحرك حول المجسم */
+    var snowCount=230,snowPos=new Float32Array(snowCount*3);
+    for(var sp=0;sp<snowCount;sp++){snowPos[sp*3]=(Math.random()-.5)*4.7;snowPos[sp*3+1]=-1.5+Math.random()*4.7;snowPos[sp*3+2]=(Math.random()-.5)*4.2}
+    var snowGeo=new T.BufferGeometry();snowGeo.setAttribute('position',new T.BufferAttribute(snowPos,3));
+    var snowField=new T.Points(snowGeo,new T.PointsMaterial({color:0xffffff,size:.035,transparent:true,opacity:.8}));
+    scene.add(snowField);
+    _tree3d={scene:scene,camera:camera,renderer:renderer,group:group,clickables:clickables,ornGroup:ornGroup,bulbs:ornGroup.children,snow:snowField,snowPos:snowPos,mount:mount,drag:false,px:0,py:0,rotY:0,rotX:0,vel:0,pinch:0,ray:new T.Raycaster(),pointer:new T.Vector2()};
+    function resize(){var w=Math.max(1,mount.clientWidth),h=Math.max(1,mount.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+    _tree3d.resize=resize;resize();
+    var el=renderer.domElement;
+    el.addEventListener('pointerdown',function(e){if(e.pointerType==='touch'&&!e.isPrimary){_tree3d.drag=false;return}_tree3d.drag=true;_tree3d.px=e.clientX;_tree3d.py=e.clientY;_tree3d.vel=0;el.setPointerCapture(e.pointerId)});
+    el.addEventListener('pointermove',function(e){if(!_tree3d.drag)return;var dx=e.clientX-_tree3d.px,dy=e.clientY-_tree3d.py;_tree3d.rotY+=dx*.009;_tree3d.rotX=Math.max(-.22,Math.min(.22,_tree3d.rotX+dy*.003));_tree3d.vel=dx*.0008;_tree3d.px=e.clientX;_tree3d.py=e.clientY;});
+    function pointerUp(e){
+      if(!_tree3d.drag)return;_tree3d.drag=false;
+      if(Math.abs(e.clientX-_tree3d.px)<5&&Math.abs(e.clientY-_tree3d.py)<5){
+        var rect=el.getBoundingClientRect();_tree3d.pointer.x=((e.clientX-rect.left)/rect.width)*2-1;_tree3d.pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+        _tree3d.ray.setFromCamera(_tree3d.pointer,camera);
+        var hits=_tree3d.ray.intersectObjects(clickables,true);
+        if(hits.length){var obj=hits[0].object;while(obj&&!obj.userData.action)obj=obj.parent;if(obj&&obj.userData.action){if(obj.userData.action==='box')openBox(obj.userData.id);else read(obj.userData.id)}}
+      }
+    }
+    el.addEventListener('pointerup',pointerUp);el.addEventListener('pointercancel',function(){_tree3d.drag=false});
+    el.addEventListener('wheel',function(e){e.preventDefault();camera.position.z=Math.max(5,Math.min(10,camera.position.z+e.deltaY*.004));},{passive:false});
+    var touches={};
+    el.addEventListener('touchstart',function(e){if(e.touches.length===2){_tree3d.drag=false;touches.dist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)}},{passive:true});
+    el.addEventListener('touchmove',function(e){if(e.touches.length===2){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(touches.dist){camera.position.z=Math.max(5,Math.min(10,camera.position.z+(touches.dist-d)*.012))}touches.dist=d;e.preventDefault()}},{passive:false});
+    window.addEventListener('resize',resize);
+    (function animate(){if(!_tree3d||!_tree3d.mount.isConnected)return;requestAnimationFrame(animate);var st=performance.now()*.001;
+      if(!_tree3d.drag){_tree3d.rotY+=_tree3d.vel;_tree3d.vel*=.94}
+      group.rotation.y=_tree3d.rotY;group.rotation.x=_tree3d.rotX;
+      _tree3d.bulbs.forEach(function(b){if(b.material&&b.userData.blink!=null)b.material.emissiveIntensity=1.0+1.5*(.5+.5*Math.sin(st*2.6+b.userData.blink))});
+      var ar=_tree3d.snow.geometry.attributes.position.array;for(var q=0;q<snowCount;q++){ar[q*3+1]-=.006+(q%5)*.0005;if(ar[q*3+1]<-1.8){ar[q*3+1]=3.1;ar[q*3]=(Math.random()-.5)*4.7;ar[q*3+2]=(Math.random()-.5)*4.2}}_tree3d.snow.geometry.attributes.position.needsUpdate=true;
+      renderer.render(scene,camera);
+    })();
+  }
+  var st=_tree3d;
+  /* إعادة بناء زينة الأصدقاء والهدايا حسب بيانات Firebase */
+  st.clickables.length=0;
+  while(st.group.children.length>0){var child=st.group.children[st.group.children.length-1];if(child===st.ornGroup)break;st.group.remove(child)}
+  while(st.ornGroup.children.length>72)st.ornGroup.remove(st.ornGroup.children[st.ornGroup.children.length-1]);
+  var colors=[0xc8102a,0x1b66c9,0x1d7a45,0x8a2a9a,0xe3ab2e,0xe86a9a,0xeef3fa,0x292b32];
+  var shine=new T.MeshStandardMaterial({color:0xffffff,metalness:.55,roughness:.18});
+  var ids=Object.keys(balls).sort(function(a,b){return (balls[b].uid===uid)-(balls[a].uid===uid)||(+a)-(+b)});
+  ids.forEach(function(id,n){
+    var b=balls[id],idx=+id,q=P[idx%P.length]||[200,300],layer=Math.floor(idx/P.length);
+    var yy=1.58-(q[1]/540)*3.05,frac=Math.max(.06,Math.min(.98,(yy+1.5)/3.55)),rr=1.34*(1-frac)+.055;
+    var angle=(q[0]/400-.5)*Math.PI*.94+(layer*.37),rad=rr+.045;
+    var g=new T.Group();g.position.set(Math.sin(angle)*rad,yy,Math.cos(angle)*rad);g.userData.action='orn';g.userData.id=id;
+    var code=codeOf(b,idx),c=colors[+code[1]]||0xc8102a;
+    var orb=new T.Mesh(new T.SphereGeometry(.095,20,16),new T.MeshPhysicalMaterial({color:c,metalness:.35,roughness:.16,clearcoat:1,clearcoatRoughness:.08}));
+    orb.castShadow=true;g.add(orb);
+    var cap=new T.Mesh(new T.CylinderGeometry(.035,.045,.055,10),new T.MeshStandardMaterial({color:0xd8b34e,metalness:.8,roughness:.25}));cap.position.y=.105;g.add(cap);
+    var loop=new T.Mesh(new T.TorusGeometry(.035,.008,6,12),shine);loop.position.y=.145;g.add(loop);
+    st.group.add(g);st.clickables.push(g);
+  });
+  /* هدايا ثلاثية الأبعاد أسفل الشجرة، قابلة للضغط */
+  ids.forEach(function(id,n){
+    var b=balls[id],code=codeOf(b,+id),ci=+code[1],ri=+code[2],c=colors[ci]||0xc8102a,rc=[0xf3cd52,0xffffff,0xd0142a,0x2f9e5b,0x57b7ff][ri]||0xf3cd52;
+    var g=new T.Group(),x=((n%5)-2)*.43,z=1.0+Math.floor(n/5)*.27;
+    g.position.set(x,-1.35,z);g.userData.action='box';g.userData.id=id;
+    var w=.3+(+code[0])*.045,h=.24+(+code[0])*.035,d=.26;
+    var body=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color:c,roughness:.45,metalness:.12}));body.position.y=h/2;body.castShadow=true;body.receiveShadow=true;g.add(body);
+    var lid=new T.Mesh(new T.BoxGeometry(w*1.08,.055,d*1.08),new T.MeshStandardMaterial({color:c,roughness:.38}));lid.position.y=h+.02;g.add(lid);
+    var ribbonMat=new T.MeshStandardMaterial({color:rc,metalness:.45,roughness:.3});
+    var band1=new T.Mesh(new T.BoxGeometry(w*.16,h+.07,d*1.1),ribbonMat);band1.position.y=h/2+.015;g.add(band1);
+    var band2=new T.Mesh(new T.BoxGeometry(w*1.08,h+.07,d*.16),ribbonMat);band2.position.y=h/2+.015;g.add(band2);
+    var bow=new T.Mesh(new T.TorusGeometry(.085,.018,7,18),ribbonMat);bow.position.y=h+.12;bow.scale.set(1,.7,.55);g.add(bow);
+    st.group.add(g);st.clickables.push(g);
+  });
+  $('tree').style.display='none';
+  mount.style.display='block';
+}
+
 function draw(){
   var ks=Object.keys(balls).sort(function(a,b){return (balls[b].uid===uid)-(balls[a].uid===uid)||a-b});
   var PER=7,rows=Math.ceil(ks.length/PER),H=Math.max(560,500+rows*42+14);
@@ -9323,6 +9479,7 @@ function draw(){
     var me=b.uid===uid,nm=me?'صندوقي':Array.from(String(b.name)).slice(0,7).join('').replace(/[<>&"]/g,'');
     s+=`<g class="o" data-i="${i}" transform="translate(${x} ${y})"><rect x="-26" y="-22" width="52" height="42" fill="transparent"/>${me?'<circle r="24" fill="url(#glow)" class="li"/>':''}<g transform="scale(1.25)">${box(codeOf(b,i))}</g><text y="27" text-anchor="middle" font-size="10" font-weight="bold" fill="${me?'#8c1118':'#10234a'}" stroke="#fff" stroke-width="2.6" paint-order="stroke">${nm}</text></g>`});
   $('tree').innerHTML=s;
+  renderTree3D();
   var n=Object.keys(balls).length;$('count').textContent=n+' من '+N+' علّقوا';
   $('form').hidden=Date.now()>=OPEN||n>=N||Object.keys(balls).some(function(k){return balls[k].uid===uid});
   $('hint').hidden=!n;
@@ -9561,6 +9718,9 @@ input,textarea,button{font:inherit;color:#f6efe0;border-radius:14px;border:1px s
 button{background:linear-gradient(#c1262d,#8c1118);cursor:pointer}button:disabled{opacity:.5}
 #x{position:absolute;left:12px;top:12px;width:40px;height:40px;margin:0;padding:0;border-radius:50%}
 #tree{width:100%;height:auto;display:block}.o{cursor:pointer}
+#tree3d{width:100%;height:clamp(440px,68vh,620px);position:relative;overflow:hidden;border-radius:18px;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 45%,#243b63aa,#07112600 72%)}
+#tree3d:active{cursor:grabbing}#tree3d canvas{display:block;width:100%;height:100%;touch-action:none}
+#tree3d .tree3d-tip{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#f7e7b5;font:12px Tahoma,sans-serif;text-shadow:0 1px 5px #000;pointer-events:none;opacity:.8}
 #pick{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}#pick button{padding:2px;margin:0;background:#0d1a36cc}#pick button.on{border:3px solid #f3d98a;background:#2a3f70}#pick svg{width:100%;height:100%}
 #boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}#boxes h3{grid-column:1/-1;margin:4px;color:#f3d98a}
 #boxes button{margin:0;padding:6px 4px;background:#0d1a36cc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#boxes button.me{border:3px solid #f3d98a}#boxes svg{display:block;width:54px;height:54px;margin:auto}
@@ -9587,7 +9747,7 @@ button{background:linear-gradient(#c1262d,#8c1118);cursor:pointer}button:disable
 <button id="share" hidden>📤 دز الرابط للشلة</button>
 <button id="edit" hidden>✏️ قالب الرسالة</button>
 <section id="gate"><button id="go" hidden>حاول مرة ثانية</button></section>
-<section id="app" hidden><div id="cd"></div><div id="count"></div><button id="vid" hidden>🎬 فيديو الشجرة (15 ثانية)</button><svg id="tree" viewBox="0 0 400 540"></svg>
+<section id="app" hidden><div id="cd"></div><div id="count"></div><button id="vid" hidden>🎬 فيديو الشجرة (15 ثانية)</button><div id="tree3d" aria-label="شجرة ثلاثية الأبعاد"><div class="tree3d-tip">اسحب بإصبعك لتدوير الشجرة 360° · قرّب بإصبعين</div></div><svg id="tree" viewBox="0 0 400 540"></svg>
 <p id="hint" hidden>اضغط على صندوق صديقك جوّه الشجرة حتى تكتبله 💌</p><div id="form"><input id="nm" maxlength="24" placeholder="اسمك"><p>اختار زينتك (تتعلّق على الشجرة)</p><div id="orn"></div><textarea id="msg" rows="3" maxlength="600" placeholder="رسالة زينتك (تنقرا للكل يوم الفتح)"></textarea>
 <p>وينحطلك صندوق هدية عشوائي جوّه الشجرة 🎁</p>
 <button id="hang">علّق زينتي وحط صندوقي</button></div></section>
@@ -9719,6 +9879,159 @@ function box(code){var sh=+code[0],c=BC[+code[1]],r=RC[+code[2]],p=+code[3],w=[2
 function randomBox(){var R=function(n){return Math.floor(Math.random()*n)},c=R(8),r;do r=R(5);while(BC[c]===RC[r]||(c===0&&r===2)||(c===2&&r===3)||(c===6&&r===1));des=[R(3),c,r,R(5)]}
 Object.keys(D).forEach(function(k){var b=document.createElement('button');b.type='button';b.innerHTML='<svg viewBox="-16 -18 32 34">'+D[k]+'</svg>';if(k===deco)b.className='on';
   b.onclick=function(){deco=k;[].forEach.call($('orn').children,function(c){c.className=''});b.className='on'};$('orn').appendChild(b)});
+
+/* ---------- شجرة ثلاثية الأبعاد قابلة للدوران ---------- */
+var _tree3d=null,_tree3dLoading=false;
+function loadTree3D(done){
+  if(window.THREE){done();return}
+  if(_tree3dLoading)return;
+  _tree3dLoading=true;
+  var sc=document.createElement('script');
+  sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  sc.onload=function(){_tree3dLoading=false;done()};
+  sc.onerror=function(){_tree3dLoading=false;};
+  document.head.appendChild(sc);
+}
+function renderTree3D(){
+  var mount=$('tree3d');if(!mount)return;
+  if(!window.THREE){loadTree3D(function(){renderTree3D()});return}
+  var T=window.THREE;
+  if(!_tree3d){
+    mount.innerHTML='<div class="tree3d-tip">اسحب بإصبعك لتدوير الشجرة 360° · قرّب بإصبعين</div>';
+    var scene=new T.Scene();
+    scene.fog=new T.FogExp2(0x081329,.075);
+    var camera=new T.PerspectiveCamera(34,1,.1,100);camera.position.set(0,1.05,7.7);
+    var renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
+    renderer.setClearColor(0x000000,0);
+    renderer.outputEncoding=T.sRGBEncoding;
+    renderer.toneMapping=T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=1.12;
+    renderer.shadowMap.enabled=true;
+    renderer.shadowMap.type=T.PCFSoftShadowMap;
+    mount.insertBefore(renderer.domElement,mount.firstChild);
+    var group=new T.Group();scene.add(group);
+    scene.add(new T.HemisphereLight(0xdceaff,0x172033,1.45));
+    var key=new T.DirectionalLight(0xfff1d1,2.1);key.position.set(-3,5,5);key.castShadow=true;scene.add(key);
+    var fill=new T.PointLight(0x9fcaff,1.2,12);fill.position.set(3,1,3);scene.add(fill);
+    var starLight=new T.PointLight(0xffd56a,1.7,5);starLight.position.set(0,2.25,0);scene.add(starLight);
+    var floor=new T.Mesh(new T.CircleGeometry(2.35,64),new T.MeshStandardMaterial({color:0xdce8f7,roughness:.92}));
+    floor.rotation.x=-Math.PI/2;floor.position.y=-1.68;floor.receiveShadow=true;scene.add(floor);
+    var trunk=new T.Mesh(new T.CylinderGeometry(.12,.19,.62,12),new T.MeshStandardMaterial({color:0x68452c,roughness:.9}));
+    trunk.position.y=-1.43;trunk.castShadow=true;group.add(trunk);
+    var green=new T.MeshStandardMaterial({color:0x183c2e,roughness:.96});
+    var snow=new T.MeshStandardMaterial({color:0xeaf4ff,roughness:.86});
+    /* طبقات أغصان مخروطية متداخلة مع طبقة ثلج */
+    for(var tier=0;tier<7;tier++){
+      var y=-1.18+tier*.43, h=1.02, r=1.38-tier*.165;
+      var cone=new T.Mesh(new T.ConeGeometry(r,h,18,3),green);
+      cone.position.y=y;cone.castShadow=true;cone.receiveShadow=true;group.add(cone);
+      var cap=new T.Mesh(new T.ConeGeometry(r*.985,h*.93,18,3),snow);
+      cap.position.y=y+.045;cap.castShadow=true;group.add(cap);
+    }
+    /* إبر ثلجية قصيرة موزعة حول كامل الشجرة */
+    var needleMat=new T.MeshStandardMaterial({color:0xf4f8ff,roughness:.72});
+    var needleGeo=new T.ConeGeometry(.018,.22,4);
+    for(var n=0;n<560;n++){
+      var yy=-1.48+Math.random()*3.35, frac=(yy+1.5)/3.55, rr=1.36*(1-frac)+.035;
+      var a=Math.random()*Math.PI*2,rad=rr*(.78+Math.random()*.22);
+      var needle=new T.Mesh(needleGeo,needleMat);
+      needle.position.set(Math.cos(a)*rad,yy,Math.sin(a)*rad);
+      needle.rotation.set((Math.random()-.5)*.9,a,(Math.random()-.5)*.9);
+      group.add(needle);
+    }
+    /* سلسلة ذهبية حلزونية تلف الشجرة */
+    var pts=[];
+    for(var j=0;j<=260;j++){var u=j/260,yy=-1.36+u*3.25,rr=1.34*(1-u)+.055,a=u*Math.PI*2*5.4;pts.push(new T.Vector3(Math.cos(a)*rr,yy,Math.sin(a)*rr))}
+    var garland=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),520,.018,7,false),new T.MeshStandardMaterial({color:0xd7a638,metalness:.78,roughness:.28,emissive:0x4a2b05}));
+    group.add(garland);
+    /* نجمة ذهبية مجسمة */
+    var starShape=new T.Shape();
+    for(var si=0;si<10;si++){var an=Math.PI/2+si*Math.PI/5,rad=si%2?.19:.43,x=Math.cos(an)*rad,y=Math.sin(an)*rad;if(si===0)starShape.moveTo(x,y);else starShape.lineTo(x,y)}
+    starShape.closePath();
+    var star=new T.Mesh(new T.ExtrudeGeometry(starShape,{depth:.11,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.035,bevelThickness:.035}),new T.MeshStandardMaterial({color:0xffd15b,metalness:.72,roughness:.2,emissive:0x68420b}));
+    star.position.set(0,2.04,0);star.castShadow=true;group.add(star);
+    var clickables=[],ornGroup=new T.Group();group.add(ornGroup);
+    /* لمبات ملونة */
+    var bulbMats=[0xff4c54,0xffd65b,0x75d9ff,0x75e6a0,0xffa6df].map(function(c){return new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:1.6,roughness:.22})});
+    for(var li=0;li<72;li++){
+      var u=li/72,yy=-1.27+u*3.05,rr=1.31*(1-u)+.08,a=u*Math.PI*2*5.4;
+      var bulb=new T.Mesh(new T.SphereGeometry(.027,8,8),bulbMats[li%bulbMats.length]);
+      bulb.position.set(Math.cos(a)*rr,yy,Math.sin(a)*rr);bulb.userData.blink=li*.31;ornGroup.add(bulb);
+    }
+    /* ثلج متحرك حول المجسم */
+    var snowCount=230,snowPos=new Float32Array(snowCount*3);
+    for(var sp=0;sp<snowCount;sp++){snowPos[sp*3]=(Math.random()-.5)*4.7;snowPos[sp*3+1]=-1.5+Math.random()*4.7;snowPos[sp*3+2]=(Math.random()-.5)*4.2}
+    var snowGeo=new T.BufferGeometry();snowGeo.setAttribute('position',new T.BufferAttribute(snowPos,3));
+    var snowField=new T.Points(snowGeo,new T.PointsMaterial({color:0xffffff,size:.035,transparent:true,opacity:.8}));
+    scene.add(snowField);
+    _tree3d={scene:scene,camera:camera,renderer:renderer,group:group,clickables:clickables,ornGroup:ornGroup,bulbs:ornGroup.children,snow:snowField,snowPos:snowPos,mount:mount,drag:false,px:0,py:0,rotY:0,rotX:0,vel:0,pinch:0,ray:new T.Raycaster(),pointer:new T.Vector2()};
+    function resize(){var w=Math.max(1,mount.clientWidth),h=Math.max(1,mount.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+    _tree3d.resize=resize;resize();
+    var el=renderer.domElement;
+    el.addEventListener('pointerdown',function(e){if(e.pointerType==='touch'&&!e.isPrimary){_tree3d.drag=false;return}_tree3d.drag=true;_tree3d.px=e.clientX;_tree3d.py=e.clientY;_tree3d.vel=0;el.setPointerCapture(e.pointerId)});
+    el.addEventListener('pointermove',function(e){if(!_tree3d.drag)return;var dx=e.clientX-_tree3d.px,dy=e.clientY-_tree3d.py;_tree3d.rotY+=dx*.009;_tree3d.rotX=Math.max(-.22,Math.min(.22,_tree3d.rotX+dy*.003));_tree3d.vel=dx*.0008;_tree3d.px=e.clientX;_tree3d.py=e.clientY;});
+    function pointerUp(e){
+      if(!_tree3d.drag)return;_tree3d.drag=false;
+      if(Math.abs(e.clientX-_tree3d.px)<5&&Math.abs(e.clientY-_tree3d.py)<5){
+        var rect=el.getBoundingClientRect();_tree3d.pointer.x=((e.clientX-rect.left)/rect.width)*2-1;_tree3d.pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+        _tree3d.ray.setFromCamera(_tree3d.pointer,camera);
+        var hits=_tree3d.ray.intersectObjects(clickables,true);
+        if(hits.length){var obj=hits[0].object;while(obj&&!obj.userData.action)obj=obj.parent;if(obj&&obj.userData.action){if(obj.userData.action==='box')openBox(obj.userData.id);else read(obj.userData.id)}}
+      }
+    }
+    el.addEventListener('pointerup',pointerUp);el.addEventListener('pointercancel',function(){_tree3d.drag=false});
+    el.addEventListener('wheel',function(e){e.preventDefault();camera.position.z=Math.max(5,Math.min(10,camera.position.z+e.deltaY*.004));},{passive:false});
+    var touches={};
+    el.addEventListener('touchstart',function(e){if(e.touches.length===2){_tree3d.drag=false;touches.dist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)}},{passive:true});
+    el.addEventListener('touchmove',function(e){if(e.touches.length===2){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(touches.dist){camera.position.z=Math.max(5,Math.min(10,camera.position.z+(touches.dist-d)*.012))}touches.dist=d;e.preventDefault()}},{passive:false});
+    window.addEventListener('resize',resize);
+    (function animate(){if(!_tree3d||!_tree3d.mount.isConnected)return;requestAnimationFrame(animate);var st=performance.now()*.001;
+      if(!_tree3d.drag){_tree3d.rotY+=_tree3d.vel;_tree3d.vel*=.94}
+      group.rotation.y=_tree3d.rotY;group.rotation.x=_tree3d.rotX;
+      _tree3d.bulbs.forEach(function(b){if(b.material&&b.userData.blink!=null)b.material.emissiveIntensity=1.0+1.5*(.5+.5*Math.sin(st*2.6+b.userData.blink))});
+      var ar=_tree3d.snow.geometry.attributes.position.array;for(var q=0;q<snowCount;q++){ar[q*3+1]-=.006+(q%5)*.0005;if(ar[q*3+1]<-1.8){ar[q*3+1]=3.1;ar[q*3]=(Math.random()-.5)*4.7;ar[q*3+2]=(Math.random()-.5)*4.2}}_tree3d.snow.geometry.attributes.position.needsUpdate=true;
+      renderer.render(scene,camera);
+    })();
+  }
+  var st=_tree3d;
+  /* إعادة بناء زينة الأصدقاء والهدايا حسب بيانات Firebase */
+  st.clickables.length=0;
+  while(st.group.children.length>0){var child=st.group.children[st.group.children.length-1];if(child===st.ornGroup)break;st.group.remove(child)}
+  while(st.ornGroup.children.length>72)st.ornGroup.remove(st.ornGroup.children[st.ornGroup.children.length-1]);
+  var colors=[0xc8102a,0x1b66c9,0x1d7a45,0x8a2a9a,0xe3ab2e,0xe86a9a,0xeef3fa,0x292b32];
+  var shine=new T.MeshStandardMaterial({color:0xffffff,metalness:.55,roughness:.18});
+  var ids=Object.keys(balls).sort(function(a,b){return (balls[b].uid===uid)-(balls[a].uid===uid)||(+a)-(+b)});
+  ids.forEach(function(id,n){
+    var b=balls[id],idx=+id,q=P[idx%P.length]||[200,300],layer=Math.floor(idx/P.length);
+    var yy=1.58-(q[1]/540)*3.05,frac=Math.max(.06,Math.min(.98,(yy+1.5)/3.55)),rr=1.34*(1-frac)+.055;
+    var angle=(q[0]/400-.5)*Math.PI*.94+(layer*.37),rad=rr+.045;
+    var g=new T.Group();g.position.set(Math.sin(angle)*rad,yy,Math.cos(angle)*rad);g.userData.action='orn';g.userData.id=id;
+    var code=codeOf(b,idx),c=colors[+code[1]]||0xc8102a;
+    var orb=new T.Mesh(new T.SphereGeometry(.095,20,16),new T.MeshPhysicalMaterial({color:c,metalness:.35,roughness:.16,clearcoat:1,clearcoatRoughness:.08}));
+    orb.castShadow=true;g.add(orb);
+    var cap=new T.Mesh(new T.CylinderGeometry(.035,.045,.055,10),new T.MeshStandardMaterial({color:0xd8b34e,metalness:.8,roughness:.25}));cap.position.y=.105;g.add(cap);
+    var loop=new T.Mesh(new T.TorusGeometry(.035,.008,6,12),shine);loop.position.y=.145;g.add(loop);
+    st.group.add(g);st.clickables.push(g);
+  });
+  /* هدايا ثلاثية الأبعاد أسفل الشجرة، قابلة للضغط */
+  ids.forEach(function(id,n){
+    var b=balls[id],code=codeOf(b,+id),ci=+code[1],ri=+code[2],c=colors[ci]||0xc8102a,rc=[0xf3cd52,0xffffff,0xd0142a,0x2f9e5b,0x57b7ff][ri]||0xf3cd52;
+    var g=new T.Group(),x=((n%5)-2)*.43,z=1.0+Math.floor(n/5)*.27;
+    g.position.set(x,-1.35,z);g.userData.action='box';g.userData.id=id;
+    var w=.3+(+code[0])*.045,h=.24+(+code[0])*.035,d=.26;
+    var body=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color:c,roughness:.45,metalness:.12}));body.position.y=h/2;body.castShadow=true;body.receiveShadow=true;g.add(body);
+    var lid=new T.Mesh(new T.BoxGeometry(w*1.08,.055,d*1.08),new T.MeshStandardMaterial({color:c,roughness:.38}));lid.position.y=h+.02;g.add(lid);
+    var ribbonMat=new T.MeshStandardMaterial({color:rc,metalness:.45,roughness:.3});
+    var band1=new T.Mesh(new T.BoxGeometry(w*.16,h+.07,d*1.1),ribbonMat);band1.position.y=h/2+.015;g.add(band1);
+    var band2=new T.Mesh(new T.BoxGeometry(w*1.08,h+.07,d*.16),ribbonMat);band2.position.y=h/2+.015;g.add(band2);
+    var bow=new T.Mesh(new T.TorusGeometry(.085,.018,7,18),ribbonMat);bow.position.y=h+.12;bow.scale.set(1,.7,.55);g.add(bow);
+    st.group.add(g);st.clickables.push(g);
+  });
+  $('tree').style.display='none';
+  mount.style.display='block';
+}
+
 function draw(){
   var ks=Object.keys(balls).sort(function(a,b){return (balls[b].uid===uid)-(balls[a].uid===uid)||a-b});
   var PER=7,rows=Math.ceil(ks.length/PER),H=Math.max(560,500+rows*42+14);
@@ -9730,6 +10043,7 @@ function draw(){
     var me=b.uid===uid,nm=me?'صندوقي':Array.from(String(b.name)).slice(0,7).join('').replace(/[<>&"]/g,'');
     s+=`<g class="o" data-i="${i}" transform="translate(${x} ${y})"><rect x="-26" y="-22" width="52" height="42" fill="transparent"/>${me?'<circle r="24" fill="url(#glow)" class="li"/>':''}<g transform="scale(1.25)">${box(codeOf(b,i))}</g><text y="27" text-anchor="middle" font-size="10" font-weight="bold" fill="${me?'#8c1118':'#10234a'}" stroke="#fff" stroke-width="2.6" paint-order="stroke">${nm}</text></g>`});
   $('tree').innerHTML=s;
+  renderTree3D();
   var n=Object.keys(balls).length;$('count').textContent=n+' علّقوا';
   $('form').hidden=Date.now()>=OPEN||n>=N||Object.keys(balls).some(function(k){return balls[k].uid===uid});
   $('hint').hidden=!n;
