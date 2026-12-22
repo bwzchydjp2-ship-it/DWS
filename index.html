@@ -10007,7 +10007,7 @@ function vis(on){host.style.cssText=on?'display:block!important;visibility:visib
 sr.innerHTML=`<style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 #fab{width:auto;border-radius:30px;padding:10px 16px;box-shadow:0 4px 14px #0008}
-#page{position:absolute;inset:0;overflow:auto;direction:rtl;text-align:center;color:#f6efe0;font-family:Amiri,Tahoma,serif;background:radial-gradient(ellipse at 50% 25%,#4a2f6e,#1f1238 55%,#0d0718)}
+#page{position:absolute;inset:0;overflow:auto;direction:rtl;text-align:center;color:#f6efe0;font-family:Amiri,Tahoma,serif;background:radial-gradient(ellipse at 50% 25%,#23405c,#10202f 55%,#070f17)}
 main{max-width:520px;margin:auto;padding:14px 14px 140px;position:relative;z-index:1}h1{margin:6px 0;color:#f3d98a;text-shadow:0 0 18px #f3d98a88}
 input,textarea,button{font:inherit;color:#f6efe0;border-radius:14px;border:1px solid #c9a35a;padding:11px;background:#0d1a36cc;width:100%;margin:5px 0}
 button{background:linear-gradient(#c1262d,#8c1118);cursor:pointer}button:disabled{opacity:.5}
@@ -10089,7 +10089,7 @@ function paintTree(){
   function needles(px,py,ang,len,light,snow){
     for(var k=0;k<len;k+=1.700){var cx=px+Math.cos(ang)*k,cy=py+Math.sin(ang)*k+k*k*.004;
       for(var s=-1;s<=1;s+=2){var a=ang+s*(.55+R()*.6),n=5+R()*7,l=light+R()*14-7;
-        line(cx,cy,cx+Math.cos(a)*n,cy+Math.sin(a)*n+1.500,'hsl('+(272+R()*44)+','+(45+R()*30)+'%,'+Math.min(88,l*1.250+14)+'%)',.8+R()*.5)}
+        line(cx,cy,cx+Math.cos(a)*n,cy+Math.sin(a)*n+1.500,(R()<.34?'hsl(205,30%,'+Math.min(96,l+58)+'%)':'hsl('+(135+R()*22)+','+(30+R()*18)+'%,'+(l*.9+4)+'%)'),.8+R()*.5)}
       if(snow&&R()<.3){x.fillStyle='rgba(238,247,255,'+(.45+R()*.5)+')';x.beginPath();x.arc(cx+R()*5-2.500,cy-1-R()*3,.6+R()*1.500,0,7);x.fill()}}
   }
   function branch(y,side,reach,light,snow){
