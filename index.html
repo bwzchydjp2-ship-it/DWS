@@ -9373,6 +9373,7 @@ c:'<g transform="translate(1.500 3)" opacity=".3"><path d="M-4 13V-5Q-4 -13 3 -1
 (function(){
 function g(id,c){return '<radialGradient id="'+id+'" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="'+c[0]+'"/><stop offset=".55" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></radialGradient>'}
 DEFS=DEFS.replace('</defs>',g('xfur',['#f6cf9a','#c4844a','#70401c'])+g('xsnow',['#ffffff','#e6f2ff','#93b3da'])+g('xskin',['#fff0df','#f6c9a0','#cf9166'])+g('xwing',['#ffffff','#d5e8ff','#88aede'])+g('xpink',['#ffe1f1','#ff77bd','#a81f6c'])+g('xvio',['#efdcff','#a96cf0','#50209a'])+g('xbrn',['#e6b47a','#985d2b','#48260d'])+'</defs>');
+DEFS=DEFS.replace('</defs>',[['tgrey',['#ffffff','#c9d2dc','#77848f']],['tgreen',['#d4f7b0','#62bf4a','#24681f']],['tor',['#ffe0ad','#ff9a2e','#a94f00']],['tblk',['#6a6a76','#2a2a33','#0c0c11']]].map(function(a){return '<radialGradient id="'+a[0]+'" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="'+a[1][0]+'"/><stop offset=".55" stop-color="'+a[1][1]+'"/><stop offset="1" stop-color="'+a[1][2]+'"/></radialGradient>'}).join('')+'</defs>');
 var hi=function(x,y,a,b){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="#fff" opacity=".6" transform="rotate(-35 '+x+' '+y+')"/>'};
 var eye=function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="1.25" fill="#2a1608"/><circle cx="'+(x-.4)+'" cy="'+(y-.45)+'" r=".45" fill="#fff"/>'};
 var cheek=function(x,y){return '<ellipse cx="'+x+'" cy="'+y+'" rx="1.7" ry="1.1" fill="#ff7a8a" opacity=".6"/>'};
@@ -9864,6 +9865,7 @@ c:'<g transform="translate(1.500 3)" opacity=".3"><path d="M-4 13V-5Q-4 -13 3 -1
 (function(){
 function g(id,c){return '<radialGradient id="'+id+'" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="'+c[0]+'"/><stop offset=".55" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></radialGradient>'}
 DEFS=DEFS.replace('</defs>',g('xfur',['#f6cf9a','#c4844a','#70401c'])+g('xsnow',['#ffffff','#e6f2ff','#93b3da'])+g('xskin',['#fff0df','#f6c9a0','#cf9166'])+g('xwing',['#ffffff','#d5e8ff','#88aede'])+g('xpink',['#ffe1f1','#ff77bd','#a81f6c'])+g('xvio',['#efdcff','#a96cf0','#50209a'])+g('xbrn',['#e6b47a','#985d2b','#48260d'])+'</defs>');
+DEFS=DEFS.replace('</defs>',[['tgrey',['#ffffff','#c9d2dc','#77848f']],['tgreen',['#d4f7b0','#62bf4a','#24681f']],['tor',['#ffe0ad','#ff9a2e','#a94f00']],['tblk',['#6a6a76','#2a2a33','#0c0c11']]].map(function(a){return '<radialGradient id="'+a[0]+'" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="'+a[1][0]+'"/><stop offset=".55" stop-color="'+a[1][1]+'"/><stop offset="1" stop-color="'+a[1][2]+'"/></radialGradient>'}).join('')+'</defs>');
 var hi=function(x,y,a,b){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="#fff" opacity=".6" transform="rotate(-35 '+x+' '+y+')"/>'};
 var eye=function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="1.25" fill="#2a1608"/><circle cx="'+(x-.4)+'" cy="'+(y-.45)+'" r=".45" fill="#fff"/>'};
 var cheek=function(x,y){return '<ellipse cx="'+x+'" cy="'+y+'" rx="1.7" ry="1.1" fill="#ff7a8a" opacity=".6"/>'};
