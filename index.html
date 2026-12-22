@@ -987,6 +987,8 @@ body.anonrm .wzSum button::after{display:none}
 <style>
 html.locked body>*:not(#gate){display:none!important}
 #gate{display:none}
+html.treeguest{background:#0b0607}
+html.treeguest body>*:not(#dwsTree):not(#dwsTree2):not(#dwsTree3):not(#dwsMine):not(#dwsSleep){display:none!important}
 html.locked #gate{display:flex;position:fixed;inset:0;z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#0b0607;color:#e8cfb6;font-family:Amiri,serif}
 #gate input{width:min(240px,80vw);padding:12px;text-align:center;font-size:1.4rem;letter-spacing:.3em;direction:ltr;border-radius:12px;border:1px solid #8a5a40;background:#160a0c;color:#f6e0c8}
 #gateMsg{min-height:1.4em;color:#e0a59a}
@@ -996,7 +998,9 @@ html.locked #gate{display:flex;position:fixed;inset:0;z-index:999;flex-direction
 (function(){
   var CODE='303303',KEY='dwsGate',h=document.documentElement,i=document.getElementById('gateIn'),m=document.getElementById('gateMsg'),open=false;
   
-  function upd(){h.classList.toggle('locked',!open&&!/^#(re?-|ask-)/.test(location.hash))}
+  var closed=false,guest=!!((window.__dwsTree&&!window.__dwsOwner)||(window.__dwsTree2&&!window.__dwsOwner2)||(window.__dwsTree3&&!window.__dwsOwner3)||window.__dwsMine);
+  function upd(){var g=guest&&!open&&!closed;h.classList.toggle('treeguest',g);h.classList.toggle('locked',!g&&!open&&!/^#(re?-|ask-)/.test(location.hash))}
+  window.addEventListener('dwsclose',function(){closed=true;upd()});
   function tryCode(){
     if(i.value===CODE){open=true;i.value='';upd();window.dispatchEvent(new Event('resize'))}
     else{m.textContent='الرمز غلط، جرّب مرة ثانية.';i.value=''}
@@ -9773,7 +9777,7 @@ sndBtn.onclick=function(){if(song.paused){muted=false;playSong()}else{muted=true
 ['click','touchend','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){if(e.composedPath()[0]!==sndBtn)tryPlay()},true)});
 document.addEventListener('visibilitychange',function(){if(document.hidden)song.pause();else tryPlay()});
 var opened=false;function open_(){vis(true);mood();pickSong();playSong();if(!opened){opened=true;$('go').onclick()}}
-$('fab').onclick=open_;$('x').onclick=function(){stopSong();vis(false)};
+$('fab').onclick=open_;$('x').onclick=function(){stopSong();vis(false);window.dispatchEvent(new Event('dwsclose'))};
 if(OWNER){$('share').hidden=false;$('edit').onclick=editTpl;
   var nav=document.getElementById('tRep');
   if(nav){var tab=document.createElement('a');tab.id='tTree';tab.href='#';tab.textContent='🌲 شجرة GSG';tab.onclick=function(e){e.preventDefault();e.stopPropagation();open_()};nav.parentNode.appendChild(tab);
@@ -10287,7 +10291,7 @@ sndBtn.onclick=function(){if(song.paused){muted=false;playSong()}else{muted=true
 ['click','touchend','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){if(e.composedPath()[0]!==sndBtn)tryPlay()},true)});
 document.addEventListener('visibilitychange',function(){if(document.hidden)song.pause();else tryPlay()});
 var opened=false;function open_(){vis(true);mood();pickSong();playSong();if(!opened){opened=true;$('go').onclick()}}
-$('fab').onclick=open_;$('x').onclick=function(){stopSong();vis(false)};
+$('fab').onclick=open_;$('x').onclick=function(){stopSong();vis(false);window.dispatchEvent(new Event('dwsclose'))};
 if(OWNER){$('share').hidden=false;$('edit').onclick=editTpl;
   var nav=document.getElementById('tRep');
   if(nav){var tab=document.createElement('a');tab.id='tTree2';tab.href='#';tab.textContent='🌲 Family tree';tab.onclick=function(e){e.preventDefault();e.stopPropagation();open_()};nav.parentNode.appendChild(tab);
@@ -10779,7 +10783,7 @@ sndBtn.onclick=function(){if(song.paused){muted=false;playSong()}else{muted=true
 ['click','touchend','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){if(e.composedPath()[0]!==sndBtn)tryPlay()},true)});
 document.addEventListener('visibilitychange',function(){if(document.hidden)song.pause();else tryPlay()});
 var opened=false;function open_(){vis(true);mood();pickSong();playSong();if(!opened){opened=true;$('go').onclick()}}
-$('fab').onclick=open_;$('x').onclick=function(){stopSong();vis(false)};
+$('fab').onclick=open_;$('x').onclick=function(){stopSong();vis(false);window.dispatchEvent(new Event('dwsclose'))};
 if(OWNER){$('share').hidden=false;
   var nav=document.getElementById('tRep');
   if(nav){var tab=document.createElement('a');tab.id='tTree3';tab.href='#';tab.textContent='🌲 Winter Haven';tab.onclick=function(e){e.preventDefault();e.stopPropagation();open_()};nav.parentNode.appendChild(tab);
@@ -11346,7 +11350,7 @@ sndBtn.onclick=function(){if(song.paused){muted=false;playSong()}else{muted=true
 ['click','touchend','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){if(e.composedPath()[0]!==sndBtn)tryPlay()},true)});
 document.addEventListener('visibilitychange',function(){if(document.hidden)song.pause();else tryPlay()});
 var opened=false;function open_(){vis(true);mood();pickSong();playSong();if(!opened){opened=true;$('go').onclick()}}
-$('fab').onclick=open_;$('x').onclick=function(){stopSong();vis(false)};
+$('fab').onclick=open_;$('x').onclick=function(){stopSong();vis(false);window.dispatchEvent(new Event('dwsclose'))};
 if(OWNER)$('share').hidden=false;
 var editing=false;
 function mark(box,map,key){[].forEach.call($(box).children,function(c,i){c.className=Object.keys(map)[i]===key?'on':''})}
