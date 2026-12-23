@@ -9635,8 +9635,8 @@ function draw(){
   Object.keys(balls).sort(function(a,b){return a-b}).forEach(function(i,n,all){var b=balls[i],p=window.__dwsSpread(all.length)[n];
     s+=b?`<g class="o" data-orn="${i}" transform="translate(${p[0]} ${p[1]}) scale(${Math.max(.82,Math.min(1,1-(all.length-30)*.006))})"><circle r="17" fill="transparent"/>${D[ornOf(b)]}</g>`:`<circle cx="${p[0]}" cy="${p[1]}" r="2.500" fill="#ffe9a0" opacity=".35"/>`});
   ks.forEach(function(i,n){var b=balls[i],r=Math.floor(n/PER),inRow=Math.min(PER,ks.length-r*PER),x=200+(n%PER-(inRow-1)/2)*54,y=496+r*62+((n%PER)%2)*4;
-    var me=b.uid===uid,nm=me?'صندوقي':Array.from(String(b.name).replace(/[\s\u115f\u1160\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\u2800\u3164\uffa0\ufeff]+/g,' ').trim()).slice(0,7).join('').trim().replace(/[<>&"]/g,'');
-    s+=`<g class="o" data-i="${i}" transform="translate(${x} ${y})"><rect x="-26" y="-22" width="52" height="42" fill="transparent"/>${me?'<circle r="24" fill="url(#glow)" class="li"/>':''}<g transform="scale(1.25)">${box(codeOf(b,i))}</g><text y="27" text-anchor="middle" font-size="10" font-weight="bold" fill="${me?'#8c1118':'#10234a'}" stroke="#fff" stroke-width="2.6" paint-order="stroke">${nm}</text></g>`});
+    var me=b.uid===uid,nm=me?'صندوقي':Array.from(String(b.name).replace(/[^\p{L}\p{M}\p{N}\p{P}\p{S} \u200d]|[\u034f\u115f\u1160\u17b4\u17b5\u2800\u3164\uffa0]/gu,' ').replace(/ +/g,' ').trim()).slice(0,7).join('').trim().replace(/[<>&"]/g,'');
+    s+=`<g class="o" data-i="${i}" transform="translate(${x} ${y})"><rect x="-26" y="-22" width="52" height="42" fill="transparent"/>${me?'<circle r="24" fill="url(#glow)" class="li"/>':''}<g transform="scale(1.25)">${box(codeOf(b,i))}</g><text y="27" direction="${/^[^A-Za-z\u0600-\u06FF]*[A-Za-z]/.test(nm)?'ltr':'rtl'}" text-anchor="middle" font-size="10" font-weight="bold" fill="${me?'#8c1118':'#10234a'}" stroke="#fff" stroke-width="2.6" paint-order="stroke">${nm}</text></g>`});
   $('tree').innerHTML=s;
   var n=Object.keys(balls).length;$('count').textContent=n+' من '+N+' علّقوا';
   $('form').hidden=Date.now()>=OPEN||n>=N||Object.keys(balls).some(function(k){return balls[k].uid===uid});
@@ -9798,7 +9798,7 @@ var recording=false,TITLE=sr.querySelector('h1').textContent;
 function treeImage(){
   var svg=$('tree').cloneNode(true),vb=svg.getAttribute('viewBox').split(' '),H=+vb[3];
   svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width',1600);svg.setAttribute('height',H*4);
-  [].forEach.call(svg.querySelectorAll('[data-i]'),function(g){var b=balls[g.getAttribute('data-i')],t=g.querySelector('text');if(b&&t&&b.uid===uid)t.textContent=Array.from(String(b.name)).slice(0,7).join('')});
+  [].forEach.call(svg.querySelectorAll('[data-i]'),function(g){var b=balls[g.getAttribute('data-i')],t=g.querySelector('text');if(b&&t&&b.uid===uid)t.textContent=Array.from(String(b.name).replace(/[^\p{L}\p{M}\p{N}\p{P}\p{S} \u200d]|[\u034f\u115f\u1160\u17b4\u17b5\u2800\u3164\uffa0]/gu,' ').replace(/ +/g,' ').trim()).slice(0,7).join('').trim()});
   var add=window.__dwsLayers(svg);
   return new Promise(function(ok,no){var im=new Image();im.onload=function(){setTimeout(function(){add(im).then(ok)},400)};im.onerror=no;
     im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg))});
@@ -10161,8 +10161,8 @@ function draw(){
   Object.keys(balls).sort(function(a,b){return a-b}).forEach(function(i,n,all){var b=balls[i],p=window.__dwsSpread(all.length)[n];
     s+=b?`<g class="o" data-orn="${i}" transform="translate(${p[0]} ${p[1]}) scale(${Math.max(.82,Math.min(1,1-(all.length-30)*.006))})"><circle r="17" fill="transparent"/>${D[ornOf(b)]}</g>`:`<circle cx="${p[0]}" cy="${p[1]}" r="2.500" fill="#ffe9a0" opacity=".35"/>`});
   ks.forEach(function(i,n){var b=balls[i],r=Math.floor(n/PER),inRow=Math.min(PER,ks.length-r*PER),x=200+(n%PER-(inRow-1)/2)*54,y=496+r*62+((n%PER)%2)*4;
-    var me=b.uid===uid,nm=me?'صندوقي':Array.from(String(b.name).replace(/[\s\u115f\u1160\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\u2800\u3164\uffa0\ufeff]+/g,' ').trim()).slice(0,7).join('').trim().replace(/[<>&"]/g,'');
-    s+=`<g class="o" data-i="${i}" transform="translate(${x} ${y})"><rect x="-26" y="-22" width="52" height="42" fill="transparent"/>${me?'<circle r="24" fill="url(#glow)" class="li"/>':''}<g transform="scale(1.25)">${box(codeOf(b,i))}</g><text y="27" text-anchor="middle" font-size="10" font-weight="bold" fill="${me?'#8c1118':'#10234a'}" stroke="#fff" stroke-width="2.6" paint-order="stroke">${nm}</text></g>`});
+    var me=b.uid===uid,nm=me?'صندوقي':Array.from(String(b.name).replace(/[^\p{L}\p{M}\p{N}\p{P}\p{S} \u200d]|[\u034f\u115f\u1160\u17b4\u17b5\u2800\u3164\uffa0]/gu,' ').replace(/ +/g,' ').trim()).slice(0,7).join('').trim().replace(/[<>&"]/g,'');
+    s+=`<g class="o" data-i="${i}" transform="translate(${x} ${y})"><rect x="-26" y="-22" width="52" height="42" fill="transparent"/>${me?'<circle r="24" fill="url(#glow)" class="li"/>':''}<g transform="scale(1.25)">${box(codeOf(b,i))}</g><text y="27" direction="${/^[^A-Za-z\u0600-\u06FF]*[A-Za-z]/.test(nm)?'ltr':'rtl'}" text-anchor="middle" font-size="10" font-weight="bold" fill="${me?'#8c1118':'#10234a'}" stroke="#fff" stroke-width="2.6" paint-order="stroke">${nm}</text></g>`});
   $('tree').innerHTML=s;
   var n=Object.keys(balls).length;$('count').textContent=n+' علّقوا';
   $('form').hidden=Date.now()>=OPEN||n>=N||Object.keys(balls).some(function(k){return balls[k].uid===uid});
@@ -10739,8 +10739,8 @@ function draw(){
   Object.keys(balls).sort(function(a,b){return a-b}).forEach(function(i,n,all){var b=balls[i],p=window.__dwsSpread(all.length)[n];
     s+=b?`<g class="o" data-orn="${i}" transform="translate(${p[0]} ${p[1]}) scale(${Math.max(.82,Math.min(1,1-(all.length-30)*.006))})"><circle r="17" fill="transparent"/>${D[ornOf(b)]}</g>`:`<circle cx="${p[0]}" cy="${p[1]}" r="2.500" fill="#ffe9a0" opacity=".35"/>`});
   ks.forEach(function(i,n){var b=balls[i],r=Math.floor(n/PER),inRow=Math.min(PER,ks.length-r*PER),x=200+(n%PER-(inRow-1)/2)*54,y=496+r*62+((n%PER)%2)*4;
-    var me=b.uid===uid,nm=me?'صندوقي':Array.from(String(b.name).replace(/[\s\u115f\u1160\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\u2800\u3164\uffa0\ufeff]+/g,' ').trim()).slice(0,7).join('').trim().replace(/[<>&"]/g,'');
-    s+=`<g class="o" data-i="${i}" transform="translate(${x} ${y})"><rect x="-26" y="-22" width="52" height="42" fill="transparent"/>${me?'<circle r="24" fill="url(#glow)" class="li"/>':''}<g transform="scale(1.25)">${box(codeOf(b,i))}</g><text y="27" text-anchor="middle" font-size="10" font-weight="bold" fill="${me?'#8c1118':'#10234a'}" stroke="#fff" stroke-width="2.6" paint-order="stroke">${nm}</text></g>`});
+    var me=b.uid===uid,nm=me?'صندوقي':Array.from(String(b.name).replace(/[^\p{L}\p{M}\p{N}\p{P}\p{S} \u200d]|[\u034f\u115f\u1160\u17b4\u17b5\u2800\u3164\uffa0]/gu,' ').replace(/ +/g,' ').trim()).slice(0,7).join('').trim().replace(/[<>&"]/g,'');
+    s+=`<g class="o" data-i="${i}" transform="translate(${x} ${y})"><rect x="-26" y="-22" width="52" height="42" fill="transparent"/>${me?'<circle r="24" fill="url(#glow)" class="li"/>':''}<g transform="scale(1.25)">${box(codeOf(b,i))}</g><text y="27" direction="${/^[^A-Za-z\u0600-\u06FF]*[A-Za-z]/.test(nm)?'ltr':'rtl'}" text-anchor="middle" font-size="10" font-weight="bold" fill="${me?'#8c1118':'#10234a'}" stroke="#fff" stroke-width="2.6" paint-order="stroke">${nm}</text></g>`});
   $('tree').innerHTML=s;
   var n=Object.keys(balls).length;$('count').textContent=n+' علّقوا';
   $('form').hidden=Date.now()>=OPEN||n>=N||Object.keys(balls).some(function(k){return balls[k].uid===uid});
@@ -11270,8 +11270,8 @@ function draw(){
     s+=b?`<g class="o" data-orn="${i}" transform="translate(${p[0]} ${p[1]}) scale(${Math.max(.82,Math.min(1,1-(all.length-30)*.006))})"><circle r="17" fill="transparent"/>${D[ornOf(b)]}</g>`:`<circle cx="${p[0]}" cy="${p[1]}" r="2.500" fill="#ffe9a0" opacity=".35"/>`});
   if(TYPE==='orn')ks=[];
   ks.forEach(function(i,n){var b=balls[i],r=Math.floor(n/PER),inRow=Math.min(PER,ks.length-r*PER),x=200+(n%PER-(inRow-1)/2)*54,y=496+r*62+((n%PER)%2)*4;
-    var me=b.uid===uid,nm=me?'صندوقي':Array.from(String(b.name).replace(/[\s\u115f\u1160\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\u2800\u3164\uffa0\ufeff]+/g,' ').trim()).slice(0,7).join('').trim().replace(/[<>&"]/g,'');
-    s+=`<g class="o" data-i="${i}" transform="translate(${x} ${y})"><rect x="-26" y="-22" width="52" height="42" fill="transparent"/>${me?'<circle r="24" fill="url(#glow)" class="li"/>':''}<g transform="scale(1.25)">${box(codeOf(b,i))}</g><text y="27" text-anchor="middle" font-size="10" font-weight="bold" fill="${me?'#8c1118':'#10234a'}" stroke="#fff" stroke-width="2.6" paint-order="stroke">${nm}</text></g>`});
+    var me=b.uid===uid,nm=me?'صندوقي':Array.from(String(b.name).replace(/[^\p{L}\p{M}\p{N}\p{P}\p{S} \u200d]|[\u034f\u115f\u1160\u17b4\u17b5\u2800\u3164\uffa0]/gu,' ').replace(/ +/g,' ').trim()).slice(0,7).join('').trim().replace(/[<>&"]/g,'');
+    s+=`<g class="o" data-i="${i}" transform="translate(${x} ${y})"><rect x="-26" y="-22" width="52" height="42" fill="transparent"/>${me?'<circle r="24" fill="url(#glow)" class="li"/>':''}<g transform="scale(1.25)">${box(codeOf(b,i))}</g><text y="27" direction="${/^[^A-Za-z\u0600-\u06FF]*[A-Za-z]/.test(nm)?'ltr':'rtl'}" text-anchor="middle" font-size="10" font-weight="bold" fill="${me?'#8c1118':'#10234a'}" stroke="#fff" stroke-width="2.6" paint-order="stroke">${nm}</text></g>`});
   $('tree').innerHTML=s;
   var n=Object.keys(balls).length;$('count').textContent=n+' علّقوا';
   $('form').hidden=Date.now()>=OPEN||n>=N||Object.keys(balls).some(function(k){return balls[k].uid===uid});
