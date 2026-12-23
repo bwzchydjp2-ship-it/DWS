@@ -9698,7 +9698,7 @@ function openBox(k){
     show('🎁 صندوقك','دا ينفتح...');
     col.get().then(function(q){var d=$('db');d.textContent='';var n=0;
       var wrap=mk('div');wrap.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:10px 0';
-      q.forEach(function(y){var i=n++,l=y.data(),c=mk('div','card');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
+      q.forEach(function(y){var i=n++,l=y.data(),c=mk('div','card');c.setAttribute('data-uid',l.from&&l.uid||'');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
         var row=mk('div','gifts'),note='';(l.a||[]).forEach(function(v,i){if(l.q&&l.q[i]==='card'){note=v;return}
           var g=mk('figure');if(Object.prototype.hasOwnProperty.call(TA,v))g.innerHTML=toyArt(v);else g.appendChild(mk('span','',v));g.appendChild(mk('figcaption','',l.q&&l.q[i]||''));row.appendChild(g)});
         if(row.children.length)c.appendChild(row);
@@ -9712,7 +9712,7 @@ function openBox(k){
           if(!bx.animate){done();return}
           bx.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'scale(1.25)',opacity:0}],{duration:700}).onfinish=done};
         wrap.appendChild(bx);wrap.appendChild(c)});
-      if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap)}
+      if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap);window.__dwsBare&&window.__dwsBare(d,wrap,box,function(u){var k=Object.keys(balls).filter(function(k){return balls[k].uid===u})[0];return k==null?null:codeOf(balls[k],k)})}
       if(!n)d.textContent='صندوقك فارغ.'},function(){$('db').textContent='ما گدرت أفتحه. جرّب بعد شوية من نفس المتصفح.'});
     return}
   if(over){show('🎁 صندوق '+b.name,'انسدّ الصندوق. بس صاحبه يفتحه.');return}
@@ -10238,7 +10238,7 @@ function openBox(k){
     show('🎁 صندوقك','دا ينفتح...');
     col.get().then(function(q){var d=$('db');d.textContent='';var n=0;
       var wrap=mk('div');wrap.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:10px 0';
-      q.forEach(function(y){var i=n++,l=y.data(),c=mk('div','card');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
+      q.forEach(function(y){var i=n++,l=y.data(),c=mk('div','card');c.setAttribute('data-uid',l.from&&l.uid||'');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
         var row=mk('div','gifts'),note='';(l.a||[]).forEach(function(v,i){if(l.q&&l.q[i]==='card'){note=v;return}
           var g=mk('figure');if(Object.prototype.hasOwnProperty.call(TA,v))g.innerHTML=toyArt(v);else g.appendChild(mk('span','',v));g.appendChild(mk('figcaption','',l.q&&l.q[i]||''));row.appendChild(g)});
         if(row.children.length)c.appendChild(row);
@@ -10252,7 +10252,7 @@ function openBox(k){
           if(!bx.animate){done();return}
           bx.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'scale(1.25)',opacity:0}],{duration:700}).onfinish=done};
         wrap.appendChild(bx);wrap.appendChild(c)});
-      if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap)}
+      if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap);window.__dwsBare&&window.__dwsBare(d,wrap,box,function(u){var k=Object.keys(balls).filter(function(k){return balls[k].uid===u})[0];return k==null?null:codeOf(balls[k],k)})}
       if(!n)d.textContent='صندوقك فارغ.'},function(){$('db').textContent='ما گدرت أفتحه. جرّب بعد شوية من نفس المتصفح.'});
     return}
   if(over){show('🎁 صندوق '+b.name,'انسدّ الصندوق. بس صاحبه يفتحه.');return}
@@ -10791,7 +10791,7 @@ function openBox(k){
     show('🎁 صندوقك','دا ينفتح...');
     col.get().then(function(q){var d=$('db');d.textContent='';var n=0;
       var wrap=mk('div');wrap.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:10px 0';
-      q.forEach(function(y){var i=n++,l=y.data(),c=mk('div','card');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
+      q.forEach(function(y){var i=n++,l=y.data(),c=mk('div','card');c.setAttribute('data-uid',l.from&&l.uid||'');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
         var row=mk('div','gifts'),note='';(l.a||[]).forEach(function(v,i){if(l.q&&l.q[i]==='card'){note=v;return}
           var g=mk('figure');if(Object.prototype.hasOwnProperty.call(TA,v))g.innerHTML=toyArt(v);else g.appendChild(mk('span','',v));g.appendChild(mk('figcaption','',l.q&&l.q[i]||''));row.appendChild(g)});
         if(row.children.length)c.appendChild(row);
@@ -10805,7 +10805,7 @@ function openBox(k){
           if(!bx.animate){done();return}
           bx.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'scale(1.25)',opacity:0}],{duration:700}).onfinish=done};
         wrap.appendChild(bx);wrap.appendChild(c)});
-      if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap)}
+      if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap);window.__dwsBare&&window.__dwsBare(d,wrap,box,function(u){var k=Object.keys(balls).filter(function(k){return balls[k].uid===u})[0];return k==null?null:codeOf(balls[k],k)})}
       if(!n)d.textContent='صندوقك فارغ.'},function(){$('db').textContent='ما گدرت أفتحه. جرّب بعد شوية من نفس المتصفح.'});
     return}
   if(over){show('🎁 صندوق '+b.name,'انسدّ الصندوق. بس صاحبه يفتحه.');return}
@@ -11335,7 +11335,7 @@ function openToy(k){
     show('🎁 صندوقك','دا ينفتح...');
     (TEST?Promise.resolve(FAKE.map(function(x){return {data:function(){return x}}})):col.get()).then(function(q){var d=$('db');d.textContent='';var n=0;
       var wrap=mk('div');wrap.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:10px 0';
-      q.forEach(function(y){var i=n++,l=y.data(),c=mk('div','card');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
+      q.forEach(function(y){var i=n++,l=y.data(),c=mk('div','card');c.setAttribute('data-uid',l.from&&l.uid||'');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
         var row=mk('div','gifts'),note='';(l.a||[]).forEach(function(v,i){if(l.q&&l.q[i]==='card'){note=v;return}
           var g=mk('figure');if(Object.prototype.hasOwnProperty.call(TA,v))g.innerHTML=toyArt(v);else g.appendChild(mk('span','',v));g.appendChild(mk('figcaption','',l.q&&l.q[i]||''));row.appendChild(g)});
         if(row.children.length)c.appendChild(row);
@@ -11349,7 +11349,7 @@ function openToy(k){
           if(!bx.animate){done();return}
           bx.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'scale(1.25)',opacity:0}],{duration:700}).onfinish=done};
         wrap.appendChild(bx);wrap.appendChild(c)});
-      if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap)}
+      if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap);window.__dwsBare&&window.__dwsBare(d,wrap,box,function(u){var k=Object.keys(balls).filter(function(k){return balls[k].uid===u})[0];return k==null?null:codeOf(balls[k],k)})}
       if(!n)d.textContent='صندوقك فارغ.'},function(){$('db').textContent='ما گدرت أفتحه. جرّب بعد شوية من نفس المتصفح.'});
     return}
   if(over){show('🎁 صندوق '+b.name,'انسدّ الصندوق. بس صاحبه يفتحه.');return}
@@ -11419,9 +11419,9 @@ function readMsg(i){var b=balls[i],t=b.name;
 TOYS.forEach(function(v,i){var g=TA[v[0]];if(!g)return;TA[v[0]]='<ellipse cx="0" cy="29" rx="20" ry="3.5" fill="#3a1d14" opacity=".18"/><g style="filter:saturate(1.2) drop-shadow(0 0 .7px rgba(45,20,10,.8)) drop-shadow(0 3px 2px rgba(45,20,10,.3))">'+g+'</g><path class="li" style="animation-delay:'+(i%5*.4)+'s" d="M23 -27q1 6 7 7q-6 1 -7 7q-1 -6 -7 -7q6 -1 7 -7z" fill="#ffd34d"/>'});
 /* ---------- وضع التجربة: لصاحب الشجرة بس، وما ينكتب شي بقاعدة البيانات ---------- */
 var TEST=false,FAKE=[
- {from:'سارة',a:['🧸','🌹','كل سنة وانت بخير 🎄 وجودك يفرّح الكل'],q:['دبدوب','وردة','card']},
- {from:'علي',a:['🎮','⚽','🍫','سنة حلوة وكلها فوز 🎉'],q:['يدة لعب','طوبة','جكليت','card']},
- {from:'نور',a:['🦄','🎨','أتمنالك سنة بيها كلشي تحبه ✨'],q:['يونيكورن','ألوان','card']},
+ {from:'سارة',uid:'test0',a:['🧸','🌹','كل سنة وانت بخير 🎄 وجودك يفرّح الكل'],q:['دبدوب','وردة','card']},
+ {from:'علي',uid:'test1',a:['🎮','⚽','🍫','سنة حلوة وكلها فوز 🎉'],q:['يدة لعب','طوبة','جكليت','card']},
+ {from:'نور',uid:'test2',a:['🦄','🎨','أتمنالك سنة بيها كلشي تحبه ✨'],q:['يونيكورن','ألوان','card']},
  {from:'',a:['🐧','🚂'],q:['بطريق','قطار']}];
 function addFake(){if(!TEST)return;
   var mine=Object.keys(balls).some(function(k){return balls[k].uid===uid});
@@ -11781,51 +11781,64 @@ function prep(root){
 function anim(el,frames,ms){if(el.animate)el.animate(frames,{duration:ms,easing:'ease-out',fill:'backwards'})}
 function el(tag,css,txt){var e=document.createElement(tag);if(css)e.style.cssText=css;if(txt!=null)e.textContent=txt;return e}
 var OUT=[{transform:'translateY(190px) scale(.15) rotate(-20deg)',opacity:0},{transform:'translateY(-22px) scale(1.12) rotate(5deg)',opacity:1,offset:.7},{transform:'none',opacity:1}];
-/* مشهد كامل: كل لعبة تطلع وحدها من الصندوق، وبعدها الظرف وحده */
+/* الهدايا تطلع على الشاشة مباشرة بأشكال هدايا الشجرة، بدون نافذة */
+window.__dwsBare=function(d,wrap,shape,find){
+  var root=d.getRootNode();root.getElementById('dlg').hidden=true;
+  var ov=el('div','position:fixed;inset:0;z-index:40;background:rgba(4,10,20,.94);display:flex;flex-direction:column;align-items:center;overflow:auto;padding:70px 10px 30px');
+  var x=el('button','position:absolute;top:14px;left:14px;width:42px;height:42px;padding:0;margin:0;border-radius:50%','✕');x.type='button';x.onclick=function(){ov.remove()};
+  var codes=['0002','1210','2521','0633','1340','2102'],n=0;
+  [].forEach.call(wrap.querySelectorAll(':scope > button'),function(b){
+    var sv=b.querySelector('svg');sv.setAttribute('viewBox','-21 -26 42 44');sv.setAttribute('width','130');sv.setAttribute('height','136');sv.style.overflow='visible';var u=b.nextSibling&&b.nextSibling.getAttribute('data-uid'),own=u&&find(u),fb=codes[n++%codes.length];sv.innerHTML=shape(own||fb);
+    b.style.width='140px';b.lastChild.style.color='#fff8e8';
+  });
+  wrap.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:18px 10px;margin:auto 0;width:100%;max-width:420px';
+  ov.appendChild(x);ov.appendChild(wrap);root.appendChild(ov);
+};
+/* ضغطة على الهدية: كل الألعاب والرسالة تطلع سوه. ضغطة على الظرف: تطلع ورقته */
 window.__dwsReveal=function(card,i){
   var root=card.getRootNode(),bx=card.previousSibling;card.hidden=true;prep(root);
-  var items=[].slice.call(card.querySelectorAll('.gifts figure'));
-  var note=card.querySelector('.note');if(note)items.push('env');
-  var clr=[['#c1121f','#ffd34d'],['#1d6b3a','#ff5a5a'],['#1f4e9c','#ffe08a'],['#7a2e8e','#8ff0c0']][i%4];
-  var st=el('div','position:fixed;inset:0;z-index:50;background:rgba(6,12,24,.94);color:#fff8e8;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:16px 16px 28px;overflow:auto;cursor:pointer;text-align:center');
-  var head=el('div','font-weight:bold;font-size:1.3rem;margin-bottom:auto',card.querySelector('b').textContent);
-  var spot=el('div','position:relative;z-index:1;width:100%;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex-shrink:0');
-  var box=el('div','width:170px;height:130px;position:relative;flex-shrink:0');
-  box.innerHTML='<svg viewBox="0 0 80 62" width="170" height="130" style="overflow:visible"><rect x="12" y="20" width="56" height="40" rx="4" fill="'+clr[0]+'"/><path d="M35 20h10v40H35z" fill="'+clr[1]+'"/><g class="lid" style="transition:transform .6s,opacity .6s"><rect x="8" y="10" width="64" height="14" rx="4" fill="'+clr[0]+'" stroke="#0004"/><path d="M35 10h10v14H35z" fill="'+clr[1]+'"/><path d="M40 10C28-10 10 4 40 10C70 4 52-10 40 10Z" fill="'+clr[1]+'"/></g></svg>';
-  var tip=el('div','margin-top:12px;min-height:1.6em');
-  st.appendChild(head);st.appendChild(spot);st.appendChild(box);st.appendChild(tip);root.appendChild(st);
-  var n=0,busy=true;
-  function close(){st.remove();if(bx){bx.hidden=false;bx.disabled=false}}
-  function ready(t,ms){setTimeout(function(){tip.textContent=t;busy=false},ms)}
-  function show(){
-    busy=true;tip.textContent='';spot.textContent='';
-    var it=items[n],last=n===items.length-1,next=last?'اضغط للرجوع لصناديقك':'اضغط حتى يطلع اللي بعده 🎁';
-    if(it!=='env'){
-      var w=el('div','width:240px;padding:10px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,140,.6),rgba(255,226,140,0) 68%)');
-      var sv=it.querySelector('svg');
-      if(sv){var c=sv.cloneNode(true);c.style.cssText='display:block;width:220px;height:232px';w.appendChild(c)}
-      else w.appendChild(el('div','font-size:7rem',it.firstChild.textContent));
-      var cap=it.querySelector('figcaption');w.appendChild(el('div','font-size:1.4rem;font-weight:bold',cap?cap.textContent:''));
-      spot.appendChild(w);anim(w,OUT,900);ready(next,900);return;
-    }
-    var wrap=el('div','width:min(100%,300px);margin-bottom:16px');spot.appendChild(wrap);
+  var st=el('div','position:fixed;inset:0;z-index:50;background:rgba(6,12,24,.96);color:#fff8e8;display:flex;flex-direction:column;align-items:center;padding:18px 10px 24px;overflow:auto;text-align:center');
+  var x=el('button','position:absolute;top:14px;left:14px;width:42px;height:42px;padding:0;margin:0;border-radius:50%','✕');x.type='button';
+  x.onclick=function(){st.remove();if(bx){bx.hidden=false;bx.disabled=false}};
+  st.appendChild(x);st.appendChild(el('div','font-weight:bold;font-size:1.3rem;line-height:42px',card.querySelector('b').textContent));
+  var toys=el('div','display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:6px;margin:auto 0 10px;width:100%;transition:opacity .6s');
+  var items=card.querySelectorAll('.gifts figure'),size=items.length<3?150:108;
+  [].forEach.call(items,function(it){
+    var w=el('div','width:'+size+'px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,140,.55),rgba(255,226,140,0) 68%)');
+    var sv=it.querySelector('svg');
+    if(sv){var c=sv.cloneNode(true);c.style.cssText='display:block;width:100%;height:'+Math.round(size*1.06)+'px';w.appendChild(c)}
+    else w.appendChild(el('div','font-size:4rem',it.firstChild.textContent));
+    var cap=it.querySelector('figcaption');w.appendChild(el('div','font-weight:bold',cap?cap.textContent:''));
+    toys.appendChild(w);
+  });
+  st.appendChild(toys);
+  var note=card.querySelector('.note'),tip=el('div','min-height:1.6em;margin-top:8px');
+  if(note){
+    var text=note.lastChild.textContent,hold=el('div','width:min(100%,270px);flex-shrink:0;margin-top:8px;transition:margin-top 1.6s ease');
     var env=window.__dwsMkEnv&&window.__dwsMkEnv(Object.assign({id:'gift'+i},ICE));
-    var text=note.lastChild.textContent;
-    if(!env){wrap.appendChild(el('div','background:#fffaf0;color:#3a1d14;padding:18px;white-space:pre-wrap;max-height:45vh;overflow:auto',text));ready(next,0);return}
-    wrap.style.marginTop='200px';
-    env.style.setProperty('--rot','0deg');wrap.appendChild(env);anim(wrap,OUT,900);
-    var opened=false;env.onclick=function(e){if(opened)return;e.stopPropagation();opened=true;tip.textContent='';
-      var pp=env.querySelector('.env-paper');pp.textContent=text;
-      /* الرسالة هي نفس ورقة الظرف: تنسحب لفوك وتطول وتبقى هناك */
-      pp.style.cssText+=';top:auto;height:86%;box-sizing:border-box;background:#fffaf0;color:#3a1d14;padding:16px 14px;font-size:1.1rem;line-height:1.7;overflow:auto;white-space:pre-wrap;word-break:break-word;transition:transform 1.6s ease,height 1.6s ease';
-      env.style.setProperty('--pout','translateY(-58%)');env.classList.add('unsealed','open');
-      setTimeout(function(){env.classList.add('out');pp.style.height='300px';ready(next,1700)},1000)};
-    setTimeout(function(){tip.textContent='اضغط على الظرف حتى تفتحه 💌'},900);
+    if(!env)hold.appendChild(el('div','background:#fffaf0;color:#3a1d14;padding:18px;white-space:pre-wrap',text));
+    else{
+      env.style.setProperty('--rot','0deg');hold.appendChild(env);tip.textContent='اضغط على الرسالة حتى تطلع ورقتها 💌';
+      var opened=false;env.onclick=function(){if(opened)return;opened=true;tip.textContent='';
+        var pp=env.querySelector('.env-paper');pp.textContent=text;
+        pp.style.cssText+=';top:auto;height:86%;box-sizing:border-box;background:#fffaf0;color:#3a1d14;padding:16px 14px;font-size:1.1rem;line-height:1.7;overflow:auto;white-space:pre-wrap;word-break:break-word;transition:transform 1.6s ease,height 1.6s ease';
+        env.style.setProperty('--pout','translateY(-58%)');env.classList.add('unsealed','open');
+        setTimeout(function(){toys.style.opacity='0';hold.style.marginTop='190px';env.classList.add('out');pp.style.height='300px'},900)};
+    }
+    st.appendChild(hold);
   }
-  st.onclick=function(){if(busy)return;n++;if(n>=items.length)close();else show()};
-  if(!items.length){close();return}
-  anim(box,[{transform:'rotate(0)'},{transform:'rotate(-8deg)'},{transform:'rotate(8deg)'},{transform:'rotate(0)'}],500);
-  setTimeout(function(){var l=box.querySelector('.lid');l.style.transform='translate(46px,14px) rotate(24deg)'; show()},550);
+  var base=el('div','margin:6px 0 0;flex-shrink:0;position:relative;z-index:2');if(bx){var g=bx.querySelector('svg').cloneNode(true);g.setAttribute('width','140');g.setAttribute('height','146');base.appendChild(g)}
+  st.appendChild(tip);st.appendChild(base);root.appendChild(st);
+  /* كل شغلة تطلع وحدها من الصندوق، ورا بعض */
+  var out=[].slice.call(toys.children);if(note)out.push(st.querySelector('.env')?st.querySelector('.env').parentNode:tip.previousSibling);
+  var from=base.getBoundingClientRect(),gap=1000,start=700;
+  anim(base,[{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-5deg)'},{transform:'rotate(0)'}],600);
+  out.forEach(function(it,n){
+    if(!it.animate)return;var r=it.getBoundingClientRect(),dx=from.left+from.width/2-r.left-r.width/2,dy=from.top+from.height/2-r.top-r.height/2,wait=start+n*gap;
+    it.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(.08) rotate(-200deg)',opacity:0},{transform:'translate('+dx*.3+'px,'+(dy*.3-90)+'px) scale(1.2) rotate(12deg)',opacity:1,offset:.6},{transform:'none',opacity:1}],{duration:950,delay:wait,easing:'ease-in-out',fill:'backwards'});
+    setTimeout(function(){anim(base,[{transform:'scale(1)'},{transform:'scale(1.22,.8)'},{transform:'scale(.9,1.14)'},{transform:'scale(1)'}],420)},wait);
+  });
+  if(note){tip.style.visibility='hidden';setTimeout(function(){tip.style.visibility=''},start+out.length*gap)}
 };
 })();
 </script>
