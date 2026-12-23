@@ -9168,6 +9168,22 @@ window.__dwsDrop=function(x,items,t,ox,oy,u){
 </script>
 <script>
 /* توزيع الزينة: من وسط الشجرة وبالتدريج للأطراف، بعشوائية */
+/* توزيع الزينة: متباعدة لما تكون قليلة، وتنلم كلما زادت */
+window.__dwsSpread=(function(){
+  var memo={},G=[],H=[[90,10],[118,22],[150,32],[182,48],[214,62],[246,82],[278,104],[310,122],[342,138],[374,154],[406,170],[455,186]];
+  for(var y=92;y<=452;y+=4){var w=0;for(var i=1;i<H.length;i++)if(y>=H[i-1][0]&&y<=H[i][0]){w=H[i-1][1]+(H[i][1]-H[i-1][1])*(y-H[i-1][0])/(H[i][0]-H[i-1][0]);break}
+    for(var x=-Math.floor(w/4)*4;x<=w;x+=4)G.push([200+x,y])}
+  function d2(a,b){var x=a[0]-b[0],y=a[1]-b[1];return x*x+y*y}
+  return function(n){
+    if(memo[n])return memo[n];
+    var c=[],near=G.map(function(){return 1e9}),next=[200,310];
+    while(c.length<n){c.push(next.slice());var far=0;G.forEach(function(g,j){near[j]=Math.min(near[j],d2(g,next));if(near[j]>near[far])far=j});next=G[far]}
+    for(var it=0;it<25;it++){var sum=c.map(function(){return [0,0,0]});
+      G.forEach(function(g){var k=0,m=1e9;for(var i=0;i<c.length;i++){var d=d2(g,c[i]);if(d<m){m=d;k=i}}sum[k][0]+=g[0];sum[k][1]+=g[1];sum[k][2]++});
+      c=c.map(function(p,i){var q=sum[i];return q[2]?[Math.round(q[0]/q[2]*10)/10,Math.round(q[1]/q[2]*10)/10]:p})}
+    return memo[n]=c.sort(function(a,b){return Math.round(a[1]/20)-Math.round(b[1]/20)||a[0]-b[0]});
+  };
+})();
 window.__dwsPick=function(free,P){
   function score(i){var q=P[i%P.length],dx=q[0]-200,dy=q[1]-300;return Math.floor(i/P.length)*1000+Math.sqrt(dx*dx+dy*dy)}
   var near=free.slice().sort(function(a,b){return score(a)-score(b)}).slice(0,4);
@@ -9220,6 +9236,110 @@ window.__dwsRemind=function(sr,root,uid,balls,TA,open){
     dlg.hidden=false;
   },function(){});
 };
+})();
+</script>
+<script>
+/* لحظة الفتح: ثلج كثيف وألعاب نارية والشجرة تضوي */
+window.__dwsParty=function(sr){
+  var page=sr.getElementById('page'),tree=sr.getElementById('tree');
+  if(!page||page.hidden||!tree||sr.__party)return;sr.__party=true;
+  var c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,R=Math.random;
+  c.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:50';page.appendChild(c);
+  var flakes=[],sp=[],col=['#ffd84d','#ff5c5c','#4ddb7a','#4db8ff','#ff8ad8','#ffffff'],t0=null,prev=0,next=0,i;
+  for(i=0;i<220;i++)flakes.push([R()*W,R()*H-H,1+R()*3,60+R()*120,R()*6.3]);
+  if(tree.animate)tree.animate([{filter:'brightness(1)'},{filter:'brightness(1.35) drop-shadow(0 0 18px #ffd76a)'},{filter:'brightness(1)'}],{duration:1400,iterations:10});
+  requestAnimationFrame(function step(t){
+    if(t0===null)t0=prev=t;var e=(t-t0)/1000,d=Math.min((t-prev)/1000,.05);prev=t;
+    x.clearRect(0,0,W,H);x.fillStyle='#fff';
+    flakes.forEach(function(f){f[1]+=f[3]*d;x.beginPath();x.arc(f[0]+Math.sin(e*2+f[4])*12,f[1],f[2],0,6.3);x.fill();if(f[1]>H&&e<11)f[1]=-5});
+    if(e>next&&e<12){next=e+.45;var cx=W*(.15+R()*.7),cy=H*(.1+R()*.35),k=col[Math.floor(R()*col.length)];
+      for(i=0;i<60;i++){var a=i/60*6.283,v=60+R()*130;sp.push([cx,cy,Math.cos(a)*v,Math.sin(a)*v,1.6,k])}}
+    sp=sp.filter(function(p){p[0]+=p[2]*d;p[1]+=p[3]*d;p[3]+=70*d;p[4]-=d;if(p[4]<=0)return false;
+      x.globalAlpha=Math.min(1,p[4]);x.fillStyle=p[5];x.beginPath();x.arc(p[0],p[1],2.5,0,6.3);x.fill();return true});
+    x.globalAlpha=1;
+    if(e<15)requestAnimationFrame(step);else c.remove();
+  });
+};
+</script>
+<script>
+/* جوائز الشلة (شجرة GSG بس): تصويت سري، والنتائج وقت الفتح */
+(function(){
+var MIN=35,OPEN=1798743600000,S=null;
+function el(t,x){var e=document.createElement(t);if(x!=null)e.textContent=x;return e}
+var CUP='<svg viewBox="-110 80 220 225" width="120" aria-hidden="true"><path d="M-62 98C-112 98-104 180-46 186M62 98C112 98 104 180 46 186" fill="none" stroke="#d9a52e" stroke-width="13"/><path d="M-72 92H72C70 176 42 205 12 213V252L42 270H-42L-12 252V213C-42 205-70 176-72 92Z" fill="#e8b83e"/><path d="M-50 100C-48 160-34 188-16 202" fill="none" stroke="#fff0b0" stroke-width="12"/><path d="M0 112L11 138L39 140L18 159L25 187L0 172L-25 187L-18 159L-39 140L-11 138Z" fill="#fff6cf"/><rect x="-66" y="270" width="132" height="34" rx="6" fill="#4a1a12"/></svg>';
+window.__dwsAwards=function(sr,root,uid,balls,owner,adm){
+  if(!root)return;
+  if(!S){
+    var bar=el('div'),b=el('button'),a=el('button','⚙️ لوحة الجوائز'),at=sr.getElementById('count');
+    b.id='aw';a.id='awAdm';b.type=a.type='button';b.hidden=true;a.hidden=true;bar.appendChild(b);bar.appendChild(a);at.parentNode.insertBefore(bar,at.nextSibling);
+    S={b:b,a:a,list:[],done:null};
+    b.onclick=function(){Date.now()>=OPEN?results():vote()};a.onclick=panel;
+    root.collection('awards').doc('list').onSnapshot(function(d){S.list=d.exists&&d.data().items||[];paint()},function(){});
+    root.collection('voters').doc(uid).get().then(function(d){S.done=d.exists&&d.data().done||[];paint()},function(){S.done=[];paint()});
+  }
+  S.sr=sr;S.root=root;S.uid=uid;S.balls=balls;S.owner=owner&&!!adm;S.adm=adm;paint();
+};
+function count(){return Object.keys(S.balls).length}
+function mine(){return Object.keys(S.balls).filter(function(k){return S.balls[k].uid===S.uid})[0]}
+function left(){return S.list.filter(function(w){return (S.done||[]).indexOf(w.id)<0})}
+function paint(){
+  if(!S||!S.sr)return;var b=S.b,n=count(),over=Date.now()>=OPEN;S.a.hidden=!S.owner;
+  b.hidden=!S.list.length||(over&&n<MIN);
+  if(over)b.textContent='🏆 نتائج جوائز الشلة';
+  else if(n<MIN)b.textContent='🔒 جوائز الشلة تنفتح من نصير '+MIN+' ('+n+'/'+MIN+')';
+  else if(mine()==null)b.textContent='🏆 علّق زينتك حتى تصوّت';
+  else if(S.done&&!left().length)b.textContent='✓ انحسب صوتك، النتائج يوم 31';
+  else b.textContent='🏆 صوّت لجوائز الشلة';
+  b.disabled=!over&&(n<MIN||mine()==null||!S.done||!left().length);
+}
+function open(title){var $=function(i){return S.sr.getElementById(i)};$('dt').textContent=title;var d=$('db');d.textContent='';$('dlg').firstElementChild.style.background='';$('dlg').hidden=false;return d}
+function vote(){
+  var d=open('🏆 جوائز الشلة'),me=mine(),pick={},todo=left();
+  todo.forEach(function(w){
+    d.appendChild(el('label',w.name));var row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px';d.appendChild(row);
+    Object.keys(S.balls).filter(function(k){return k!==me}).forEach(function(k){
+      var x=el('button',S.balls[k].name);x.type='button';x.style.cssText='width:auto;padding:6px 12px;margin:0;opacity:.6';
+      x.onclick=function(){pick[w.id]=k;[].forEach.call(row.children,function(c){c.style.opacity='.6';c.style.outline='none';c.setAttribute('aria-pressed','false')});x.style.opacity='1';x.style.outline='3px solid #e3ab2e';x.setAttribute('aria-pressed','true')};
+      row.appendChild(x)});
+  });
+  var s=el('button','أرسل صوتي'),m=el('p','التصويت مرة وحدة وسري.');d.appendChild(s);d.appendChild(m);
+  s.onclick=function(){
+    if(todo.some(function(w){return pick[w.id]==null})){m.textContent='اختار اسم لكل جائزة.';return}
+    s.disabled=true;m.textContent='دا ينرسل...';
+    var batch=S.root.firestore.batch(),done=(S.done||[]).concat(todo.map(function(w){return w.id}));
+    todo.forEach(function(w){batch.set(S.root.collection('votes').doc(w.id+'_'+S.uid),{uid:S.uid,a:w.id,p:pick[w.id]})});
+    batch.set(S.root.collection('voters').doc(S.uid),{done:done});
+    batch.commit().then(function(){S.done=done;s.hidden=true;m.textContent='انحسب صوتك ✓';paint()},function(){s.disabled=false;m.textContent='ما انرسل. تأكد من الإنترنت ومن قواعد Firebase.'});
+  };
+}
+function results(){
+  var d=open('🏆 نتائج جوائز الشلة');d.textContent='دا تنحسب...';
+  S.root.collection('votes').get().then(function(q){
+    var c={};q.forEach(function(x){var v=x.data();if(!S.balls[v.p])return;c[v.a]=c[v.a]||{};c[v.a][v.p]=(c[v.a][v.p]||0)+1});
+    d.textContent='';
+    S.list.forEach(function(w,i){
+      var t=c[w.id]||{},top=Math.max.apply(null,[0].concat(Object.keys(t).map(function(k){return t[k]}))),card=el('div');
+      card.style.cssText='text-align:center;color:#3a1d14;border:3px solid #a4161f;border-radius:16px;padding:10px;margin:10px 0;background:#fbf3e2';
+      card.innerHTML=CUP;card.appendChild(el('h3',w.name));
+      card.appendChild(el('p',top?Object.keys(t).filter(function(k){return t[k]===top}).map(function(k){return S.balls[k].name}).join(' و ')+' (الأصوات: '+top+')':'ما أحد صوّت'));
+      card.style.opacity='0';card.style.transition='opacity .8s';d.appendChild(card);setTimeout(function(){card.style.opacity='1'},500+i*1500);
+    });
+    S.sr.__party=false;window.__dwsParty&&window.__dwsParty(S.sr);
+  },function(){d.textContent='ما گدرت أجيب النتائج. تأكد من ساعة موبايلك وجرّب بعد شوية.'});
+}
+function asAdmin(){return S.root.collection('admins').doc(S.uid).set({s:S.adm})}
+function panel(){
+  var d=open('⚙️ لوحة الجوائز'),items=S.list.map(function(w){return {id:w.id,name:w.name}}),box=el('div'),m=el('p');
+  d.appendChild(el('label','الجوائز'));d.appendChild(box);
+  function rows(){box.textContent='';items.forEach(function(w,i){var r=el('div'),f=el('input'),x=el('button','✕');r.style.cssText='display:flex;gap:6px';f.value=w.name;f.maxLength=40;f.setAttribute('aria-label','اسم الجائزة');f.oninput=function(){w.name=f.value};x.type='button';x.setAttribute('aria-label','امسح الجائزة');x.style.width='52px';x.onclick=function(){items.splice(i,1);rows()};r.appendChild(f);r.appendChild(x);box.appendChild(r)})}
+  rows();
+  var add=el('button','+ أضف جائزة'),save=el('button','حفظ الجوائز');d.appendChild(add);d.appendChild(save);d.appendChild(m);
+  add.onclick=function(){items.push({id:'a'+Date.now().toString(36),name:''});rows()};
+  save.onclick=function(){var out=items.filter(function(w){w.name=w.name.trim();return w.name});save.disabled=true;m.textContent='دا تنحفظ...';
+    asAdmin().then(function(){return S.root.collection('awards').doc('list').set({items:out})}).then(function(){m.textContent='انحفظت ✓';items=out;rows()},function(){m.textContent='ما انحفظت. تأكد من قواعد Firebase ومن رابط الإدارة.'}).then(function(){save.disabled=false})};
+  var who=el('p','دا تتحمّل...');d.appendChild(el('label','منو صوّت'));d.appendChild(who);
+  asAdmin().then(function(){return S.root.collection('voters').get()}).then(function(q){var n=[];q.forEach(function(x){var k=Object.keys(S.balls).filter(function(i){return S.balls[i].uid===x.id})[0];if(k!=null)n.push(S.balls[k].name)});who.textContent=n.length?n.length+': '+n.join('، '):'لحد الآن ما أحد.'},function(){who.textContent='ما گدرت أجيبها. تأكد من قواعد Firebase.'});
+}
 })();
 </script>
 <script>
@@ -9342,7 +9462,7 @@ button{background:linear-gradient(#c1262d,#8c1118);cursor:pointer}button:disable
 <button id="share" hidden>📤 دز الرابط للشلة</button>
 <button id="edit" hidden>✏️ قالب الرسالة</button>
 <section id="gate"><button id="go" hidden>حاول مرة ثانية</button></section>
-<section id="app" hidden><div id="cd"></div><div id="count"></div><button id="vid" hidden>🎬 فيديو الشجرة (15 ثانية)</button><svg id="tree" viewBox="0 0 400 540"></svg>
+<section id="app" hidden><div id="cd"></div><div id="count"></div><button id="ren" hidden>✏️ عدّل اسمك (مرة وحدة)</button><button id="vid" hidden>🎬 فيديو الشجرة (15 ثانية)</button><svg id="tree" viewBox="0 0 400 540"></svg>
 <p id="hint" hidden>اضغط على صندوق صديقك جوّه الشجرة حتى تكتبله 💌</p><div id="form"><input id="nm" maxlength="24" placeholder="اسمك (اختياري)"><p>اختار زينتك (تتعلّق على الشجرة)</p><div id="orn"></div><textarea id="msg" rows="3" maxlength="600" placeholder="رسالة (اختياري، تنقرا يوم الفتح)"></textarea>
 <p>وينحطلك صندوق هدية عشوائي جوّه الشجرة 🎁</p>
 <button id="hang">علّق زينتي وحط صندوقي</button></div></section>
@@ -9506,21 +9626,23 @@ Object.keys(D).forEach(function(k){var b=document.createElement('button');b.type
   b.onclick=function(){deco=k;[].forEach.call($('orn').children,function(c){c.className=''});b.className='on'};$('orn').appendChild(b)});
 function draw(){
   window.__dwsBoss&&window.__dwsBoss(sr,root);
+  window.__dwsAwards&&window.__dwsAwards(sr,root,uid,balls,OWNER,ADM);
   window.__dwsIntro&&window.__dwsIntro(sr,root);
   window.__dwsRemind&&window.__dwsRemind(sr,root,uid,balls,TA,openBox);
   var ks=Object.keys(balls).sort(function(a,b){return (balls[b].uid===uid)-(balls[a].uid===uid)||a-b});
-  var PER=7,rows=Math.ceil(ks.length/PER),H=Math.max(560,500+rows*42+14);
+  var PER=7,rows=Math.ceil(ks.length/PER),H=Math.max(560,500+rows*62+14);
   $('tree').setAttribute('viewBox','0 0 400 '+H);
   var s=base().replace('<image ','<path d="M0 498Q100 470 200 486T400 480V'+(H-16)+'Q400 '+H+' 384 '+H+'H16Q0 '+H+' 0 '+(H-16)+'Z" fill="#dbe9f8"/><image ');
-  P.forEach(function(p,i){var b=balls[i];
-    s+=b?`<g class="o" data-orn="${i}" transform="translate(${p[0]} ${p[1]})"><circle r="17" fill="transparent"/>${D[ornOf(b)]}</g>`:`<circle cx="${p[0]}" cy="${p[1]}" r="2.500" fill="#ffe9a0" opacity=".35"/>`});
-  ks.forEach(function(i,n){var b=balls[i],r=Math.floor(n/PER),inRow=Math.min(PER,ks.length-r*PER),x=200+(n%PER-(inRow-1)/2)*54,y=496+r*42+((n%PER)%2)*4;
+  Object.keys(balls).sort(function(a,b){return a-b}).forEach(function(i,n,all){var b=balls[i],p=window.__dwsSpread(all.length)[n];
+    s+=b?`<g class="o" data-orn="${i}" transform="translate(${p[0]} ${p[1]}) scale(${Math.max(.82,Math.min(1,1-(all.length-30)*.006))})"><circle r="17" fill="transparent"/>${D[ornOf(b)]}</g>`:`<circle cx="${p[0]}" cy="${p[1]}" r="2.500" fill="#ffe9a0" opacity=".35"/>`});
+  ks.forEach(function(i,n){var b=balls[i],r=Math.floor(n/PER),inRow=Math.min(PER,ks.length-r*PER),x=200+(n%PER-(inRow-1)/2)*54,y=496+r*62+((n%PER)%2)*4;
     var me=b.uid===uid,nm=me?'صندوقي':Array.from(String(b.name)).slice(0,7).join('').replace(/[<>&"]/g,'');
     s+=`<g class="o" data-i="${i}" transform="translate(${x} ${y})"><rect x="-26" y="-22" width="52" height="42" fill="transparent"/>${me?'<circle r="24" fill="url(#glow)" class="li"/>':''}<g transform="scale(1.25)">${box(codeOf(b,i))}</g><text y="27" text-anchor="middle" font-size="10" font-weight="bold" fill="${me?'#8c1118':'#10234a'}" stroke="#fff" stroke-width="2.6" paint-order="stroke">${nm}</text></g>`});
   $('tree').innerHTML=s;
   var n=Object.keys(balls).length;$('count').textContent=n+' من '+N+' علّقوا';
   $('form').hidden=Date.now()>=OPEN||n>=N||Object.keys(balls).some(function(k){return balls[k].uid===uid});
   $('hint').hidden=!n;
+  $('ren').hidden=!Object.keys(balls).some(function(k){return balls[k].uid===uid&&!balls[k].ne});
 }
 $('tree').onclick=function(e){var g=e.target.closest('[data-i]');if(g){openBox(g.getAttribute('data-i'));return}
   var o=e.target.closest('[data-orn]');if(o){var b=balls[o.getAttribute('data-orn')];read(o.getAttribute('data-orn'))}};
@@ -9619,15 +9741,29 @@ function editTpl(){
   };
 }
 $('dx').onclick=function(){$('dlg').hidden=true};
+/* تعديل الاسم على الزينة: مرة وحدة */
+$('ren').onclick=function(){
+  var k=Object.keys(balls).filter(function(i){return balls[i].uid===uid&&!balls[i].ne})[0];if(k==null)return;
+  show('✏️ عدّل اسمك','');
+  var d=$('db'),f=mk('input'),s=mk('button','','حفظ الاسم'),m=mk('p');
+  f.maxLength=24;f.value=balls[k].name;
+  d.appendChild(mk('label','','تكدر تغيّره مرة وحدة بس'));d.appendChild(f);d.appendChild(s);d.appendChild(m);
+  s.onclick=function(){var v=f.value.trim();if(!v||v===balls[k].name){m.textContent='اكتب اسم جديد.';return}
+    s.disabled=true;m.textContent='دا ينحفظ...';
+    root.collection('balls').doc(String(k)).update({name:v,ne:true}).then(function(){m.textContent='انحفظ اسمك ✓';s.hidden=true},function(e){s.disabled=false;m.textContent=why(e)});
+  };
+};
 function read(i){var b=balls[i],t=b.name;
   if(Date.now()<OPEN&&b.uid!==uid){show(t,'الرسالة مقفولة لحد يوم الفتح 🔒\nوإذا تريد تكتبله، اضغط على صندوقه جوّه الشجرة 🎁');return}
   show(t,'دا تنفتح...');
   root.collection('msgs').doc(String(i)).get().then(function(d){window.__dwsMsg($('db'),root.collection('msgs').doc(String(i)),d,b.uid===uid,uid)},function(){$('db').textContent='ما گدرت أفتحها. جرّب بعد شوية.'});
 }
-function tick(){if(!root)return;var s=Math.floor((OPEN-Date.now())/1000);
+function tick(){if(!root)return;window.__dwsAwards&&window.__dwsAwards(sr,root,uid,balls,OWNER,ADM);var s=Math.floor((OPEN-Date.now())/1000);
   $('vid').hidden=!(s<=0||OWNER);
+  if(s>0&&s<=30)setTimeout(tick,OPEN-Date.now()+200);
   if(s>0){$('cd').textContent='تنفتح بعد '+Math.floor(s/86400)+' يوم و'+Math.floor(s/3600)%24+' ساعة و'+Math.floor(s/60)%60+' دقيقة';return}
   $('cd').textContent='انفتحت الشجرة! 🎉 اضغط على صندوقك';$('form').hidden=true;
+  window.__dwsParty&&window.__dwsParty(sr);
   }
 function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
 $('go').onclick=function(){
@@ -9840,7 +9976,7 @@ button{background:linear-gradient(#c1262d,#8c1118);cursor:pointer}button:disable
 <button id="share" hidden>📤 دز الرابط للشلة</button>
 <button id="edit" hidden>✏️ قالب الرسالة</button>
 <section id="gate"><button id="go" hidden>حاول مرة ثانية</button></section>
-<section id="app" hidden><div id="cd"></div><div id="count"></div><button id="vid" hidden>🎬 فيديو الشجرة (15 ثانية)</button><svg id="tree" viewBox="0 0 400 540"></svg>
+<section id="app" hidden><div id="cd"></div><div id="count"></div><button id="ren" hidden>✏️ عدّل اسمك (مرة وحدة)</button><button id="vid" hidden>🎬 فيديو الشجرة (15 ثانية)</button><svg id="tree" viewBox="0 0 400 540"></svg>
 <p id="hint" hidden>اضغط على صندوق صديقك جوّه الشجرة حتى تكتبله 💌</p><div id="form"><input id="nm" maxlength="24" placeholder="اسمك (اختياري)"><p>اختار زينتك (تتعلّق على الشجرة)</p><div id="orn"></div><textarea id="msg" rows="3" maxlength="600" placeholder="رسالة (اختياري، تنقرا يوم الفتح)"></textarea>
 <p>وينحطلك صندوق هدية عشوائي جوّه الشجرة 🎁</p>
 <button id="hang">علّق زينتي وحط صندوقي</button></div></section>
@@ -10007,18 +10143,19 @@ function draw(){
   window.__dwsIntro&&window.__dwsIntro(sr,root);
   window.__dwsRemind&&window.__dwsRemind(sr,root,uid,balls,TA,openBox);
   var ks=Object.keys(balls).sort(function(a,b){return (balls[b].uid===uid)-(balls[a].uid===uid)||a-b});
-  var PER=7,rows=Math.ceil(ks.length/PER),H=Math.max(560,500+rows*42+14);
+  var PER=7,rows=Math.ceil(ks.length/PER),H=Math.max(560,500+rows*62+14);
   $('tree').setAttribute('viewBox','0 0 400 '+H);
   var s=base().replace('<image ','<path d="M0 498Q100 470 200 486T400 480V'+(H-16)+'Q400 '+H+' 384 '+H+'H16Q0 '+H+' 0 '+(H-16)+'Z" fill="#a9c4e6"/><image ');
-  Array.from(new Set(P.map(function(_,i){return i}).concat(Object.keys(balls).map(Number)))).forEach(function(i){var b=balls[i],q=P[i%P.length],k=Math.floor(i/P.length),p=[q[0]+(k?((k*7)%19)-9:0),q[1]+(k?((k*11)%17)-8:0)];
-    s+=b?`<g class="o" data-orn="${i}" transform="translate(${p[0]} ${p[1]})"><circle r="17" fill="transparent"/>${D[ornOf(b)]}</g>`:`<circle cx="${p[0]}" cy="${p[1]}" r="2.500" fill="#ffe9a0" opacity=".35"/>`});
-  ks.forEach(function(i,n){var b=balls[i],r=Math.floor(n/PER),inRow=Math.min(PER,ks.length-r*PER),x=200+(n%PER-(inRow-1)/2)*54,y=496+r*42+((n%PER)%2)*4;
+  Object.keys(balls).sort(function(a,b){return a-b}).forEach(function(i,n,all){var b=balls[i],p=window.__dwsSpread(all.length)[n];
+    s+=b?`<g class="o" data-orn="${i}" transform="translate(${p[0]} ${p[1]}) scale(${Math.max(.82,Math.min(1,1-(all.length-30)*.006))})"><circle r="17" fill="transparent"/>${D[ornOf(b)]}</g>`:`<circle cx="${p[0]}" cy="${p[1]}" r="2.500" fill="#ffe9a0" opacity=".35"/>`});
+  ks.forEach(function(i,n){var b=balls[i],r=Math.floor(n/PER),inRow=Math.min(PER,ks.length-r*PER),x=200+(n%PER-(inRow-1)/2)*54,y=496+r*62+((n%PER)%2)*4;
     var me=b.uid===uid,nm=me?'صندوقي':Array.from(String(b.name)).slice(0,7).join('').replace(/[<>&"]/g,'');
     s+=`<g class="o" data-i="${i}" transform="translate(${x} ${y})"><rect x="-26" y="-22" width="52" height="42" fill="transparent"/>${me?'<circle r="24" fill="url(#glow)" class="li"/>':''}<g transform="scale(1.25)">${box(codeOf(b,i))}</g><text y="27" text-anchor="middle" font-size="10" font-weight="bold" fill="${me?'#8c1118':'#10234a'}" stroke="#fff" stroke-width="2.6" paint-order="stroke">${nm}</text></g>`});
   $('tree').innerHTML=s;
   var n=Object.keys(balls).length;$('count').textContent=n+' علّقوا';
   $('form').hidden=Date.now()>=OPEN||n>=N||Object.keys(balls).some(function(k){return balls[k].uid===uid});
   $('hint').hidden=!n;
+  $('ren').hidden=!Object.keys(balls).some(function(k){return balls[k].uid===uid&&!balls[k].ne});
 }
 $('tree').onclick=function(e){var g=e.target.closest('[data-i]');if(g){openBox(g.getAttribute('data-i'));return}
   var o=e.target.closest('[data-orn]');if(o){var b=balls[o.getAttribute('data-orn')];read(o.getAttribute('data-orn'))}};
@@ -10117,6 +10254,18 @@ function editTpl(){
   };
 }
 $('dx').onclick=function(){$('dlg').hidden=true};
+/* تعديل الاسم على الزينة: مرة وحدة */
+$('ren').onclick=function(){
+  var k=Object.keys(balls).filter(function(i){return balls[i].uid===uid&&!balls[i].ne})[0];if(k==null)return;
+  show('✏️ عدّل اسمك','');
+  var d=$('db'),f=mk('input'),s=mk('button','','حفظ الاسم'),m=mk('p');
+  f.maxLength=24;f.value=balls[k].name;
+  d.appendChild(mk('label','','تكدر تغيّره مرة وحدة بس'));d.appendChild(f);d.appendChild(s);d.appendChild(m);
+  s.onclick=function(){var v=f.value.trim();if(!v||v===balls[k].name){m.textContent='اكتب اسم جديد.';return}
+    s.disabled=true;m.textContent='دا ينحفظ...';
+    root.collection('balls').doc(String(k)).update({name:v,ne:true}).then(function(){m.textContent='انحفظ اسمك ✓';s.hidden=true},function(e){s.disabled=false;m.textContent=why(e)});
+  };
+};
 function read(i){var b=balls[i],t=b.name;
   if(Date.now()<OPEN&&b.uid!==uid){show(t,'الرسالة مقفولة لحد يوم الفتح 🔒\nوإذا تريد تكتبله، اضغط على صندوقه جوّه الشجرة 🎁');return}
   show(t,'دا تنفتح...');
@@ -10124,8 +10273,10 @@ function read(i){var b=balls[i],t=b.name;
 }
 function tick(){if(!root)return;var s=Math.floor((OPEN-Date.now())/1000);
   $('vid').hidden=!(s<=0||OWNER);
+  if(s>0&&s<=30)setTimeout(tick,OPEN-Date.now()+200);
   if(s>0){$('cd').textContent='تنفتح بعد '+Math.floor(s/86400)+' يوم و'+Math.floor(s/3600)%24+' ساعة و'+Math.floor(s/60)%60+' دقيقة';return}
   $('cd').textContent='انفتحت الشجرة! 🎉 اضغط على صندوقك';$('form').hidden=true;
+  window.__dwsParty&&window.__dwsParty(sr);
   }
 function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
 $('go').onclick=function(){
@@ -10353,7 +10504,7 @@ button{background:linear-gradient(#c1262d,#8c1118);cursor:pointer}button:disable
 <h1>Winter Haven</h1>
 <button id="share" hidden>📤 دز الرابط للشلة</button>
 <section id="gate"><button id="go" hidden>حاول مرة ثانية</button></section>
-<section id="app" hidden><div id="cd"></div><div id="count"></div><button id="vid" hidden>🎬 فيديو الشجرة (15 ثانية)</button><svg id="tree" viewBox="0 0 400 540"></svg>
+<section id="app" hidden><div id="cd"></div><div id="count"></div><button id="ren" hidden>✏️ عدّل اسمك (مرة وحدة)</button><button id="vid" hidden>🎬 فيديو الشجرة (15 ثانية)</button><svg id="tree" viewBox="0 0 400 540"></svg>
 <p id="hint" hidden>اضغط على صندوق صديقك جوّه الشجرة حتى تحطله لعبة 🧸</p><div id="form"><input id="nm" maxlength="24" placeholder="اسمك (اختياري)"><p>اختار زينتك (تتعلّق على الشجرة)</p><div id="orn"></div><p>وينحطلك صندوق هدية عشوائي جوّه الشجرة 🎁</p>
 <textarea id="msg" rows="3" maxlength="600" placeholder="رسالة (اختياري، تنقرا يوم الفتح)"></textarea><button id="hang">علّق زينتي وحط صندوقي</button></div></section>
 <p id="note" role="status"></p></main>
@@ -10557,18 +10708,19 @@ function draw(){
   window.__dwsIntro&&window.__dwsIntro(sr,root);
   window.__dwsRemind&&window.__dwsRemind(sr,root,uid,balls,TA,openBox);
   var ks=Object.keys(balls).sort(function(a,b){return (balls[b].uid===uid)-(balls[a].uid===uid)||a-b});
-  var PER=7,rows=Math.ceil(ks.length/PER),H=Math.max(560,500+rows*42+14);
+  var PER=7,rows=Math.ceil(ks.length/PER),H=Math.max(560,500+rows*62+14);
   $('tree').setAttribute('viewBox','0 0 400 '+H);
   var s=base().replace('<image ','<path d="M0 498Q100 470 200 486T400 480V'+(H-16)+'Q400 '+H+' 384 '+H+'H16Q0 '+H+' 0 '+(H-16)+'Z" fill="#a9c4e6"/><image ');
-  Array.from(new Set(P.map(function(_,i){return i}).concat(Object.keys(balls).map(Number)))).forEach(function(i){var b=balls[i],q=P[i%P.length],k=Math.floor(i/P.length),p=[q[0]+(k?((k*7)%19)-9:0),q[1]+(k?((k*11)%17)-8:0)];
-    s+=b?`<g class="o" data-orn="${i}" transform="translate(${p[0]} ${p[1]})"><circle r="17" fill="transparent"/>${D[ornOf(b)]}</g>`:`<circle cx="${p[0]}" cy="${p[1]}" r="2.500" fill="#ffe9a0" opacity=".35"/>`});
-  ks.forEach(function(i,n){var b=balls[i],r=Math.floor(n/PER),inRow=Math.min(PER,ks.length-r*PER),x=200+(n%PER-(inRow-1)/2)*54,y=496+r*42+((n%PER)%2)*4;
+  Object.keys(balls).sort(function(a,b){return a-b}).forEach(function(i,n,all){var b=balls[i],p=window.__dwsSpread(all.length)[n];
+    s+=b?`<g class="o" data-orn="${i}" transform="translate(${p[0]} ${p[1]}) scale(${Math.max(.82,Math.min(1,1-(all.length-30)*.006))})"><circle r="17" fill="transparent"/>${D[ornOf(b)]}</g>`:`<circle cx="${p[0]}" cy="${p[1]}" r="2.500" fill="#ffe9a0" opacity=".35"/>`});
+  ks.forEach(function(i,n){var b=balls[i],r=Math.floor(n/PER),inRow=Math.min(PER,ks.length-r*PER),x=200+(n%PER-(inRow-1)/2)*54,y=496+r*62+((n%PER)%2)*4;
     var me=b.uid===uid,nm=me?'صندوقي':Array.from(String(b.name)).slice(0,7).join('').replace(/[<>&"]/g,'');
     s+=`<g class="o" data-i="${i}" transform="translate(${x} ${y})"><rect x="-26" y="-22" width="52" height="42" fill="transparent"/>${me?'<circle r="24" fill="url(#glow)" class="li"/>':''}<g transform="scale(1.25)">${box(codeOf(b,i))}</g><text y="27" text-anchor="middle" font-size="10" font-weight="bold" fill="${me?'#8c1118':'#10234a'}" stroke="#fff" stroke-width="2.6" paint-order="stroke">${nm}</text></g>`});
   $('tree').innerHTML=s;
   var n=Object.keys(balls).length;$('count').textContent=n+' علّقوا';
   $('form').hidden=Date.now()>=OPEN||n>=N||Object.keys(balls).some(function(k){return balls[k].uid===uid});
   $('hint').hidden=!n;
+  $('ren').hidden=!Object.keys(balls).some(function(k){return balls[k].uid===uid&&!balls[k].ne});
 }
 $('tree').onclick=function(e){var g=e.target.closest('[data-i]');if(g){openBox(g.getAttribute('data-i'));return}
   var o=e.target.closest('[data-orn]');if(o){var b=balls[o.getAttribute('data-orn')];read(o.getAttribute('data-orn'))}};
@@ -10609,6 +10761,18 @@ function openBox(k){
 }
 function why(e){var c=e&&e.code||'';return c==='permission-denied'?'Firebase رفضها: قواعد الأمان مو محدّثة (permission-denied).':'ما انحفظت. تأكد من الإنترنت'+(c?' ('+c+')':'')+'.'}
 $('dx').onclick=function(){$('dlg').hidden=true};
+/* تعديل الاسم على الزينة: مرة وحدة */
+$('ren').onclick=function(){
+  var k=Object.keys(balls).filter(function(i){return balls[i].uid===uid&&!balls[i].ne})[0];if(k==null)return;
+  show('✏️ عدّل اسمك','');
+  var d=$('db'),f=mk('input'),s=mk('button','','حفظ الاسم'),m=mk('p');
+  f.maxLength=24;f.value=balls[k].name;
+  d.appendChild(mk('label','','تكدر تغيّره مرة وحدة بس'));d.appendChild(f);d.appendChild(s);d.appendChild(m);
+  s.onclick=function(){var v=f.value.trim();if(!v||v===balls[k].name){m.textContent='اكتب اسم جديد.';return}
+    s.disabled=true;m.textContent='دا ينحفظ...';
+    root.collection('balls').doc(String(k)).update({name:v,ne:true}).then(function(){m.textContent='انحفظ اسمك ✓';s.hidden=true},function(e){s.disabled=false;m.textContent=why(e)});
+  };
+};
 function read(i){var b=balls[i],t=b.name;
   if(Date.now()<OPEN&&b.uid!==uid){show(t,'الرسالة مقفولة لحد يوم الفتح 🔒\nوإذا تريد تكتبله، اضغط على صندوقه جوّه الشجرة 🎁');return}
   show(t,'دا تنفتح...');
@@ -10616,8 +10780,10 @@ function read(i){var b=balls[i],t=b.name;
 }
 function tick(){if(!root)return;var s=Math.floor((OPEN-Date.now())/1000);
   $('vid').hidden=!(s<=0||OWNER);
+  if(s>0&&s<=30)setTimeout(tick,OPEN-Date.now()+200);
   if(s>0){$('cd').textContent='تنفتح بعد '+Math.floor(s/86400)+' يوم و'+Math.floor(s/3600)%24+' ساعة و'+Math.floor(s/60)%60+' دقيقة';return}
   $('cd').textContent='انفتحت الشجرة! 🎉 اضغط على صندوقك';$('form').hidden=true;
+  window.__dwsParty&&window.__dwsParty(sr);
   }
 function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
 $('go').onclick=function(){
@@ -10846,7 +11012,7 @@ button{background:linear-gradient(#c1262d,#8c1118);cursor:pointer}button:disable
 <button id="share" hidden>📤 دز الرابط للشلة</button>
 <section id="make" hidden><p>سمّي شجرتك</p><input id="mn" maxlength="24" placeholder="اسم الشجرة"><p>اختار اللون</p><div id="mc" class="ch"></div><div id="mt" class="ch" hidden></div><button id="create">🌲 سوّي شجرتي</button><button id="cancel" type="button" hidden>إلغاء</button></section>
 <section id="gate"><button id="go" hidden>حاول مرة ثانية</button></section>
-<section id="app" hidden><div id="cd"></div><div id="count"></div><button id="vid" hidden>🎬 فيديو الشجرة (15 ثانية)</button><svg id="tree" viewBox="0 0 400 540"></svg>
+<section id="app" hidden><div id="cd"></div><div id="count"></div><button id="ren" hidden>✏️ عدّل اسمك (مرة وحدة)</button><button id="vid" hidden>🎬 فيديو الشجرة (15 ثانية)</button><svg id="tree" viewBox="0 0 400 540"></svg>
 <p id="hint" hidden>اضغط على صندوق صديقك جوّه الشجرة حتى تحطله لعبة 🧸</p><div id="form"><input id="nm" maxlength="24" placeholder="اسمك"><p>اختار زينتك (تتعلّق على الشجرة)</p><div id="orn"></div><p id="bx">وينحطلك صندوق هدية عشوائي جوّه الشجرة 🎁</p>
 <textarea id="msg" rows="3" maxlength="600" placeholder="رسالة زينتك (تنقرا للكل يوم الفتح)" hidden></textarea>
 <button id="hang">علّق زينتي وحط صندوقي</button></div></section>
@@ -11059,19 +11225,20 @@ function draw(){
   window.__dwsIntro&&window.__dwsIntro(sr,root);
   window.__dwsRemind&&window.__dwsRemind(sr,root,uid,balls,TA,openBox);
   var ks=Object.keys(balls).sort(function(a,b){return (balls[b].uid===uid)-(balls[a].uid===uid)||a-b});
-  var PER=7,rows=Math.ceil(ks.length/PER),H=Math.max(560,500+rows*42+14);
+  var PER=7,rows=Math.ceil(ks.length/PER),H=Math.max(560,500+rows*62+14);
   $('tree').setAttribute('viewBox','0 0 400 '+H);
   var s=base().replace('<image ','<path d="M0 498Q100 470 200 486T400 480V'+(H-16)+'Q400 '+H+' 384 '+H+'H16Q0 '+H+' 0 '+(H-16)+'Z" fill="#a9c4e6"/><image ');
-  Array.from(new Set(P.map(function(_,i){return i}).concat(Object.keys(balls).map(Number)))).forEach(function(i){var b=balls[i],q=P[i%P.length],k=Math.floor(i/P.length),p=[q[0]+(k?((k*7)%19)-9:0),q[1]+(k?((k*11)%17)-8:0)];
-    s+=b?`<g class="o" data-orn="${i}" transform="translate(${p[0]} ${p[1]})"><circle r="17" fill="transparent"/>${D[ornOf(b)]}</g>`:`<circle cx="${p[0]}" cy="${p[1]}" r="2.500" fill="#ffe9a0" opacity=".35"/>`});
+  Object.keys(balls).sort(function(a,b){return a-b}).forEach(function(i,n,all){var b=balls[i],p=window.__dwsSpread(all.length)[n];
+    s+=b?`<g class="o" data-orn="${i}" transform="translate(${p[0]} ${p[1]}) scale(${Math.max(.82,Math.min(1,1-(all.length-30)*.006))})"><circle r="17" fill="transparent"/>${D[ornOf(b)]}</g>`:`<circle cx="${p[0]}" cy="${p[1]}" r="2.500" fill="#ffe9a0" opacity=".35"/>`});
   if(TYPE==='orn')ks=[];
-  ks.forEach(function(i,n){var b=balls[i],r=Math.floor(n/PER),inRow=Math.min(PER,ks.length-r*PER),x=200+(n%PER-(inRow-1)/2)*54,y=496+r*42+((n%PER)%2)*4;
+  ks.forEach(function(i,n){var b=balls[i],r=Math.floor(n/PER),inRow=Math.min(PER,ks.length-r*PER),x=200+(n%PER-(inRow-1)/2)*54,y=496+r*62+((n%PER)%2)*4;
     var me=b.uid===uid,nm=me?'صندوقي':Array.from(String(b.name)).slice(0,7).join('').replace(/[<>&"]/g,'');
     s+=`<g class="o" data-i="${i}" transform="translate(${x} ${y})"><rect x="-26" y="-22" width="52" height="42" fill="transparent"/>${me?'<circle r="24" fill="url(#glow)" class="li"/>':''}<g transform="scale(1.25)">${box(codeOf(b,i))}</g><text y="27" text-anchor="middle" font-size="10" font-weight="bold" fill="${me?'#8c1118':'#10234a'}" stroke="#fff" stroke-width="2.6" paint-order="stroke">${nm}</text></g>`});
   $('tree').innerHTML=s;
   var n=Object.keys(balls).length;$('count').textContent=n+' علّقوا';
   $('form').hidden=Date.now()>=OPEN||n>=N||Object.keys(balls).some(function(k){return balls[k].uid===uid});
   $('hint').hidden=!n||TYPE==='orn';
+  $('ren').hidden=!Object.keys(balls).some(function(k){return balls[k].uid===uid&&!balls[k].ne});
 }
 $('tree').onclick=function(e){var g=e.target.closest('[data-i]');if(g){openBox(g.getAttribute('data-i'));return}
   var o=e.target.closest('[data-orn]');if(o){var b=balls[o.getAttribute('data-orn')];read(o.getAttribute('data-orn'))}};
@@ -11112,6 +11279,18 @@ function openToy(k){
 }
 function why(e){var c=e&&e.code||'';return c==='permission-denied'?'Firebase رفضها: قواعد الأمان مو محدّثة (permission-denied).':'ما انحفظت. تأكد من الإنترنت'+(c?' ('+c+')':'')+'.'}
 $('dx').onclick=function(){$('dlg').hidden=true};
+/* تعديل الاسم على الزينة: مرة وحدة */
+$('ren').onclick=function(){
+  var k=Object.keys(balls).filter(function(i){return balls[i].uid===uid&&!balls[i].ne})[0];if(k==null)return;
+  show('✏️ عدّل اسمك','');
+  var d=$('db'),f=mk('input'),s=mk('button','','حفظ الاسم'),m=mk('p');
+  f.maxLength=24;f.value=balls[k].name;
+  d.appendChild(mk('label','','تكدر تغيّره مرة وحدة بس'));d.appendChild(f);d.appendChild(s);d.appendChild(m);
+  s.onclick=function(){var v=f.value.trim();if(!v||v===balls[k].name){m.textContent='اكتب اسم جديد.';return}
+    s.disabled=true;m.textContent='دا ينحفظ...';
+    root.collection('balls').doc(String(k)).update({name:v,ne:true}).then(function(){m.textContent='انحفظ اسمك ✓';s.hidden=true},function(e){s.disabled=false;m.textContent=why(e)});
+  };
+};
 var PAPERS=['#fbf3e2','#fde4e4','#e4f4e8','#e3eefc','#f3e6fb'],EMO=['🎄','🎁','❄️','⭐','🦌','🕯️','💌','❤️'];
 var DEF={title:'رسالة إلك',q:['أكثر شي أحبه بيك','ذكرى ما أنساها وياك','أمنيتي إلك بالسنة الجديدة'],color:PAPERS[0],emoji:'🎄',anon:true},tpl=DEF;
 function openLetter(k){
@@ -11148,8 +11327,10 @@ function openBox(k){if(TYPE==='msg')openLetter(k);else if(TYPE==='toy')openToy(k
 function read(i){readMsg(i)}
 function tick(){if(!root)return;var s=Math.floor((OPEN-Date.now())/1000);
   $('vid').hidden=!(s<=0||OWNER);
+  if(s>0&&s<=30)setTimeout(tick,OPEN-Date.now()+200);
   if(s>0){$('cd').textContent='تنفتح بعد '+Math.floor(s/86400)+' يوم و'+Math.floor(s/3600)%24+' ساعة و'+Math.floor(s/60)%60+' دقيقة';return}
   $('cd').textContent='انفتحت الشجرة! 🎉 اضغط على صندوقك';$('form').hidden=true;
+  window.__dwsParty&&window.__dwsParty(sr);
   }
 function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
 var TITLE_EL=sr.querySelector('h1'),ready=null;
