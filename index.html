@@ -11820,22 +11820,23 @@ function openBox(base,src){
   svg.style.overflow='visible';
   function go(e,frames,delay,ms){e.animate(frames,{duration:ms,delay:delay,easing:'ease-in-out',fill:'forwards'})}
   var r=base.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-  var mid='translate('+(window.innerWidth/2-cx)+'px,'+(window.innerHeight*.55-cy)+'px) scale(2.1)';
+  var mid='translate('+(window.innerWidth/2-cx)+'px,'+(window.innerHeight*.55-cy)+'px) scale(2.55)';
   var first=src?'translate('+(src.left+src.width/2-cx)+'px,'+(src.top+src.height/2-cy)+'px) scale('+(src.width/r.width)+')':'none';
   base.style.zIndex='5';
-  /* 0-900 يكبر، 900-1100 يهتز */
-  base.animate([{transform:first,offset:0},{transform:mid,offset:.3},{transform:mid+' rotate(-5deg)',offset:.33},{transform:mid+' rotate(5deg)',offset:.36},{transform:mid,offset:.39},{transform:mid,offset:.82},{transform:'none',offset:1}],{duration:3000,easing:'ease-in-out',fill:'backwards'}).onfinish=function(){base.style.zIndex='2'};
+  /* يكبر ويهتز ويبقى بالنص */
+  var grow=base.animate([{transform:first,offset:0},{transform:mid,offset:.75},{transform:mid+' rotate(-5deg)',offset:.83},{transform:mid+' rotate(5deg)',offset:.91},{transform:mid}],{duration:1200,easing:'ease-in-out',fill:'both'});
   /* الشريط ينفك */
   go(bow,[{transform:'none',opacity:1},{transform:'translate(0,-4px) scale(1.25)',opacity:1,offset:.35},{transform:'translate(18px,-16px) rotate(70deg) scale(.6)',opacity:0}],1150,600);
   go(strip,[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(12px)'}],1350,450);
   go(top,[{opacity:1},{opacity:0}],1350,450);
   /* الغطاء ينرفع ويميل على صفحة */
   go(lid,[{transform:'none'},{transform:'translate(0,-13px)',offset:.5},{transform:'translate(-13px,-11px) rotate(-28deg)'}],1850,550);
-  return true;
+  /* ترجع دالة تنزّل الصندوق لمكانه */
+  return function(){base.animate([{transform:mid},{transform:'none'}],{duration:600,easing:'ease-in-out',fill:'both'}).onfinish=function(){grow.cancel();base.style.zIndex='2'}};
 }
 window.__dwsReveal=function(card,i){
   var root=card.getRootNode(),bx=card.previousSibling;card.hidden=true;prep(root);
-  var st=el('div','position:fixed;inset:0;z-index:50;background:rgba(6,12,24,.96);color:#fff8e8;display:flex;flex-direction:column;align-items:center;padding:18px 10px 24px;overflow:auto;text-align:center');
+  var st=el('div','position:fixed;inset:0;z-index:50;background:#060c18;color:#fff8e8;display:flex;flex-direction:column;align-items:center;padding:18px 10px 24px;overflow:auto;text-align:center');
   st.appendChild(el('div','font-weight:bold;font-size:1.3rem;line-height:42px',card.querySelector('b').textContent));
   var toys=el('div','display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:6px;margin:auto 0 10px;width:100%;transition:opacity .6s');
   var items=card.querySelectorAll('.gifts figure'),size=items.length<3?172:118;
@@ -11850,7 +11851,7 @@ window.__dwsReveal=function(card,i){
   st.appendChild(toys);
   var note=card.querySelector('.note'),tip=el('div','min-height:1.6em;margin-top:8px');
   if(note){
-    var text=note.lastChild.textContent,hold=el('div','width:min(100%,270px);flex-shrink:0;margin-top:8px;position:relative;z-index:3');
+    var text=note.lastChild.textContent,hold=el('div','width:min(100%,270px);flex-shrink:0;margin-top:8px;position:relative;z-index:3;transition:margin-top .8s ease');
     var env=window.__dwsMkEnv&&window.__dwsMkEnv(Object.assign({id:'gift'+i},ICE));
     if(!env)hold.appendChild(el('div','background:#fffaf0;color:#3a1d14;padding:18px;white-space:pre-wrap',text));
     else{
@@ -11859,9 +11860,10 @@ window.__dwsReveal=function(card,i){
       var opened=false,busy=false,box,sheet,pan;
       var CLOSED=['perspective(900px) rotateX(-180deg)','','perspective(900px) rotateX(180deg)'],FLAT='perspective(900px) rotateX(0deg)';
       function later(fn,ms){setTimeout(fn,ms)}
-      function inside(){return 'translateY('+(env.offsetHeight*.5+box.offsetHeight*.5)+'px) rotate(-14deg)'}
+      function inside(){return 'translateY(0px) rotate(-14deg) scale(.82)'}
+      function above(){return 'translateY('+(-env.offsetHeight*.85)+'px) rotate(-14deg) scale(.82)'}
       function build(){
-        var P='position:absolute;left:5%;width:90%;bottom:100%;height:300px;';
+        var P='position:absolute;left:5%;width:90%;top:5%;bottom:auto;height:100%;';
         box=el('div',P+'aspect-ratio:auto');box.className='env-fold';var fp=el('div');fp.className='fp';box.appendChild(fp);
         pan=[0,1,2].map(function(n){
           var d=el('div','left:0;width:100%;top:'+(n*100/3)+'%;height:calc(33.34% + .6px);transform-origin:'+['50% 100%','50% 50%','50% 0%'][n]+';z-index:'+[3,1,2][n]+';transform:'+(CLOSED[n]||FLAT));
@@ -11875,17 +11877,20 @@ window.__dwsReveal=function(card,i){
         if(opened){
           tip.textContent='';if(!box)build();box.style.display='';
           env.classList.add('unsealed','open');
-          later(function(){box.style.transform='none'},700);
-          later(function(){pan[0].style.transform=FLAT},1800);
-          later(function(){pan[2].style.transform=FLAT},2600);
-          later(function(){sheet.style.opacity='1';sheet.style.pointerEvents='auto';box.style.opacity='0';busy=false},3550);
+          hold.style.marginTop='100px';box.style.zIndex='1';
+          later(function(){box.style.transform=above()},700);
+          later(function(){box.style.zIndex='7';box.style.transform='none'},1750);
+          later(function(){pan[0].style.transform=FLAT},2800);
+          later(function(){pan[2].style.transform=FLAT},3600);
+          later(function(){sheet.style.opacity='1';sheet.style.pointerEvents='auto';box.style.opacity='0';busy=false},4550);
         }else{
           box.style.opacity='1';sheet.style.opacity='0';sheet.style.pointerEvents='none';
           later(function(){pan[2].style.transform=CLOSED[2]},400);
           later(function(){pan[0].style.transform=CLOSED[0]},1200);
-          later(function(){box.style.transform=inside()},2100);
-          later(function(){env.classList.remove('open')},3150);
-          later(function(){box.style.display='none';env.classList.remove('unsealed');tip.textContent='اضغط على الرسالة حتى تطلع ورقتها 💌';busy=false},3900);
+          later(function(){box.style.transform=above()},2100);
+          later(function(){box.style.zIndex='1';box.style.transform=inside()},3150);
+          later(function(){env.classList.remove('open');box.style.opacity='0';hold.style.marginTop='8px'},4200);
+          later(function(){box.style.display='none';box.style.opacity='1';env.classList.remove('unsealed');tip.textContent='اضغط على الرسالة حتى تطلع ورقتها 💌';busy=false},4950);
         }
       };
     }
@@ -11894,18 +11899,29 @@ window.__dwsReveal=function(card,i){
   var base=el('div','margin:6px 0 0;flex-shrink:0;position:relative;z-index:2');if(bx){var g=bx.querySelector('svg').cloneNode(true);g.setAttribute('width','140');g.setAttribute('height','146');base.appendChild(g)}
   st.appendChild(tip);st.appendChild(base);
   var back=el('div','margin-top:4px;flex-shrink:0;opacity:0','اضغط على الصندوق حتى ترجع');st.appendChild(back);root.appendChild(st);
-  var ready=false;base.style.cursor='pointer';
-  base.onclick=function(){if(!ready)return;st.remove();if(bx){bx.hidden=false;bx.disabled=true;bx.style.visibility='hidden'}};
+  base.style.cursor='pointer';
   /* كل شغلة تطلع وحدها من الصندوق، ورا بعض */
   var out=[].slice.call(toys.children);if(note)out.push(st.querySelector('.env')?st.querySelector('.env').parentNode:tip.previousSibling);
-  var opening=openBox(base,window.__dwsFrom),from=base.getBoundingClientRect(),gap=1000,start=opening?3300:700;
+  var opening=openBox(base,window.__dwsFrom),gap=1000,start=100;
+  function release(){
+  var from=base.getBoundingClientRect();
   out.forEach(function(it,n){
+    it.style.visibility='';
     if(!it.animate)return;var r=it.getBoundingClientRect(),dx=from.left+from.width/2-r.left-r.width/2,dy=from.top+from.height/2-r.top-r.height/2,wait=start+n*gap;
     it.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(.08) rotate(-200deg)',opacity:0},{transform:'translate('+dx*.3+'px,'+(dy*.3-90)+'px) scale(1.2) rotate(12deg)',opacity:1,offset:.6},{transform:'none',opacity:1}],{duration:950,delay:wait,easing:'ease-in-out',fill:'backwards'});
     setTimeout(function(){anim(base,[{transform:'scale(1)'},{transform:'scale(1.22,.8)'},{transform:'scale(.9,1.14)'},{transform:'scale(1)'}],420)},wait);
   });
-  setTimeout(function(){ready=true;back.style.opacity='.7'},start+out.length*gap);
   if(note){tip.style.visibility='hidden';setTimeout(function(){tip.style.visibility=''},start+out.length*gap)}
+  setTimeout(function(){ready=true;back.textContent='اضغط على الصندوق حتى ترجع';back.style.opacity='.7'},start+out.length*gap);
+  }
+  var ready=false,waiting=false;
+  if(opening){
+    out.forEach(function(it){it.style.visibility='hidden'});if(note)tip.style.visibility='hidden';
+    setTimeout(function(){waiting=true;back.textContent='اضغط على الصندوق مرة ثانية 🎁';back.style.opacity='.9'},2500);
+  }else release();
+  base.onclick=function(){
+    if(waiting){waiting=false;back.style.opacity='0';opening();setTimeout(release,650);return}
+    if(!ready)return;st.remove();if(bx){bx.hidden=false;bx.disabled=true;bx.style.visibility='hidden'}};
 };
 })();
 </script>
