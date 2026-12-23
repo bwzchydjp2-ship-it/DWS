@@ -9709,7 +9709,7 @@ function openBox(k){
         bx.innerHTML='<svg viewBox="0 0 80 80" width="92" height="92" aria-hidden="true"><rect x="12" y="34" width="56" height="40" rx="4" fill="'+clr[0]+'"/><rect x="8" y="23" width="64" height="14" rx="4" fill="'+clr[0]+'" stroke="#0003"/><path d="M35 23h10v51H35z" fill="'+clr[1]+'"/><path d="M40 23C28 3 10 17 40 23C70 17 52 3 40 23Z" fill="'+clr[1]+'"/></svg>';
         var nm=mk('div','','من: '+(l.from||'مجهول'));nm.style.cssText='font-weight:bold;color:#3a1d14;word-break:break-word';bx.appendChild(nm);
         bx.onclick=function(){bx.disabled=true;var done=function(){bx.hidden=true;c.hidden=false;window.__dwsReveal&&window.__dwsReveal(c,i);c.scrollIntoView({block:'nearest',behavior:'smooth'})};
-          if(!bx.animate){done();return}
+          var sv0=bx.querySelector('svg');window.__dwsFrom=sv0&&sv0.getBoundingClientRect();done();return;
           bx.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'scale(1.25)',opacity:0}],{duration:700}).onfinish=done};
         wrap.appendChild(bx);wrap.appendChild(c)});
       if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap);window.__dwsBare&&window.__dwsBare(d,wrap,box,function(u){var k=Object.keys(balls).filter(function(k){return balls[k].uid===u})[0];return k==null?null:codeOf(balls[k],k)})}
@@ -10249,7 +10249,7 @@ function openBox(k){
         bx.innerHTML='<svg viewBox="0 0 80 80" width="92" height="92" aria-hidden="true"><rect x="12" y="34" width="56" height="40" rx="4" fill="'+clr[0]+'"/><rect x="8" y="23" width="64" height="14" rx="4" fill="'+clr[0]+'" stroke="#0003"/><path d="M35 23h10v51H35z" fill="'+clr[1]+'"/><path d="M40 23C28 3 10 17 40 23C70 17 52 3 40 23Z" fill="'+clr[1]+'"/></svg>';
         var nm=mk('div','','من: '+(l.from||'مجهول'));nm.style.cssText='font-weight:bold;color:#3a1d14;word-break:break-word';bx.appendChild(nm);
         bx.onclick=function(){bx.disabled=true;var done=function(){bx.hidden=true;c.hidden=false;window.__dwsReveal&&window.__dwsReveal(c,i);c.scrollIntoView({block:'nearest',behavior:'smooth'})};
-          if(!bx.animate){done();return}
+          var sv0=bx.querySelector('svg');window.__dwsFrom=sv0&&sv0.getBoundingClientRect();done();return;
           bx.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'scale(1.25)',opacity:0}],{duration:700}).onfinish=done};
         wrap.appendChild(bx);wrap.appendChild(c)});
       if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap);window.__dwsBare&&window.__dwsBare(d,wrap,box,function(u){var k=Object.keys(balls).filter(function(k){return balls[k].uid===u})[0];return k==null?null:codeOf(balls[k],k)})}
@@ -10802,7 +10802,7 @@ function openBox(k){
         bx.innerHTML='<svg viewBox="0 0 80 80" width="92" height="92" aria-hidden="true"><rect x="12" y="34" width="56" height="40" rx="4" fill="'+clr[0]+'"/><rect x="8" y="23" width="64" height="14" rx="4" fill="'+clr[0]+'" stroke="#0003"/><path d="M35 23h10v51H35z" fill="'+clr[1]+'"/><path d="M40 23C28 3 10 17 40 23C70 17 52 3 40 23Z" fill="'+clr[1]+'"/></svg>';
         var nm=mk('div','','من: '+(l.from||'مجهول'));nm.style.cssText='font-weight:bold;color:#3a1d14;word-break:break-word';bx.appendChild(nm);
         bx.onclick=function(){bx.disabled=true;var done=function(){bx.hidden=true;c.hidden=false;window.__dwsReveal&&window.__dwsReveal(c,i);c.scrollIntoView({block:'nearest',behavior:'smooth'})};
-          if(!bx.animate){done();return}
+          var sv0=bx.querySelector('svg');window.__dwsFrom=sv0&&sv0.getBoundingClientRect();done();return;
           bx.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'scale(1.25)',opacity:0}],{duration:700}).onfinish=done};
         wrap.appendChild(bx);wrap.appendChild(c)});
       if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap);window.__dwsBare&&window.__dwsBare(d,wrap,box,function(u){var k=Object.keys(balls).filter(function(k){return balls[k].uid===u})[0];return k==null?null:codeOf(balls[k],k)})}
@@ -11346,7 +11346,7 @@ function openToy(k){
         bx.innerHTML='<svg viewBox="0 0 80 80" width="92" height="92" aria-hidden="true"><rect x="12" y="34" width="56" height="40" rx="4" fill="'+clr[0]+'"/><rect x="8" y="23" width="64" height="14" rx="4" fill="'+clr[0]+'" stroke="#0003"/><path d="M35 23h10v51H35z" fill="'+clr[1]+'"/><path d="M40 23C28 3 10 17 40 23C70 17 52 3 40 23Z" fill="'+clr[1]+'"/></svg>';
         var nm=mk('div','','من: '+(l.from||'مجهول'));nm.style.cssText='font-weight:bold;color:#3a1d14;word-break:break-word';bx.appendChild(nm);
         bx.onclick=function(){bx.disabled=true;var done=function(){bx.hidden=true;c.hidden=false;window.__dwsReveal&&window.__dwsReveal(c,i);c.scrollIntoView({block:'nearest',behavior:'smooth'})};
-          if(!bx.animate){done();return}
+          var sv0=bx.querySelector('svg');window.__dwsFrom=sv0&&sv0.getBoundingClientRect();done();return;
           bx.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'scale(1.25)',opacity:0}],{duration:700}).onfinish=done};
         wrap.appendChild(bx);wrap.appendChild(c)});
       if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap);window.__dwsBare&&window.__dwsBare(d,wrap,box,function(u){var k=Object.keys(balls).filter(function(k){return balls[k].uid===u})[0];return k==null?null:codeOf(balls[k],k)})}
@@ -11770,7 +11770,7 @@ function css(){var out='';
   [].forEach.call(document.querySelectorAll('style'),function(st){
     var t=st.textContent.replace(/\/\*[\s\S]*?\*\//g,''),d=0,a=0;
     for(var i=0;i<t.length;i++){var c=t[i];if(c==='{')d++;else if(c==='}'&&--d===0){var r=t.slice(a,i+1),h=r.slice(0,r.indexOf('{'));a=i+1;
-      if(/\.env|\.t-x|\.t-old|@keyframes/.test(h)||(/@media|@supports/.test(h)&&/\.env/.test(r)))out+=r+'\n'}}
+      if(/\.env|\.pn\b|\.t-x|\.t-old|@keyframes/.test(h)||(/@media|@supports/.test(h)&&/\.env/.test(r)))out+=r+'\n'}}
   });return out}
 function prep(root){
   if(root===document||root.getElementById('giftCss'))return;
@@ -11785,24 +11785,60 @@ var OUT=[{transform:'translateY(190px) scale(.15) rotate(-20deg)',opacity:0},{tr
 window.__dwsBare=function(d,wrap,shape,find){
   var root=d.getRootNode();root.getElementById('dlg').hidden=true;
   var ov=el('div','position:fixed;inset:0;z-index:40;background:rgba(4,10,20,.94);display:flex;flex-direction:column;align-items:center;overflow:auto;padding:70px 10px 30px');
-  var x=el('button','position:absolute;top:14px;left:14px;width:42px;height:42px;padding:0;margin:0;border-radius:50%','✕');x.type='button';x.onclick=function(){ov.remove()};
+  ov.style.cursor='pointer';ov.onclick=function(e){if(!e.target.closest('button'))ov.remove()};
   var codes=['0002','1210','2521','0633','1340','2102'],n=0;
   [].forEach.call(wrap.querySelectorAll(':scope > button'),function(b){
     var sv=b.querySelector('svg');sv.setAttribute('viewBox','-21 -26 42 44');sv.setAttribute('width','130');sv.setAttribute('height','136');sv.style.overflow='visible';var u=b.nextSibling&&b.nextSibling.getAttribute('data-uid'),own=u&&find(u),fb=codes[n++%codes.length];sv.innerHTML=shape(own||fb);
     b.style.width='140px';b.lastChild.style.color='#fff8e8';
   });
   wrap.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:18px 10px;margin:auto 0;width:100%;max-width:420px';
-  ov.appendChild(x);ov.appendChild(wrap);root.appendChild(ov);
+  ov.appendChild(wrap);ov.appendChild(el('div','margin-top:16px;flex-shrink:0;color:#fff8e8;opacity:.7','المس أي مكان فاضي حتى ترجع للشجرة'));root.appendChild(ov);
+  /* الهدايا تسقط من فوك الشاشة وحدة ورا وحدة، تنط وتستقر */
+  [].forEach.call(wrap.querySelectorAll(':scope > button'),function(b,i){
+    if(!b.animate)return;
+    var up=-(b.getBoundingClientRect().bottom+40),tilt=i%2?18:-18;
+    b.style.transformOrigin='50% 85%';
+    b.animate([
+      {transform:'translateY('+up+'px) rotate('+tilt+'deg)',easing:'cubic-bezier(.5,0,.9,.6)'},
+      {transform:'translateY(0) rotate(0) scale(1.18,.8)',offset:.55,easing:'ease-out'},
+      {transform:'translateY(-46px) rotate('+(-tilt/3)+'deg) scale(.94,1.08)',offset:.72,easing:'ease-in'},
+      {transform:'translateY(0) rotate(0) scale(1.08,.92)',offset:.86,easing:'ease-out'},
+      {transform:'translateY(-10px)',offset:.93,easing:'ease-in'},
+      {transform:'none'}
+    ],{duration:1300,delay:250+i*350,fill:'backwards'});
+  });
 };
 /* ضغطة على الهدية: كل الألعاب والرسالة تطلع سوه. ضغطة على الظرف: تطلع ورقته */
+/* الصندوق يصير وحده بنص الشاشة ويكبر، بعدين ينفك الشريط وينفتح الغطاء ويرجع لمكانه جوه */
+function openBox(base,src){
+  var svg=base.querySelector('svg');if(!svg||!svg.animate)return false;
+  var kids=[].slice.call(svg.children),k=-1;
+  kids.forEach(function(e,n){if(k<0&&e.tagName==='rect'&&e.getAttribute('height')==='6')k=n});
+  if(k<1)return false;
+  function group(list){var g=document.createElementNS('http://www.w3.org/2000/svg','g');svg.appendChild(g);list.forEach(function(e){g.appendChild(e)});g.style.transformBox='fill-box';g.style.transformOrigin='center';return g}
+  var strip=kids[k-1],top=kids[k+2],lid=group(kids.slice(k,k+3)),bow=group(kids.slice(k+3));
+  svg.style.overflow='visible';
+  function go(e,frames,delay,ms){e.animate(frames,{duration:ms,delay:delay,easing:'ease-in-out',fill:'forwards'})}
+  var r=base.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  var mid='translate('+(window.innerWidth/2-cx)+'px,'+(window.innerHeight*.55-cy)+'px) scale(2.1)';
+  var first=src?'translate('+(src.left+src.width/2-cx)+'px,'+(src.top+src.height/2-cy)+'px) scale('+(src.width/r.width)+')':'none';
+  base.style.zIndex='5';
+  /* 0-900 يكبر، 900-1100 يهتز */
+  base.animate([{transform:first,offset:0},{transform:mid,offset:.3},{transform:mid+' rotate(-5deg)',offset:.33},{transform:mid+' rotate(5deg)',offset:.36},{transform:mid,offset:.39},{transform:mid,offset:.82},{transform:'none',offset:1}],{duration:3000,easing:'ease-in-out',fill:'backwards'}).onfinish=function(){base.style.zIndex='2'};
+  /* الشريط ينفك */
+  go(bow,[{transform:'none',opacity:1},{transform:'translate(0,-4px) scale(1.25)',opacity:1,offset:.35},{transform:'translate(18px,-16px) rotate(70deg) scale(.6)',opacity:0}],1150,600);
+  go(strip,[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(12px)'}],1350,450);
+  go(top,[{opacity:1},{opacity:0}],1350,450);
+  /* الغطاء ينرفع ويميل على صفحة */
+  go(lid,[{transform:'none'},{transform:'translate(0,-13px)',offset:.5},{transform:'translate(-13px,-11px) rotate(-28deg)'}],1850,550);
+  return true;
+}
 window.__dwsReveal=function(card,i){
   var root=card.getRootNode(),bx=card.previousSibling;card.hidden=true;prep(root);
   var st=el('div','position:fixed;inset:0;z-index:50;background:rgba(6,12,24,.96);color:#fff8e8;display:flex;flex-direction:column;align-items:center;padding:18px 10px 24px;overflow:auto;text-align:center');
-  var x=el('button','position:absolute;top:14px;left:14px;width:42px;height:42px;padding:0;margin:0;border-radius:50%','✕');x.type='button';
-  x.onclick=function(){st.remove();if(bx){bx.hidden=false;bx.disabled=false}};
-  st.appendChild(x);st.appendChild(el('div','font-weight:bold;font-size:1.3rem;line-height:42px',card.querySelector('b').textContent));
+  st.appendChild(el('div','font-weight:bold;font-size:1.3rem;line-height:42px',card.querySelector('b').textContent));
   var toys=el('div','display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:6px;margin:auto 0 10px;width:100%;transition:opacity .6s');
-  var items=card.querySelectorAll('.gifts figure'),size=items.length<3?150:108;
+  var items=card.querySelectorAll('.gifts figure'),size=items.length<3?172:118;
   [].forEach.call(items,function(it){
     var w=el('div','width:'+size+'px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,140,.55),rgba(255,226,140,0) 68%)');
     var sv=it.querySelector('svg');
@@ -11814,30 +11850,61 @@ window.__dwsReveal=function(card,i){
   st.appendChild(toys);
   var note=card.querySelector('.note'),tip=el('div','min-height:1.6em;margin-top:8px');
   if(note){
-    var text=note.lastChild.textContent,hold=el('div','width:min(100%,270px);flex-shrink:0;margin-top:8px;transition:margin-top 1.6s ease');
+    var text=note.lastChild.textContent,hold=el('div','width:min(100%,270px);flex-shrink:0;margin-top:8px;position:relative;z-index:3');
     var env=window.__dwsMkEnv&&window.__dwsMkEnv(Object.assign({id:'gift'+i},ICE));
     if(!env)hold.appendChild(el('div','background:#fffaf0;color:#3a1d14;padding:18px;white-space:pre-wrap',text));
     else{
       env.style.setProperty('--rot','0deg');hold.appendChild(env);tip.textContent='اضغط على الرسالة حتى تطلع ورقتها 💌';
-      var opened=false;env.onclick=function(){if(opened)return;opened=true;tip.textContent='';
-        var pp=env.querySelector('.env-paper');pp.textContent=text;
-        pp.style.cssText+=';top:auto;height:86%;box-sizing:border-box;background:#fffaf0;color:#3a1d14;padding:16px 14px;font-size:1.1rem;line-height:1.7;overflow:auto;white-space:pre-wrap;word-break:break-word;transition:transform 1.6s ease,height 1.6s ease';
-        env.style.setProperty('--pout','translateY(-58%)');env.classList.add('unsealed','open');
-        setTimeout(function(){toys.style.opacity='0';hold.style.marginTop='190px';env.classList.add('out');pp.style.height='300px'},900)};
+      /* طي ثلاثي بدخول مائل (مثل حركة tilt مال الرسائل) */
+      var opened=false,busy=false,box,sheet,pan;
+      var CLOSED=['perspective(900px) rotateX(-180deg)','','perspective(900px) rotateX(180deg)'],FLAT='perspective(900px) rotateX(0deg)';
+      function later(fn,ms){setTimeout(fn,ms)}
+      function inside(){return 'translateY('+(env.offsetHeight*.5+box.offsetHeight*.5)+'px) rotate(-14deg)'}
+      function build(){
+        var P='position:absolute;left:5%;width:90%;bottom:100%;height:300px;';
+        box=el('div',P+'aspect-ratio:auto');box.className='env-fold';var fp=el('div');fp.className='fp';box.appendChild(fp);
+        pan=[0,1,2].map(function(n){
+          var d=el('div','left:0;width:100%;top:'+(n*100/3)+'%;height:calc(33.34% + .6px);transform-origin:'+['50% 100%','50% 50%','50% 0%'][n]+';z-index:'+[3,1,2][n]+';transform:'+(CLOSED[n]||FLAT));
+          d.className='pn h';['fa','fb'].forEach(function(c){var f=el('div');f.className=c;d.appendChild(f)});fp.appendChild(d);return d});
+        sheet=el('div',P+'z-index:7;box-sizing:border-box;background:#fffaf0;color:#3a1d14;padding:16px 14px;font-size:1.1rem;line-height:1.7;overflow:auto;white-space:pre-wrap;word-break:break-word;box-shadow:0 8px 18px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .4s',text);
+        env.appendChild(box);env.appendChild(sheet);
+        env.querySelector('.env-paper').style.display='none';
+        box.style.transition='none';box.style.transform=inside();box.offsetWidth;box.style.transition='';
+      }
+      env.onclick=function(){if(busy)return;busy=true;opened=!opened;
+        if(opened){
+          tip.textContent='';if(!box)build();box.style.display='';
+          env.classList.add('unsealed','open');
+          later(function(){box.style.transform='none'},700);
+          later(function(){pan[0].style.transform=FLAT},1800);
+          later(function(){pan[2].style.transform=FLAT},2600);
+          later(function(){sheet.style.opacity='1';sheet.style.pointerEvents='auto';box.style.opacity='0';busy=false},3550);
+        }else{
+          box.style.opacity='1';sheet.style.opacity='0';sheet.style.pointerEvents='none';
+          later(function(){pan[2].style.transform=CLOSED[2]},400);
+          later(function(){pan[0].style.transform=CLOSED[0]},1200);
+          later(function(){box.style.transform=inside()},2100);
+          later(function(){env.classList.remove('open')},3150);
+          later(function(){box.style.display='none';env.classList.remove('unsealed');tip.textContent='اضغط على الرسالة حتى تطلع ورقتها 💌';busy=false},3900);
+        }
+      };
     }
     st.appendChild(hold);
   }
   var base=el('div','margin:6px 0 0;flex-shrink:0;position:relative;z-index:2');if(bx){var g=bx.querySelector('svg').cloneNode(true);g.setAttribute('width','140');g.setAttribute('height','146');base.appendChild(g)}
-  st.appendChild(tip);st.appendChild(base);root.appendChild(st);
+  st.appendChild(tip);st.appendChild(base);
+  var back=el('div','margin-top:4px;flex-shrink:0;opacity:0','اضغط على الصندوق حتى ترجع');st.appendChild(back);root.appendChild(st);
+  var ready=false;base.style.cursor='pointer';
+  base.onclick=function(){if(!ready)return;st.remove();if(bx){bx.hidden=false;bx.disabled=true;bx.style.visibility='hidden'}};
   /* كل شغلة تطلع وحدها من الصندوق، ورا بعض */
   var out=[].slice.call(toys.children);if(note)out.push(st.querySelector('.env')?st.querySelector('.env').parentNode:tip.previousSibling);
-  var from=base.getBoundingClientRect(),gap=1000,start=700;
-  anim(base,[{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-5deg)'},{transform:'rotate(0)'}],600);
+  var opening=openBox(base,window.__dwsFrom),from=base.getBoundingClientRect(),gap=1000,start=opening?3300:700;
   out.forEach(function(it,n){
     if(!it.animate)return;var r=it.getBoundingClientRect(),dx=from.left+from.width/2-r.left-r.width/2,dy=from.top+from.height/2-r.top-r.height/2,wait=start+n*gap;
     it.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(.08) rotate(-200deg)',opacity:0},{transform:'translate('+dx*.3+'px,'+(dy*.3-90)+'px) scale(1.2) rotate(12deg)',opacity:1,offset:.6},{transform:'none',opacity:1}],{duration:950,delay:wait,easing:'ease-in-out',fill:'backwards'});
     setTimeout(function(){anim(base,[{transform:'scale(1)'},{transform:'scale(1.22,.8)'},{transform:'scale(.9,1.14)'},{transform:'scale(1)'}],420)},wait);
   });
+  setTimeout(function(){ready=true;back.style.opacity='.7'},start+out.length*gap);
   if(note){tip.style.visibility='hidden';setTimeout(function(){tip.style.visibility=''},start+out.length*gap)}
 };
 })();
