@@ -11825,14 +11825,14 @@ function openBox(base,src){
   base.style.zIndex='5';
   /* يكبر ويهتز ويبقى بالنص */
   var grow=base.animate([{transform:first,offset:0},{transform:mid,offset:.75},{transform:mid+' rotate(-5deg)',offset:.83},{transform:mid+' rotate(5deg)',offset:.91},{transform:mid}],{duration:1200,easing:'ease-in-out',fill:'both'});
-  /* الشريط ينفك */
-  go(bow,[{transform:'none',opacity:1},{transform:'translate(0,-4px) scale(1.25)',opacity:1,offset:.35},{transform:'translate(18px,-16px) rotate(70deg) scale(.6)',opacity:0}],1150,600);
-  go(strip,[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(12px)'}],1350,450);
-  go(top,[{opacity:1},{opacity:0}],1350,450);
-  /* الغطاء ينرفع ويميل على صفحة */
-  go(lid,[{transform:'none'},{transform:'translate(0,-13px)',offset:.5},{transform:'translate(-13px,-11px) rotate(-28deg)'}],1850,550);
-  /* ترجع دالة تنزّل الصندوق لمكانه */
-  return function(){base.animate([{transform:mid},{transform:'none'}],{duration:600,easing:'ease-in-out',fill:'both'}).onfinish=function(){grow.cancel();base.style.zIndex='2'}};
+  /* يبقى مسدود. الدالة الراجعة تفتحه وقت الضغطة وبعدين تنزّله لمكانه */
+  return function(done){
+    go(bow,[{transform:'none',opacity:1},{transform:'translate(0,-4px) scale(1.25)',opacity:1,offset:.35},{transform:'translate(16px,-16px) rotate(70deg) scale(.6)',opacity:0}],0,600);
+    go(strip,[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(12px)'}],200,450);
+    go(top,[{opacity:1},{opacity:0}],200,450);
+    go(lid,[{transform:'none'},{transform:'translate(0,-14px)',offset:.5},{transform:'translate(-4px,-17px) rotate(-18deg)'}],700,550);
+    setTimeout(function(){base.animate([{transform:mid},{transform:'none'}],{duration:600,easing:'ease-in-out',fill:'both'}).onfinish=function(){grow.cancel();base.style.zIndex='2';done()}},1600);
+  };
 }
 window.__dwsReveal=function(card,i){
   var root=card.getRootNode(),bx=card.previousSibling;card.hidden=true;prep(root);
@@ -11855,7 +11855,8 @@ window.__dwsReveal=function(card,i){
     var env=window.__dwsMkEnv&&window.__dwsMkEnv(Object.assign({id:'gift'+i},ICE));
     if(!env)hold.appendChild(el('div','background:#fffaf0;color:#3a1d14;padding:18px;white-space:pre-wrap',text));
     else{
-      env.style.setProperty('--rot','0deg');hold.appendChild(env);tip.textContent='اضغط على الرسالة حتى تطلع ورقتها 💌';
+      env.style.setProperty('--rot','0deg');hold.appendChild(env);env.classList.add('gft');
+      hold.appendChild(el('style','','.env.gft.open .env-flap{transform:scaleY(-1)!important;opacity:1!important;visibility:visible!important;will-change:auto!important;filter:none!important}.env.gft.open .env-flap i{background:var(--flapbg)!important;background-size:var(--flapsz)!important}.env.gft.open .env-flap i::after{display:block!important}'));tip.textContent='اضغط على الرسالة حتى تطلع ورقتها 💌';
       /* طي ثلاثي بدخول مائل (مثل حركة tilt مال الرسائل) */
       var opened=false,busy=false,box,sheet,pan;
       var CLOSED=['perspective(900px) rotateX(-180deg)','','perspective(900px) rotateX(180deg)'],FLAT='perspective(900px) rotateX(0deg)';
@@ -11863,11 +11864,11 @@ window.__dwsReveal=function(card,i){
       function inside(){return 'translateY(0px) rotate(-14deg) scale(.82)'}
       function above(){return 'translateY('+(-env.offsetHeight*.85)+'px) rotate(-14deg) scale(.82)'}
       function build(){
-        var P='position:absolute;left:5%;width:90%;top:5%;bottom:auto;height:100%;';
+        var P='position:absolute;left:5%;width:90%;top:0;bottom:auto;height:100%;';
         box=el('div',P+'aspect-ratio:auto');box.className='env-fold';var fp=el('div');fp.className='fp';box.appendChild(fp);
         pan=[0,1,2].map(function(n){
           var d=el('div','left:0;width:100%;top:'+(n*100/3)+'%;height:calc(33.34% + .6px);transform-origin:'+['50% 100%','50% 50%','50% 0%'][n]+';z-index:'+[3,1,2][n]+';transform:'+(CLOSED[n]||FLAT));
-          d.className='pn h';['fa','fb'].forEach(function(c){var f=el('div');f.className=c;d.appendChild(f)});fp.appendChild(d);return d});
+          d.className='pn h';['fa','fb'].forEach(function(c){var f=el('div','background:#fffaf0;box-shadow:none');f.className=c;d.appendChild(f)});fp.appendChild(d);return d});
         sheet=el('div',P+'z-index:7;box-sizing:border-box;background:#fffaf0;color:#3a1d14;padding:16px 14px;font-size:1.1rem;line-height:1.7;overflow:auto;white-space:pre-wrap;word-break:break-word;box-shadow:0 8px 18px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .4s',text);
         env.appendChild(box);env.appendChild(sheet);
         env.querySelector('.env-paper').style.display='none';
@@ -11877,7 +11878,8 @@ window.__dwsReveal=function(card,i){
         if(opened){
           tip.textContent='';if(!box)build();box.style.display='';
           env.classList.add('unsealed','open');
-          hold.style.marginTop='100px';box.style.zIndex='1';
+          var lift=Math.max(0,Math.min(env.offsetHeight*.6,toys.getBoundingClientRect().top-70));
+          toys.style.transition='transform .8s ease';toys.style.transform='translateY('+(-lift)+'px)';box.style.zIndex='1';
           later(function(){box.style.transform=above()},700);
           later(function(){box.style.zIndex='7';box.style.transform='none'},1750);
           later(function(){pan[0].style.transform=FLAT},2800);
@@ -11889,7 +11891,7 @@ window.__dwsReveal=function(card,i){
           later(function(){pan[0].style.transform=CLOSED[0]},1200);
           later(function(){box.style.transform=above()},2100);
           later(function(){box.style.zIndex='1';box.style.transform=inside()},3150);
-          later(function(){env.classList.remove('open');box.style.opacity='0';hold.style.marginTop='8px'},4200);
+          later(function(){env.classList.remove('open');box.style.opacity='0';toys.style.transform='none'},4200);
           later(function(){box.style.display='none';box.style.opacity='1';env.classList.remove('unsealed');tip.textContent='اضغط على الرسالة حتى تطلع ورقتها 💌';busy=false},4950);
         }
       };
@@ -11917,10 +11919,10 @@ window.__dwsReveal=function(card,i){
   var ready=false,waiting=false;
   if(opening){
     out.forEach(function(it){it.style.visibility='hidden'});if(note)tip.style.visibility='hidden';
-    setTimeout(function(){waiting=true;back.textContent='اضغط على الصندوق مرة ثانية 🎁';back.style.opacity='.9'},2500);
+    setTimeout(function(){waiting=true;back.textContent='اضغط على الصندوق حتى ينفتح 🎁';back.style.opacity='.9'},1200);
   }else release();
   base.onclick=function(){
-    if(waiting){waiting=false;back.style.opacity='0';opening();setTimeout(release,650);return}
+    if(waiting){waiting=false;back.style.opacity='0';opening(release);return}
     if(!ready)return;st.remove();if(bx){bx.hidden=false;bx.disabled=true;bx.style.visibility='hidden'}};
 };
 })();
