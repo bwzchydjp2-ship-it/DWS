@@ -12036,27 +12036,26 @@ function music(sec){try{ac&&ac.close();ac=new(window.AudioContext||window.webkit
  function note(f,s,d,v){var o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d)}
  for(var i=0;i<sec/.3125;i++){var s=ac.currentTime+i*.3125,h=C[Math.floor(i/8)%4];note(h[i%3]*2,s,.3,.07);if(i%2===0)note(h[0]/2,s,.5,.14)}}catch(e){}}
 function thumbs(){$('th').innerHTML='';Object.keys(mine).sort().forEach(function(id){var d=document.createElement('div'),i=new Image(),b=document.createElement('button');i.src=mine[id].img;d.appendChild(i);
- if(!isOpen()){b.textContent='✕';b.onclick=function(){if(!confirm('أمسح هاي الصورة؟'))return;col.doc(id).delete().then(function(){delete mine[id];thumbs()},function(){note('ما انمسحت، جرّب مرة ثانية.')})};d.appendChild(b)}$('th').appendChild(d)})}
+ if(!isOpen()){b.textContent='✕';b.onclick=function(){if(!confirm('أمسح هاي الصورة؟'))return;col.doc(id).delete().then(function(){delete mine[id];all=null;thumbs()},function(){note('ما انمسحت، جرّب مرة ثانية.')})};d.appendChild(b)}$('th').appendChild(d)})}
 function ui(){$('play').textContent=owner?'▶️ جرّب الفيلم':'🔒 العرض ينفتح لاحقاً';$('up').hidden=isOpen()}
-function loadMine(){var p=[0,1,2,3,4,5,6].map(function(n){var id=uid+'_'+n;return col.doc(id).get().then(function(d){if(d.exists)mine[id]=d.data()})});
- return Promise.all(p).then(function(){thumbs();note('صورك بالفيلم: '+Object.keys(mine).length+' من 7')},function(){note('ما گدرت أجيب صورك. تأكد من النت (أو من قواعد Firebase).')})}
+function loadMine(){return col.where('uid','==',uid).get().then(function(q){mine={};q.forEach(function(d){mine[d.id]=d.data()});thumbs();note('صورك بالفيلم: '+Object.keys(mine).length)},function(){note('ما گدرت أجيب صورك. تأكد من النت (أو من قواعد Firebase).')})}
 function small(f){return new Promise(function(ok,no){var r=new FileReader();r.onerror=no;r.onload=function(){var im=new Image();im.onerror=no;im.onload=function(){var k=document.createElement('canvas'),g=k.getContext('2d'),side=1080,q=.8,d;
  do{var s=Math.min(1,side/Math.max(im.width,im.height));k.width=Math.round(im.width*s);k.height=Math.round(im.height*s);g.drawImage(im,0,0,k.width,k.height);d=k.toDataURL('image/jpeg',q);side*=.82;q-=.06}while(d.length>600000&&q>.4);ok(d)};im.src=r.result};r.readAsDataURL(f)})}
 $('f').onclick=function(){this.value=''};
-$('f').onchange=function(){if(busy)return;var all=[].slice.call(this.files),free=[0,1,2,3,4,5,6].map(function(n){return uid+'_'+n}).filter(function(i){return!mine[i]}),fs=all.slice(0,free.length),done=0,bad=0;
- if(!fs.length){note('وصلت الحد: 7 صور. امسح وحدة حتى تضيف غيرها.');return}busy=true;
- (function next(j){if(j>=fs.length){busy=false;thumbs();note('انرفع '+done+(bad?'، وما انرفع '+bad:'')+'. صورك: '+Object.keys(mine).length+' من 7');return}
+$('f').onchange=function(){if(busy)return;var fs=[].slice.call(this.files),done=0,bad=0,base=Date.now();
+ if(!fs.length)return;busy=true;
+ (function next(j){if(j>=fs.length){busy=false;thumbs();all=null;note('انرفع '+done+(bad?'، وما انرفع '+bad:'')+'. صورك: '+Object.keys(mine).length);return}
   note('دا ترتفع '+(j+1)+' من '+fs.length+'...');
-  small(fs[j]).then(function(d){var doc={uid:uid,img:d,t:Date.now()};return col.doc(free[j]).set(doc).then(function(){mine[free[j]]=doc;done++})}).catch(function(){bad++}).then(function(){next(j+1)})})(0)};
+  small(fs[j]).then(function(d){var doc={uid:uid,img:d,t:Date.now()};var id=uid+'_'+(base+j);return col.doc(id).set(doc).then(function(){mine[id]=doc;done++})}).catch(function(){bad++}).then(function(){next(j+1)})})(0)};
 $('sf').onchange=function(){var f=this.files[0];if(!f)return;$('au').src=URL.createObjectURL(f);note('انضافت الأغنية.')};
 function start(){stopV();on=true;t0=performance.now();var a=$('au');if(a.getAttribute('src')){a.currentTime=0;a.play()}else music(I+total()+3)}
 var all=null;
 $('play').onclick=function(){if(!owner&&!isOpen()){note('بعد ما انفتح العرض.');return}
- if(all&&!owner){list=all;start();return}note('دا يتحمّل الفيلم...');
+ if(all){list=all;start();return}note('دا يتحمّل الفيلم...');
  col.get().then(function(q){var a=[];q.forEach(function(d){a.push(d.data())});return a},function(err){if(!owner)throw err;return Object.keys(mine).map(function(k){return mine[k]})}).then(function(a){a.sort(function(p,r){return p.t-r.t});
   return Promise.all(a.map(function(o){return new Promise(function(ok){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ok(null)};i.src=o.img})}))}).then(function(a){a=a.filter(Boolean);
-  if(!a.length){note('ماكو صور بالفيلم.');return}all=a;note('الفيلم جاهز، اضغط تشغيل.')},function(){note('ما تحمّل الفيلم، جرّب مرة ثانية.')})};
-$('b').onclick=function(){$('o').hidden=false;$('b').hidden=true;live=true;ui();draw();loadMine()};
+  if(!a.length){note('ماكو صور بالفيلم.');return}all=a;note('الفيلم جاهز، اضغط «جرّب الفيلم».')},function(){note('ما تحمّل الفيلم، جرّب مرة ثانية.')})};
+$('b').onclick=function(){all=null;$('o').hidden=false;$('b').hidden=true;live=true;ui();draw();loadMine()};
 $('x').onclick=function(){$('o').hidden=true;$('b').hidden=false;live=false;on=false;$('au').pause();if(ac){ac.close();ac=null}};
 };
 </script>
