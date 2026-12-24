@@ -32,7 +32,7 @@
 #readOv .row,#readOv button,#readOv a.btn{display:none!important}
 #readOv .pw{transform:none!important;position:static!important;max-height:none!important;overflow:visible!important}
 #readSheet{max-height:none!important;overflow:visible!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
-<style>html.guesth nav:not(.wzBar),html.guesth #accBtn,html.guesth #userBar{display:none!important}</style>
+<style>html.guesth nav:has(>#tDesk),html body.guest nav:has(>#tDesk),html.guesth #accBtn,html.guesth #userBar{display:none!important}</style>
 <style id="vcCss">
 #vcBox{display:flex;justify-content:center;margin:14px 0 4px}
 .vcCard{position:relative;width:min(88%,340px);padding:14px 16px 16px;text-align:center;color:#4a3210;background:linear-gradient(135deg,#f8ebbd,#ecd48f);border:2px dashed #b8923f;border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.28)}
@@ -9723,8 +9723,9 @@ function openBox(k){
         var clr=[['#c1121f','#ffd34d'],['#1d6b3a','#ff5a5a'],['#1f4e9c','#ffe08a'],['#7a2e8e','#8ff0c0']][i%4];
         var bx=mk('button');bx.type='button';bx.style.cssText='width:112px;padding:6px;margin:0;background:transparent;border:0;box-shadow:none;cursor:pointer';
         bx.innerHTML='<svg viewBox="0 0 80 80" width="92" height="92" aria-hidden="true"><rect x="12" y="34" width="56" height="40" rx="4" fill="'+clr[0]+'"/><rect x="8" y="23" width="64" height="14" rx="4" fill="'+clr[0]+'" stroke="#0003"/><path d="M35 23h10v51H35z" fill="'+clr[1]+'"/><path d="M40 23C28 3 10 17 40 23C70 17 52 3 40 23Z" fill="'+clr[1]+'"/></svg>';
-        var nm=mk('div','','من: '+(l.from||'مجهول'));nm.style.cssText='font-weight:bold;color:#3a1d14;word-break:break-word';bx.appendChild(nm);
-        bx.onclick=function(){bx.disabled=true;var done=function(){bx.hidden=true;c.hidden=false;window.__dwsReveal&&window.__dwsReveal(c,i);c.scrollIntoView({block:'nearest',behavior:'smooth'})};
+        var nm=mk('div','','من: '+(l.from||'مجهول'));nm.style.cssText='font-weight:bold;color:#3a1d14;word-break:break-word';bx.appendChild(nm);var gk='dws_gift_'+location.hash.slice(-12)+'_'+k+'_'+y.id;try{if(localStorage.getItem(gk)){var om=mk('div','','مفتوحة ✓');om.setAttribute('data-open','1');om.style.cssText='color:#ffd34d;font-weight:bold';bx.insertBefore(om,nm)}}catch(e){}
+         
+        bx.onclick=function(){bx.disabled=true;try{localStorage.setItem(gk,'1')}catch(e){}var done=function(){bx.hidden=true;c.hidden=false;window.__dwsReveal&&window.__dwsReveal(c,i);c.scrollIntoView({block:'nearest',behavior:'smooth'})};
           var sv0=bx.querySelector('svg');window.__dwsFrom=sv0&&sv0.getBoundingClientRect();done();return;
           bx.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'scale(1.25)',opacity:0}],{duration:700}).onfinish=done};
         wrap.appendChild(bx);wrap.appendChild(c)});
@@ -10263,8 +10264,9 @@ function openBox(k){
         var clr=[['#c1121f','#ffd34d'],['#1d6b3a','#ff5a5a'],['#1f4e9c','#ffe08a'],['#7a2e8e','#8ff0c0']][i%4];
         var bx=mk('button');bx.type='button';bx.style.cssText='width:112px;padding:6px;margin:0;background:transparent;border:0;box-shadow:none;cursor:pointer';
         bx.innerHTML='<svg viewBox="0 0 80 80" width="92" height="92" aria-hidden="true"><rect x="12" y="34" width="56" height="40" rx="4" fill="'+clr[0]+'"/><rect x="8" y="23" width="64" height="14" rx="4" fill="'+clr[0]+'" stroke="#0003"/><path d="M35 23h10v51H35z" fill="'+clr[1]+'"/><path d="M40 23C28 3 10 17 40 23C70 17 52 3 40 23Z" fill="'+clr[1]+'"/></svg>';
-        var nm=mk('div','','من: '+(l.from||'مجهول'));nm.style.cssText='font-weight:bold;color:#3a1d14;word-break:break-word';bx.appendChild(nm);
-        bx.onclick=function(){bx.disabled=true;var done=function(){bx.hidden=true;c.hidden=false;window.__dwsReveal&&window.__dwsReveal(c,i);c.scrollIntoView({block:'nearest',behavior:'smooth'})};
+        var nm=mk('div','','من: '+(l.from||'مجهول'));nm.style.cssText='font-weight:bold;color:#3a1d14;word-break:break-word';bx.appendChild(nm);var gk='dws_gift_'+location.hash.slice(-12)+'_'+k+'_'+y.id;try{if(localStorage.getItem(gk)){var om=mk('div','','مفتوحة ✓');om.setAttribute('data-open','1');om.style.cssText='color:#ffd34d;font-weight:bold';bx.insertBefore(om,nm)}}catch(e){}
+         
+        bx.onclick=function(){bx.disabled=true;try{localStorage.setItem(gk,'1')}catch(e){}var done=function(){bx.hidden=true;c.hidden=false;window.__dwsReveal&&window.__dwsReveal(c,i);c.scrollIntoView({block:'nearest',behavior:'smooth'})};
           var sv0=bx.querySelector('svg');window.__dwsFrom=sv0&&sv0.getBoundingClientRect();done();return;
           bx.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'scale(1.25)',opacity:0}],{duration:700}).onfinish=done};
         wrap.appendChild(bx);wrap.appendChild(c)});
@@ -10816,8 +10818,9 @@ function openBox(k){
         var clr=[['#c1121f','#ffd34d'],['#1d6b3a','#ff5a5a'],['#1f4e9c','#ffe08a'],['#7a2e8e','#8ff0c0']][i%4];
         var bx=mk('button');bx.type='button';bx.style.cssText='width:112px;padding:6px;margin:0;background:transparent;border:0;box-shadow:none;cursor:pointer';
         bx.innerHTML='<svg viewBox="0 0 80 80" width="92" height="92" aria-hidden="true"><rect x="12" y="34" width="56" height="40" rx="4" fill="'+clr[0]+'"/><rect x="8" y="23" width="64" height="14" rx="4" fill="'+clr[0]+'" stroke="#0003"/><path d="M35 23h10v51H35z" fill="'+clr[1]+'"/><path d="M40 23C28 3 10 17 40 23C70 17 52 3 40 23Z" fill="'+clr[1]+'"/></svg>';
-        var nm=mk('div','','من: '+(l.from||'مجهول'));nm.style.cssText='font-weight:bold;color:#3a1d14;word-break:break-word';bx.appendChild(nm);
-        bx.onclick=function(){bx.disabled=true;var done=function(){bx.hidden=true;c.hidden=false;window.__dwsReveal&&window.__dwsReveal(c,i);c.scrollIntoView({block:'nearest',behavior:'smooth'})};
+        var nm=mk('div','','من: '+(l.from||'مجهول'));nm.style.cssText='font-weight:bold;color:#3a1d14;word-break:break-word';bx.appendChild(nm);var gk='dws_gift_'+location.hash.slice(-12)+'_'+k+'_'+y.id;try{if(localStorage.getItem(gk)){var om=mk('div','','مفتوحة ✓');om.setAttribute('data-open','1');om.style.cssText='color:#ffd34d;font-weight:bold';bx.insertBefore(om,nm)}}catch(e){}
+         
+        bx.onclick=function(){bx.disabled=true;try{localStorage.setItem(gk,'1')}catch(e){}var done=function(){bx.hidden=true;c.hidden=false;window.__dwsReveal&&window.__dwsReveal(c,i);c.scrollIntoView({block:'nearest',behavior:'smooth'})};
           var sv0=bx.querySelector('svg');window.__dwsFrom=sv0&&sv0.getBoundingClientRect();done();return;
           bx.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'scale(1.25)',opacity:0}],{duration:700}).onfinish=done};
         wrap.appendChild(bx);wrap.appendChild(c)});
@@ -11360,8 +11363,9 @@ function openToy(k){
         var clr=[['#c1121f','#ffd34d'],['#1d6b3a','#ff5a5a'],['#1f4e9c','#ffe08a'],['#7a2e8e','#8ff0c0']][i%4];
         var bx=mk('button');bx.type='button';bx.style.cssText='width:112px;padding:6px;margin:0;background:transparent;border:0;box-shadow:none;cursor:pointer';
         bx.innerHTML='<svg viewBox="0 0 80 80" width="92" height="92" aria-hidden="true"><rect x="12" y="34" width="56" height="40" rx="4" fill="'+clr[0]+'"/><rect x="8" y="23" width="64" height="14" rx="4" fill="'+clr[0]+'" stroke="#0003"/><path d="M35 23h10v51H35z" fill="'+clr[1]+'"/><path d="M40 23C28 3 10 17 40 23C70 17 52 3 40 23Z" fill="'+clr[1]+'"/></svg>';
-        var nm=mk('div','','من: '+(l.from||'مجهول'));nm.style.cssText='font-weight:bold;color:#3a1d14;word-break:break-word';bx.appendChild(nm);
-        bx.onclick=function(){bx.disabled=true;var done=function(){bx.hidden=true;c.hidden=false;window.__dwsReveal&&window.__dwsReveal(c,i);c.scrollIntoView({block:'nearest',behavior:'smooth'})};
+        var nm=mk('div','','من: '+(l.from||'مجهول'));nm.style.cssText='font-weight:bold;color:#3a1d14;word-break:break-word';bx.appendChild(nm);var gk='dws_gift_'+location.hash.slice(-12)+'_'+k+'_'+y.id;try{if(localStorage.getItem(gk)){var om=mk('div','','مفتوحة ✓');om.setAttribute('data-open','1');om.style.cssText='color:#ffd34d;font-weight:bold';bx.insertBefore(om,nm)}}catch(e){}
+         
+        bx.onclick=function(){bx.disabled=true;try{localStorage.setItem(gk,'1')}catch(e){}var done=function(){bx.hidden=true;c.hidden=false;window.__dwsReveal&&window.__dwsReveal(c,i);c.scrollIntoView({block:'nearest',behavior:'smooth'})};
           var sv0=bx.querySelector('svg');window.__dwsFrom=sv0&&sv0.getBoundingClientRect();done();return;
           bx.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'scale(1.25)',opacity:0}],{duration:700}).onfinish=done};
         wrap.appendChild(bx);wrap.appendChild(c)});
@@ -11891,7 +11895,7 @@ window.__dwsReveal=function(card,i){
         box=el('div',P+'aspect-ratio:auto');box.className='env-fold';var fp=el('div');fp.className='fp';box.appendChild(fp);
         pan=[0,1,2].map(function(n){
           var d=el('div','left:0;width:100%;top:'+(n*100/3)+'%;height:calc(33.34% + .6px);transform-origin:'+['50% 100%','50% 50%','50% 0%'][n]+';z-index:'+[3,1,2][n]+';transform:'+(CLOSED[n]||FLAT));
-          d.className='pn h';['fa','fb'].forEach(function(c){var f=el('div',c==='fb'?'background:var(--noise),linear-gradient(160deg,#f6efdc,#ece0c2 70%,#dfcfa6);box-shadow:inset 0 0 0 7px #7d1018,inset 0 0 0 9px #d9b65a,inset 0 0 0 14px #1c4a2e,inset 0 0 0 15px #d9b65a':'background:#ece0c2;box-shadow:none');f.className=c;d.appendChild(f)});fp.appendChild(d);return d});
+          d.className='pn h';['fa','fb'].forEach(function(c){var f=el('div',c==='fb'?'background:var(--noise),linear-gradient(160deg,#f6efdc,#ece0c2 70%,#dfcfa6);box-shadow:none':'background:#ece0c2;box-shadow:none');f.className=c;d.appendChild(f)});fp.appendChild(d);return d});
         sheet=el('div',P+'z-index:7;box-shadow:0 8px 18px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .4s');
         sheet.appendChild(paper('position:absolute;left:0;top:0;width:100%;height:100%'));
         env.appendChild(box);env.appendChild(sheet);
