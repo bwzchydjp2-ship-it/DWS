@@ -33,6 +33,7 @@
 #readOv .pw{transform:none!important;position:static!important;max-height:none!important;overflow:visible!important}
 #readSheet{max-height:none!important;overflow:visible!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
 <style>html.guesth nav:has(>#tDesk),html body.guest nav:has(>#tDesk),html.guesth #accBtn,html.guesth #userBar{display:none!important}</style>
+<style>html.rvcover::after{content:"";position:fixed;inset:0;background:#000;z-index:2147483647}</style>
 <style id="vcCss">
 #vcBox{display:flex;justify-content:center;margin:14px 0 4px}
 .vcCard{position:relative;width:min(88%,340px);padding:14px 16px 16px;text-align:center;color:#4a3210;background:linear-gradient(135deg,#f8ebbd,#ecd48f);border:2px dashed #b8923f;border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.28)}
@@ -96,7 +97,7 @@ html.skybg body,html.skybg[data-th] body{background:transparent!important}
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<script>if(/^#(re?-|ask-)/.test(location.hash))document.documentElement.classList.add('guesth');if(/^#r-/.test(location.hash)){document.documentElement.classList.add('rvpre');setTimeout(function(){document.documentElement.classList.remove('rvpre')},40000)}</script>
+<script>if(/^#(re?-|ask-)/.test(location.hash))document.documentElement.classList.add('guesth');if(/^#r-/.test(location.hash)){document.documentElement.classList.add('rvpre');document.documentElement.classList.add('rvcover');setTimeout(function(){document.documentElement.classList.remove('rvcover')},45000);setTimeout(function(){document.documentElement.classList.remove('rvpre')},40000)}</script>
 <link href="https://fonts.googleapis.com/css2?family=Rakkas&family=Reem+Kufi:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Lateef&family=Scheherazade+New:wght@400;700&family=Katibeh&family=Lalezar&family=Tajawal&family=Playpen+Sans+Arabic&family=Harmattan&family=El+Messiri&family=Markazi+Text&family=Dancing+Script&family=Great+Vibes&family=Allura&family=Sacramento&family=Parisienne&family=Caveat&family=Homemade+Apple&family=Reenie+Beanie&family=La+Belle+Aurore&family=Satisfy&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -2026,11 +2027,20 @@ var RvScene=(function(){
   }
   var arrived=false;
   function startArrive(){
-    if(arrived||finished)return;arrived=true;try{arrive.play()}catch(e){}
-    T(function(){hovered=true;tryRelease()},3800);
-    T(function(){hovered=true;envReady=true;tryRelease()},9500);
+    if(arrived||finished)return;arrived=true;var w0=Date.now();
+    (function wait(){
+      if(finished)return;
+      var ok=!document.hidden&&(!window.DWSOwl||!window.DWSOwl.ready||window.DWSOwl.ready()||Date.now()-w0>4000);
+      if(!ok){T(wait,100);return}
+      /* إطارين حتى تنرسم الشاشة قبل ما تبدي الحركة */
+      requestAnimationFrame(function(){requestAnimationFrame(function(){
+        if(finished)return;document.documentElement.classList.remove('rvcover');try{arrive.play()}catch(e){}
+        T(function(){hovered=true;tryRelease()},3800);
+        T(function(){hovered=true;envReady=true;tryRelease()},9500);
+        T(finish,30000);
+      })});
+    })();
   }
-  T(startArrive,8000);
   var skyRaf=0;
   function skyLoop(){
     if(!ov.isConnected)return;
@@ -2039,7 +2049,7 @@ var RvScene=(function(){
     skyRaf=requestAnimationFrame(skyLoop);
   }
   function finish(){
-    if(finished)return;finished=true;
+    if(finished)return;finished=true;document.documentElement.classList.remove('rvcover');
     timers.forEach(clearTimeout);cancelAnimationFrame(raf);
     document.body.classList.remove('rvOn');
     if(owlShown){
@@ -2075,7 +2085,7 @@ var RvScene=(function(){
   };
   window.__rvLoaded=function(){if(!owlShown){window.__rvRmCur&&window.__rvRmCur();finish();return}loaded=true;startArrive();envReady=true;tryRelease();tryFinish()};
   document.getElementById('rvSkip').onclick=finish;
-  T(finish,30000);
+  T(function(){if(!arrived)finish()},90000);
   /* مخفي لين يتحدد نوع التوصيل: ما نبين البومة إذا المرسل اختار وسيلة ثانية */
   ov.style.opacity='0';ov.style.pointerEvents='none';
   var owlShown=false;
@@ -5513,6 +5523,7 @@ var FCM_VAPID_KEY='';
   function initStore(){
     try{
       firebase.initializeApp(FIREBASE_CONFIG);dbh=firebase.firestore();try{dbh.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(e){}auth=firebase.auth();
+      if(/^#r-/.test(location.hash))setTimeout(route,0);
       auth.onAuthStateChanged(async function(u){
         user=u;signing=false;
         if(u){await loadData()}
@@ -7714,10 +7725,10 @@ var FCM_VAPID_KEY='';
   async function loadRead(id){
     if(readId===id)return;
     var msg=$('rMsg'),st=$('rStage'),b=$('rBtns');
-    if(!ready){msg.textContent='جاري التحميل...';return}
-    readId=id;st.innerHTML='';b.innerHTML='';msg.textContent='جاري فتح الرسالة...';
+    if(!dbh){msg.textContent='';if(ready)document.documentElement.classList.remove('rvcover');return}
+    readId=id;st.innerHTML='';b.innerHTML='';msg.textContent='';
     var data=await getShared(id);
-    if(!data){msg.textContent='ما كدرت أفتح الرسالة. ممكن الرابط ناقص أو الرسالة انحذفت.';readId=null;if(window.__rvLoaded)window.__rvLoaded();return}
+    if(!data){msg.textContent='ما كدرت أفتح الرسالة. ممكن الرابط ناقص أو الرسالة انحذفت.';readId=null;document.documentElement.classList.remove('rvcover');if(window.__rvLoaded)window.__rvLoaded();return}
     msg.textContent='انقر على الظرف لتفتحه';
     var l=Object.assign({id:id},data),env=mkEnv(l);env.style.cursor='pointer';
     try{window.__preTh=null;window.__letterTh=false;window.DWSAtm&&DWSAtm.base()}catch(e){}
@@ -7753,6 +7764,7 @@ var FCM_VAPID_KEY='';
     }
     if(!lkOk){st.appendChild(env);if(window.__rvKind)window.__rvKind(l.dlv||'');if(window.__rvEnv)window.__rvEnv(function(){return mkEnv(l)},env)}
     if(window.__rvLoaded)window.__rvLoaded();
+    if(!document.getElementById('rvOv')||document.getElementById('dvOv'))document.documentElement.classList.remove('rvcover');
     if(!data.noRep&&!(data.qo&&data.qr&&data.qr.length)){var a=mk('a','btn a','اكتب رداً');a.href='#re-'+id;b.appendChild(a)}
   }
   async function loadReplyCtx(id){
