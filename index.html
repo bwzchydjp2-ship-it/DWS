@@ -32,6 +32,7 @@
 #readOv .row,#readOv button,#readOv a.btn{display:none!important}
 #readOv .pw{transform:none!important;position:static!important;max-height:none!important;overflow:visible!important}
 #readSheet{max-height:none!important;overflow:visible!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
+<style>html.guesth nav:not(.wzBar),html.guesth #accBtn,html.guesth #userBar{display:none!important}</style>
 <style id="vcCss">
 #vcBox{display:flex;justify-content:center;margin:14px 0 4px}
 .vcCard{position:relative;width:min(88%,340px);padding:14px 16px 16px;text-align:center;color:#4a3210;background:linear-gradient(135deg,#f8ebbd,#ecd48f);border:2px dashed #b8923f;border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.28)}
@@ -4797,7 +4798,7 @@ var RvScene=(function(){
   <div class="pf-head"><button class="pf-back" id="profClose" type="button" aria-label="رجوع للصفحة الرئيسية" title="رجوع"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button><h2>الملف الشخصي</h2></div>
   <div id="rankCard" aria-live="polite"></div>
   <div class="cn-card"><h3 id="cnTitle">حصادك</h3><p>افتح ظرف سنتك بالرسائل المختومة.</p><button id="cnGo" type="button">اكسر الختم</button></div>
-  <div class="row" style="margin:6px 0 2px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="profYear" type="button">📅 حصاد السنة</button></div>
+  <div class="row" style="margin:6px 0 2px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="profYear" type="button">📅 حصاد السنة</button><button class="btn ghost" id="profRestore" type="button">📜 استرجاع رسائل من روابطها</button></div>
   <div id="profBody"></div>
 </div></div>
 <div class="overlay" id="jrOv"><div class="dlg">
@@ -6544,7 +6545,7 @@ var FCM_VAPID_KEY='';
   $('jrOv').addEventListener('click',function(e){if(e.target===this)jrClose()});
   $('jrOv').addEventListener('pointerdown',jrTouch);
   window.openProfile=function(){rkPaint();buildProfile();openOv('profOv')};
-  $('profClose').onclick=function(){closeOv('profOv')};
+  $('profClose').onclick=function(){closeOv('profOv')};$('profRestore').onclick=restoreLinks;
   $('profOv').addEventListener('click',function(e){if(e.target===this)closeOv('profOv')});
   /* ---------- أرشيف الكتّاب الموتى: ظرف يومي بملف عن كاتب أو شاعر أو أديب راحل ----------
      كل عنصر: n الاسم، r الصفة، y السنوات، p المكان، b نبذة، w أعمال، t تحدّي كتابة، q اقتباس (اختياري، اتركه فاضي أو ضيف اقتباس موثّق) */
@@ -7690,6 +7691,21 @@ var FCM_VAPID_KEY='';
       btns.push(b);box.appendChild(b);
     });
     paint();
+  }
+  async function restoreLinks(){
+    if(!dbh||!user){alert('انتظر شوي حتى يجهز حسابك وجرّب مرة ثانية.');return}
+    var t=prompt('الصق روابط رسائلك القديمة (رابط أو أكثر):');if(!t)return;
+    var ids=(t.match(/#r-[a-z0-9]+/g)||[]).map(function(x){return x.slice(3)});
+    if(!ids.length){alert('ما لگيت رابط رسالة. لازم الرابط بيه #r-');return}
+    var ok=0,had=0,miss=0,bad=0;
+    for(var i=0;i<ids.length;i++){var id=ids[i];
+      if(letters.some(function(x){return x.id===id})){had++;continue}
+      var d=await getShared(id);if(!d){miss++;continue}
+      var l=Object.assign({},d,{id:id});
+      try{await sentCol().doc(id).set(l);letters.push(l);ok++}catch(e){bad++}
+    }
+    count();buildProfile();
+    alert('رجعت: '+ok+'\nموجودة أصلاً: '+had+'\nما انلگت: '+miss+'\nما انحفظت: '+bad);
   }
   async function getShared(id){
     try{if(dbh){var sn=await Promise.race([dbh.doc('shared/'+id).get(),new Promise(function(r){setTimeout(function(){r(null)},15000)})]);if(sn&&sn.exists)return sn.data()}}catch(e){}
