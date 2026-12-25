@@ -11978,9 +11978,9 @@ var GSG=ref.id==='122df1783062a8a2d9968137307002951cb46030678961e9b78cd6e36d93e5
 if((ref.id!==TREE&&!GSG)||!after||after.parentNode.querySelector('#yfBtn'))return;
 var col=ref.collection('film'),host=document.createElement('div'),sr=host.attachShadow({mode:'open'});
 sr.innerHTML='<style>:host{all:initial}#b{position:absolute;left:0;top:96px;z-index:3;width:54px;height:54px;margin:0;padding:0;border-radius:50%;font-size:26px;border:2px solid #fff3c4;box-shadow:0 0 14px rgba(217,182,90,.8)}#o{position:fixed;inset:0;z-index:99995;background:#0b0f1a;color:#f4ead2;overflow:auto;text-align:center;direction:rtl;font:16px system-ui,sans-serif;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 30px}[hidden]{display:none!important}canvas{width:100%;max-width:320px;border-radius:14px;border:1px solid #6b5a33}button,label{font:700 16px system-ui,sans-serif;background:#d9b65a;color:#1a1408;border:0;border-radius:10px;padding:11px 15px;margin:5px;display:inline-block;position:relative;overflow:hidden}label input{position:absolute;inset:0;width:100%;height:100%;opacity:0}#th div{display:inline-block;position:relative;margin:4px}#th img{width:74px;height:74px;object-fit:cover;border-radius:8px}#th button{position:absolute;top:-6px;left:-6px;padding:2px 8px;margin:0;background:#a3242c;color:#fff}</style>'
-+'<button id="b" aria-label="فيلم السنة" title="فيلم السنة">🎞️</button><div id="o" hidden><canvas id="c" width="720" height="1280"></canvas><div><button id="play"></button><button id="dl">⬇️ نزّل الفيلم</button><label>🎵 اختار أغنية<input id="sf" type="file"></label></div><audio id="au" loop></audio><div id="up"><label>📷 أضف صور وفيديوهات<input id="f" type="file" accept="image/*,video/*" multiple></label></div><p id="st"></p><div id="help" hidden style="position:fixed;inset:0;z-index:5;background:rgba(5,7,14,.92);display:flex;align-items:center;justify-content:center;padding:20px"><div style="background:#151b2e;border:1px solid #6b5a33;border-radius:16px;padding:18px;max-width:340px;text-align:right;line-height:1.8;max-height:85vh;overflow:auto"><div id="ht"></div><button id="ok" style="display:block;margin:12px auto 0">فهمت</button></div></div><div id="save"></div><div id="th"></div></div>';
++'<button id="b" aria-label="فيلم السنة" title="فيلم السنة">🎞️</button><div id="o" hidden><canvas id="c" width="720" height="1280"></canvas><div><button id="play"></button><button id="dl">⬇️ نزّل الفيلم</button><label>🎵 اختار أغنية<input id="sf" type="file"></label></div><audio id="au" loop></audio><div id="up"><label>📷 أضف صور وفيديوهات<input id="f" type="file" accept="image/*,video/*" multiple></label></div><div id="mix" hidden><div>تبدي الأغنية من: <b id="at">0:00</b></div><input id="pos" type="range" min="0" max="0" step="1" value="0" style="width:80%;direction:ltr"><br><button id="hear">🎧 اسمع من هنا</button></div><p id="st"></p><div id="help" hidden style="position:fixed;inset:0;z-index:5;background:rgba(5,7,14,.92);display:flex;align-items:center;justify-content:center;padding:20px"><div style="background:#151b2e;border:1px solid #6b5a33;border-radius:16px;padding:18px;max-width:340px;text-align:right;line-height:1.8;max-height:85vh;overflow:auto"><div id="ht"></div><button id="ok" style="display:block;margin:12px auto 0">فهمت</button></div></div><div id="save"></div><div id="th"></div></div>';
 host.id='yfBtn';host.style.cssText='display:block;position:relative;height:0';var tr=after.parentNode.querySelector('#tree');after.parentNode.insertBefore(host,tr||after.nextSibling);
-var $=function(i){return sr.getElementById(i)},c=$('c'),x=c.getContext('2d'),W=720,H=1280,D=2.5,I=3,list=[],t0=0,on=false,ac,cur=null,live=false,mine={},busy=false;
+var $=function(i){return sr.getElementById(i)},c=$('c'),x=c.getContext('2d'),W=720,H=1280,D=1,I=3,list=[],t0=0,on=false,ac,cur=null,live=false,mine={},busy=false;
 function note(t){$('st').textContent=t}
 function isOpen(){return GSG&&Date.now()>=1798743600000} /* GSG تنفتح 31/12 الساعة 10 بالليل، والشجرة الثانية بدون موعد */
 function can(){return !GSG||owner||isOpen()}
@@ -11989,7 +11989,7 @@ function txt(s,y,z,col){x.fillStyle=col;x.font='800 '+z+'px system-ui';x.textAli
 /* عنوان 2026: الأرقام تنزل وحدة وحدة، تلمع، وبالأخير تتناثر */
 var YF='"Playfair Display",Didot,"Bodoni 72",Georgia,serif';
 try{var ln=document.createElement('link');ln.rel='stylesheet';ln.href='https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,700&display=swap';
- ln.onload=function(){Promise.all([document.fonts.load('900 200px "Playfair Display"'),document.fonts.load('italic 700 44px "Playfair Display"')]).then(function(){paper=null},function(){})};document.head.appendChild(ln)}catch(e){}
+ ln.onload=function(){Promise.all([document.fonts.load('900 200px "Playfair Display"'),document.fonts.load('italic 700 44px "Playfair Display"')]).then(function(){cards={}},function(){})};document.head.appendChild(ln)}catch(e){}
 function year(t){var cy=H/2,out=Math.max(0,(t-(I-.6))/.6),g=x.createLinearGradient(0,cy-90,0,cy+90);
  g.addColorStop(0,'#fff3c4');g.addColorStop(.45,'#e8c46a');g.addColorStop(.7,'#a87b26');g.addColorStop(1,'#f4d98c');
  x.save();x.direction='ltr';x.textAlign='center';x.textBaseline='middle';x.font='900 200px '+YF;
@@ -12008,24 +12008,23 @@ function cv(w,h){var k=document.createElement('canvas');k.width=w;k.height=h;ret
 function back(m){if(!m._bg){var d=dim(m),g=cv(90,160),p=g.getContext('2d'),k=Math.max(90/d[0],160/d[1])*1.1;p.drawImage(m,(90-d[0]*k)/2,(160-d[1]*k)/2,d[0]*k,d[1]*k);p.fillStyle='rgba(8,10,20,.68)';p.fillRect(0,0,90,160);m._bg=g}
  x.fillStyle='#0b0f1a';x.fillRect(-W,-H,W*3,H*3);x.drawImage(m._bg,0,0,W,H)}
 /* إطار مربع ثابت لكل الصور والفيديوهات */
-var Q=540,SD=26,TP=26,BT=100,PAD=60,paper=null,film=null;
-function build(){var fw=Q+SD*2,fh=Q+TP+BT;
- paper=cv(fw+PAD*2,fh+PAD*2);var p=paper.getContext('2d'),g=p.createLinearGradient(PAD,PAD,PAD+fw,PAD+fh);g.addColorStop(0,'#fbf6e9');g.addColorStop(.55,'#f2ead6');g.addColorStop(1,'#e4d6b6');
+var Q=540,SD=26,TP=26,BT=100,PAD=60,cards={};
+/* الإطار ينبني على قد الصورة: العريضة إطارها قصير، والطولية مربع */
+function build(H2){var fw=Q+SD*2,fh=H2+TP+BT,paper=cv(fw+PAD*2,fh+PAD*2),p=paper.getContext('2d'),g=p.createLinearGradient(PAD,PAD,PAD+fw,PAD+fh);g.addColorStop(0,'#fbf6e9');g.addColorStop(.55,'#f2ead6');g.addColorStop(1,'#e4d6b6');
  p.shadowColor='rgba(0,0,0,.55)';p.shadowBlur=40;p.shadowOffsetY=20;p.fillStyle=g;p.fillRect(PAD,PAD,fw,fh);p.shadowColor='transparent';
- p.textAlign='center';p.fillStyle='#3b3550';p.font='italic 700 46px '+YF;p.fillText('2026',PAD+fw/2,PAD+TP+Q+66);
- film=cv(Q,Q);var t=film.getContext('2d'),v=t.createRadialGradient(Q/2,Q/2,Q*.35,Q/2,Q/2,Q*.75);v.addColorStop(0,'rgba(255,190,90,.04)');v.addColorStop(1,'rgba(90,55,15,.45)');t.fillStyle=v;t.fillRect(0,0,Q,Q);
- t.strokeStyle='rgba(60,40,15,.35)';t.lineWidth=2;t.strokeRect(0,0,Q,Q);
- t.direction='ltr';t.textAlign='right';t.font='700 23px "Courier New",monospace';t.fillStyle='#ff9a2e';t.fillText("'26  12  31",Q-16,Q-18)}
-function old(m){var d=dim(m),sd=Math.min(d[0],d[1]),top=-(TP+Q+BT)/2;if(!paper)build();
- x.rotate(-.022);x.drawImage(paper,-paper.width/2,top-PAD);
- /* العريضة تنعرض كاملة، والطولية تنگص مربع (وتميل لفوگ حتى تبقى الوجوه) */
- if(d[0]>d[1]){var w=Q,h=d[1]*Q/d[0];if(m._bg)x.drawImage(m._bg,0,35,90,90,-Q/2,top+TP,Q,Q);x.drawImage(m,-Q/2,top+TP+(Q-h)/2,w,h)}
+ p.textAlign='center';p.fillStyle='#3b3550';p.font='italic 700 46px '+YF;p.fillText('2026',PAD+fw/2,PAD+TP+H2+66);
+ var film=cv(Q,H2),t=film.getContext('2d'),v=t.createRadialGradient(Q/2,H2/2,Math.min(Q,H2)*.35,Q/2,H2/2,Q*.75);v.addColorStop(0,'rgba(255,190,90,.04)');v.addColorStop(1,'rgba(90,55,15,.4)');t.fillStyle=v;t.fillRect(0,0,Q,H2);
+ t.strokeStyle='rgba(60,40,15,.35)';t.lineWidth=2;t.strokeRect(0,0,Q,H2);
+ t.direction='ltr';t.textAlign='right';t.font='700 23px "Courier New",monospace';t.fillStyle='#ff9a2e';t.fillText("'26  12  31",Q-16,H2-18);return {paper:paper,film:film}}
+function old(m){var d=dim(m),wide=d[0]>d[1],h=wide?Math.round(d[1]*Q/d[0]):Q,top=-(TP+h+BT)/2,c=cards[h]||(cards[h]=build(h));
+ x.rotate(-.022);x.drawImage(c.paper,-c.paper.width/2,top-PAD);
+ if(wide)x.drawImage(m,-Q/2,top+TP,Q,h);
  else{var sd=d[0];x.drawImage(m,0,(d[1]-sd)*.35,sd,sd,-Q/2,top+TP,Q,Q)}
- x.drawImage(film,-Q/2,top+TP)}
+ x.drawImage(c.film,-Q/2,top+TP)}
 /* الصورة ثابتة ويا تقريب خفيف، والانتقال بوميض فلاش */
 function shot(k,p){var m=list[k],d=dim(m);if(!d[0])return;var z=.97+.05*Math.min(1,p);x.save();back(m);x.translate(W/2,H/2);
  /* تنرمي من جوّه: تطلع بسرعة وهي تدور، تعبر مكانها شوية وترجع تستقر */
- var q=Math.max(0,Math.min(1,(p*dur(m)-.12)/.75)),u=q-1,e=1+2.4*u*u*u+1.4*u*u;x.translate((k%2?1:-1)*(1-e)*140,(1-e)*H);x.rotate((k%2?1:-1)*(1-e)*.6);x.scale(z,z);old(m);x.restore()}
+ var q=Math.max(0,Math.min(1,(p*dur(m)-.04)/.42)),u=q-1,e=1+2.4*u*u*u+1.4*u*u;x.translate((k%2?1:-1)*(1-e)*140,(1-e)*H);x.rotate((k%2?1:-1)*(1-e)*.6);x.scale(z,z);old(m);x.restore()}
 function flash(a){if(a<=0)return;x.globalAlpha=Math.min(1,a);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.globalAlpha=1}
 function dur(m){return m.videoWidth!==undefined?3:D}
 function total(){return list.reduce(function(a,m){return a+dur(m)},0)}
@@ -12042,7 +12041,7 @@ function draw(){
  if(t<I){x.fillStyle='#0b0f1a';x.fillRect(0,0,W,H);year(on?t:1.5)}
  else if(t<end){var k=0,el=t-I;while(k<list.length-1&&el>=dur(list[k])){el-=dur(list[k]);k++}var m=list[k],p=el/dur(m);
   if(m.videoWidth!==undefined){if(cur!==m){stopV();cur=m;m.currentTime=0;m.play().catch(function(){})}}else stopV();
-  x.fillStyle='#000';x.fillRect(0,0,W,H);shot(k,p);var left=dur(m)-el;flash(el<.18?1:el<.65?Math.pow(1-(el-.18)/.47,1.3):1-left/.18)}
+  x.fillStyle='#000';x.fillRect(0,0,W,H);shot(k,p);var left=dur(m)-el;flash(el<.08?1:el<.3?Math.pow(1-(el-.08)/.22,1.3):1-left/.1)}
  else{stopV();x.fillStyle='#0b0f1a';x.fillRect(0,0,W,H);/* تنكتب حرف حرف */
   var msg='Happy New Year',nc=Math.max(0,Math.floor((t-end-.3)/.14));x.save();x.direction='ltr';x.textAlign='left';x.font='900 72px '+YF;x.fillStyle='#d9b65a';
   var fw=x.measureText(msg).width,k2=Math.min(1,(W-80)/fw);x.translate(W/2,H/2);x.scale(k2,k2);x.fillText(msg.slice(0,nc),-fw/2,0);
@@ -12059,7 +12058,7 @@ function thumbs(){$('th').innerHTML='';var seen={};Object.keys(mine).sort().forE
   Promise.all(ids.map(function(k){return col.doc(k).delete().then(function(){delete mine[k]})})).then(function(){all=null;thumbs()},function(){all=null;thumbs();note('ما انمسح، جرّب مرة ثانية.')})};d.appendChild(b)}$('th').appendChild(d)})}
 function count(){var s={};Object.keys(mine).forEach(function(k){s[isVid(mine[k])?'v'+mine[k].t:k]=1});return Object.keys(s).length}
 var openTimer=0;
-function ui(){clearTimeout(openTimer);if(GSG&&!isOpen())openTimer=setTimeout(function(){ui();note('انفتح الفيلم. اختاروا أغنية واضغطوا شغّل.')},1798743600000-Date.now()+200);$('play').textContent='▶️ شغّل الفيلم';var k=can();['play','dl'].forEach(function(n){$(n).hidden=!k});$('sf').parentNode.hidden=!k;if(!k)$('o').setAttribute('data-wait','1')}
+function ui(){clearTimeout(openTimer);if(GSG&&!isOpen())openTimer=setTimeout(function(){ui();note('انفتح الفيلم. اختاروا أغنية واضغطوا شغّل.')},1798743600000-Date.now()+200);$('play').textContent='▶️ شغّل الفيلم';var k=can();['play','dl'].forEach(function(n){$(n).hidden=!k});$('sf').parentNode.hidden=!k;$('mix').hidden=!k||!$('au').getAttribute('src');if(!k)$('o').setAttribute('data-wait','1')}
 function loadMine(){return col.where('uid','==',uid).get().then(function(q){mine={};q.forEach(function(d){mine[d.id]=d.data()});thumbs();note('إضافاتك بالفيلم: '+count()+(can()?'':'. يوم 31 الساعة 10 بالليل تختارون أغنية ويطلعلكم الفيلم.'))},function(){note('ما گدرت أجيب صورك. تأكد من النت (أو من قواعد Firebase).')})}
 function small(f){return new Promise(function(ok,no){var r=new FileReader();r.onerror=no;r.onload=function(){var im=new Image();im.onerror=no;im.onload=function(){var k=document.createElement('canvas'),g=k.getContext('2d'),side=1080,q=.8,d;
  do{var s=Math.min(1,side/Math.max(im.width,im.height));k.width=Math.round(im.width*s);k.height=Math.round(im.height*s);g.drawImage(im,0,0,k.width,k.height);d=k.toDataURL('image/jpeg',q);side*=.82;q-=.06}while(d.length>600000&&q>.4);ok(d)};im.src=r.result};r.readAsDataURL(f)})}
@@ -12087,13 +12086,22 @@ function media(a){var g={},items=[];a.forEach(function(o){if(!isVid(o)){items.pu
   e.src=URL.createObjectURL(new Blob([u],{type:it.src.slice(5,it.src.indexOf(';'))}));e.load()})}))}
 /* الأغنية تنحفظ على جهاز الشخص نفسه، وتبقى حتى لو سد الصفحة */
 var song=null;
-function useSong(f){song=f;$('au').src=URL.createObjectURL(f);$('sf').parentNode.firstChild.textContent='🎵 غيّر الأغنية '}
+/* كل شخص يختار من أي ثانية تبدي أغنيته ويسمعها قبل الفيلم */
+var from=0,KEY='yf_from_'+ref.id;try{from=+localStorage.getItem(KEY)||0}catch(e){}
+function mmss(v){return Math.floor(v/60)+':'+('0'+Math.floor(v%60)).slice(-2)}
+function hearing(v){$('hear').textContent=v?'⏹️ وگّف':'🎧 اسمع من هنا'}
+function setFrom(v){from=v;$('at').textContent=mmss(v);$('pos').value=v;try{localStorage.setItem(KEY,v)}catch(e){}}
+$('au').addEventListener('loadedmetadata',function(){var d=Math.floor(this.duration)||0;$('pos').max=Math.max(0,d-1);setFrom(from<d?from:0);$('mix').hidden=!can()});
+$('au').addEventListener('pause',function(){hearing(false)});
+$('pos').oninput=function(){setFrom(+this.value);var a=$('au');if(!a.paused&&!on)a.currentTime=from};
+$('hear').onclick=function(){if(rec)return;var a=$('au');if(!a.paused){a.pause();on=false;return}on=false;wire();if(pg){pg.gain.cancelScheduledValues(pc.currentTime);pg.gain.setValueAtTime(1,pc.currentTime)}a.currentTime=from;a.play();hearing(true)};
+function useSong(f){if(song)setFrom(0);song=f;$('au').src=URL.createObjectURL(f);$('sf').parentNode.firstChild.textContent='🎵 غيّر الأغنية '}
 function store(fn){try{var r=indexedDB.open('yearFilm',1);r.onupgradeneeded=function(){r.result.createObjectStore('song')};r.onsuccess=function(){try{fn(r.result.transaction('song','readwrite').objectStore('song'))}catch(e){}}}catch(e){}}
 store(function(o){var g=o.get(ref.id);g.onsuccess=function(){if(g.result&&!song)useSong(g.result)}});
 $('sf').onchange=function(){var f=this.files[0];if(!f)return;if(!/^(audio|video)\//.test(f.type)&&!/\.(mp3|m4a|aac|wav|ogg|mp4|mov)$/i.test(f.name)){note('هذا مو ملف صوت. اختار mp3 أو m4a.');this.value='';return}useSong(f);note('انضافت الأغنية.');store(function(o){o.put(f,ref.id)})};
 /* خلط عشوائي بكل تشغيل */
 function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-function start(silent){stopV();on=true;t0=performance.now();if(silent)return;var a=$('au');if(a.getAttribute('src')){a.currentTime=0;if(pg)fade(pc,pg,I+total()+8);a.play()}}
+function start(silent){stopV();on=true;t0=performance.now();if(silent)return;var a=$('au');if(a.getAttribute('src')){a.currentTime=from;if(pg)fade(pc,pg,I+total()+8);a.play()}}
 var pc=null,pg=null;
 function fade(ctx,g,sec){var n=ctx.currentTime;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(1,n);g.gain.setValueAtTime(1,n+Math.max(0,sec-4));g.gain.linearRampToValueAtTime(0,n+sec)}
 /* الآيفون ما يغيّر صوت المشغّل مباشرة، فيمر من WebAudio */
@@ -12119,7 +12127,7 @@ $('dl').onclick=function(){if(rec)return;var AC=window.AudioContext||window.webk
    rec.ondataavailable=function(e){if(e.data.size)parts.push(e.data)};
    rec.onstop=function(){clearTimeout(timer);var stopped=!live;rec=null;busyRec(false);on=false;if(!stopped)done(parts,type)};
    rec.start(1000);start(true);
-   var n=ac.createBufferSource();n.buffer=b;n.loop=true;var vg=ac.createGain();n.connect(vg);vg.connect(dest);vg.connect(ac.destination);fade(ac,vg,sec);n.start();
+   var n=ac.createBufferSource();n.buffer=b;n.loop=true;n.loopStart=Math.min(from,Math.max(0,b.duration-1));n.loopEnd=b.duration;var vg=ac.createGain();n.connect(vg);vg.connect(dest);vg.connect(ac.destination);fade(ac,vg,sec);n.start(0,n.loopStart);
    note('دا يتسجّل الفيلم، حوالي '+Math.ceil(sec)+' ثانية. خلي الصفحة مفتوحة.');
    timer=setTimeout(function(){if(rec&&rec.state!=='inactive'){rec.stop();ac.close();ac=null}},sec*1000)})}).catch(function(e){rec=null;busyRec(false);if(e!==0&&e!==1&&all)note('ما گدرت أسوي الفيديو. جرّب مرة ثانية.')})};
 function done(parts,type){var mime=(type||'video/webm').split(';')[0],name='gsg-film.'+(mime.indexOf('mp4')>0?'mp4':'webm'),blob=new Blob(parts,{type:mime}),file=null,b=document.createElement('button');
@@ -12131,7 +12139,7 @@ function help(){var key='yf_help_'+ref.id;try{if(localStorage.getItem(key))retur
  t.push(can()?'🎵 اختار أغنية، واضغط «شغّل الفيلم» مرة حتى يتحمّل ومرة حتى يشتغل. وتگدر تنزّله.':'⏰ يوم 31 الساعة 10 بالليل تطلع أزرار الأغنية والتشغيل والتنزيل.');t.push('👆 اضغط على أي مكان فارغ حتى ترجع للشجرة.');
  $('ht').innerHTML=t.join('<br>');$('help').hidden=false;$('ok').onclick=function(){$('help').hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}}
 $('b').onclick=function(){help();all=null;$('o').hidden=false;$('b').hidden=true;live=true;ui();draw();loadMine()};
-$('o').onclick=function(e){if(rec||e.target.closest('button,label,input,a,#th,#help'))return;/* الضغط على أي مكان فارغ يرجّع للشجرة */$('o').hidden=true;$('b').hidden=false;live=false;on=false;$('au').pause();if(ac){ac.close();ac=null}};
+$('o').onclick=function(e){if(rec||e.target.closest('button,label,input,a,#th,#help,#mix'))return;/* الضغط على أي مكان فارغ يرجّع للشجرة */$('o').hidden=true;$('b').hidden=false;live=false;on=false;$('au').pause();if(ac){ac.close();ac=null}};
 };
 </script>
 </body>
