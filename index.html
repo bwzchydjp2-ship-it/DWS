@@ -12002,8 +12002,9 @@ function build(){var fw=Q+SD*2,fh=Q+TP+BT;
  t.direction='ltr';t.textAlign='right';t.font='700 23px "Courier New",monospace';t.fillStyle='#ff9a2e';t.fillText("'26  12  31",Q-16,Q-18)}
 function old(m){var d=dim(m),sd=Math.min(d[0],d[1]),top=-(TP+Q+BT)/2;if(!paper)build();
  x.rotate(-.022);x.drawImage(paper,-paper.width/2,top-PAD);
- /* قص مربع من الوسط، وبالصور الطويلة يميل لفوگ حتى ما تنگص الوجوه */
- x.drawImage(m,(d[0]-sd)/2,(d[1]-sd)*.35,sd,sd,-Q/2,top+TP,Q,Q);x.drawImage(film,-Q/2,top+TP)}
+ /* بدون قص: الصورة كاملة داخل المربع، والفراغ يتعبّى بنفس الصورة غامجة */
+ var k=Math.min(Q/d[0],Q/d[1]),w=d[0]*k,h=d[1]*k;
+ if(m._bg)x.drawImage(m._bg,0,35,90,90,-Q/2,top+TP,Q,Q);x.drawImage(m,-w/2,top+TP+(Q-h)/2,w,h);x.drawImage(film,-Q/2,top+TP)}
 /* ست حركات دخول تتبدل */
 function shot(k,p){var m=list[k],d=dim(m);if(!d[0])return;var q=Math.min(1,p/.22),e=1-Math.pow(1-q,3),r=1-e,z0=.97+.05*p,T=k%12;
  x.save();
@@ -12109,7 +12110,7 @@ function done(parts,type){var mime=(type||'video/webm').split(';')[0],name='gsg-
  b.textContent='💾 احفظ الفيديو';b.onclick=function(){if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(function(){})}else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;sr.appendChild(a);a.click();a.remove()}};
  $('save').appendChild(b);note('الفيديو جاهز.')}
 function help(){var key='yf_help_'+ref.id;try{if(localStorage.getItem(key))return}catch(e){}
- var t=['🎞️ <b>شلون يشتغل الفيلم</b>','📷 اضغط «أضف صور وفيديوهات» وضيف شكد ما تريد.','⬛ كل صورة وفيديو ينعرض مربع، فخلي المهم بالنص.','🎬 الفيديو أقل من 10MB، وينعرض منه 3 ثواني بدون صوت.','✕ تگدر تمسح إضافاتك بس.'];
+ var t=['🎞️ <b>شلون يشتغل الفيلم</b>','📷 اضغط «أضف صور وفيديوهات» وضيف شكد ما تريد.','🖼️ الصور والفيديوهات تنعرض كاملة داخل إطار مربع.','🎬 الفيديو أقل من 10MB، وينعرض منه 3 ثواني بدون صوت.','✕ تگدر تمسح إضافاتك بس.'];
  t.push(can()?'🎵 اختار أغنية، واضغط «شغّل الفيلم» مرة حتى يتحمّل ومرة حتى يشتغل. وتگدر تنزّله.':'⏰ يوم 31 الساعة 10 بالليل تطلع أزرار الأغنية والتشغيل والتنزيل.');t.push('👆 اضغط على أي مكان فارغ حتى ترجع للشجرة.');
  $('ht').innerHTML=t.join('<br>');$('help').hidden=false;$('ok').onclick=function(){$('help').hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}}
 $('b').onclick=function(){help();all=null;$('o').hidden=false;$('b').hidden=true;live=true;ui();draw();loadMine()};
