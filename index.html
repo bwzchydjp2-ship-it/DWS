@@ -12030,11 +12030,12 @@ function flash(a){if(a<=0)return;x.globalAlpha=Math.min(1,a);x.fillStyle='#fff';
 function dur(m){return m.videoWidth!==undefined?3:D}
 function total(){return list.reduce(function(a,m){return a+dur(m)},0)}
 function stopV(){if(cur){cur.pause();cur=null}}
-/* ثلج كثيف يغطي الشاشة بنهاية الفيلم */
-var storm=[];for(var si=0;si<900;si++)storm.push([Math.random(),Math.random(),6+Math.random()*22,.5+Math.random()]);
-function blizzard(q){var n=Math.floor(storm.length*Math.min(1,q*1.2));x.fillStyle='#f4f8ff';x.globalAlpha=.95;x.beginPath();
- for(var i=0;i<n;i++){var f=storm[i],X=f[0]*W+Math.sin(q*9+i)*14,Y=((f[1]+q*f[3]*1.6)%1)*(H+60)-30,r=f[2]*(.5+q);x.moveTo(X+r,Y);x.arc(X,Y,r,0,7)}
- x.fill();x.globalAlpha=Math.max(0,(q-.6)/.4);x.fillRect(0,0,W,H);x.globalAlpha=1}
+/* ثلج النهاية بنفس شكل ثلج الشجرة: ندف ❄️ ونقاط بيضا تنزل بهدوء وتتكاثف لحد ما تغطي الشاشة */
+var storm=[],flk=null;for(var si=0;si<700;si++)storm.push([Math.random(),Math.random(),Math.random(),Math.random()]);
+function blizzard(q){if(!flk){flk=cv(96,96);var p=flk.getContext('2d');p.font='76px serif';p.textAlign='center';p.textBaseline='middle';p.fillText('❄️',48,52)}
+ var n=Math.floor(storm.length*Math.min(1,.08+q));for(var i=0;i<n;i++){var f=storm[i],X=f[0]*W+Math.sin(q*5+i)*18,Y=((f[1]+q*(.35+f[2]*.45))%1)*(H+100)-50;
+  x.globalAlpha=.45+f[3]*.55;if(i%3===0){var z=30+f[2]*66;x.drawImage(flk,X-z/2,Y-z/2,z,z)}else{x.fillStyle='#fff';x.beginPath();x.arc(X,Y,3+f[2]*9,0,7);x.fill()}}
+ x.globalAlpha=1}
 function draw(){
  var t=on?(performance.now()-t0)/1000:0,end=I+total();
  x.setTransform(1,0,0,1,0,0);
@@ -12049,7 +12050,7 @@ function draw(){
   if(nc<=msg.length&&Math.floor(t*3)%2===0)x.fillRect(-fw/2+x.measureText(msg.slice(0,nc)).width+4,-56,4,66);x.restore()}
  x.globalAlpha=.6;x.fillStyle='#fff';snow.forEach(function(f){f[1]=(f[1]+f[2])%H;x.beginPath();x.arc(f[0],f[1],f[2],0,7);x.fill()});
  if(on&&t>=end)flash(1-(t-end)/.4);
- if(on&&t>end+3)blizzard(Math.min(1,(t-end-3)/3.2));
+ if(on&&t>end+3)blizzard((t-end-3)/3.2);
  if(on&&t>end+7){on=false;$('au').pause()}
  if(live)requestAnimationFrame(draw)}
 function isVid(o){return o.img.indexOf('v:')===0}
