@@ -12023,7 +12023,9 @@ function old(m){var d=dim(m),sd=Math.min(d[0],d[1]),top=-(TP+Q+BT)/2;if(!paper)b
  else{var sd=d[0];x.drawImage(m,0,(d[1]-sd)*.35,sd,sd,-Q/2,top+TP,Q,Q)}
  x.drawImage(film,-Q/2,top+TP)}
 /* الصورة ثابتة ويا تقريب خفيف، والانتقال بوميض فلاش */
-function shot(k,p){var m=list[k],d=dim(m);if(!d[0])return;var z=.97+.05*Math.min(1,p);x.save();back(m);x.translate(W/2,H/2);x.scale(z,z);old(m);x.restore()}
+function shot(k,p){var m=list[k],d=dim(m);if(!d[0])return;var z=.97+.05*Math.min(1,p);x.save();back(m);x.translate(W/2,H/2);
+ /* تنرمي من جوّه: تطلع بسرعة وهي تدور، تعبر مكانها شوية وترجع تستقر */
+ var q=Math.max(0,Math.min(1,(p*dur(m)-.12)/.75)),u=q-1,e=1+2.4*u*u*u+1.4*u*u;x.translate((k%2?1:-1)*(1-e)*140,(1-e)*H);x.rotate((k%2?1:-1)*(1-e)*.6);x.scale(z,z);old(m);x.restore()}
 function flash(a){if(a<=0)return;x.globalAlpha=Math.min(1,a);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.globalAlpha=1}
 function dur(m){return m.videoWidth!==undefined?3:D}
 function total(){return list.reduce(function(a,m){return a+dur(m)},0)}
@@ -12038,9 +12040,9 @@ function draw(){
  x.setTransform(1,0,0,1,0,0);
  x.globalAlpha=1;
  if(t<I){x.fillStyle='#0b0f1a';x.fillRect(0,0,W,H);year(on?t:1.5)}
- else if(t<end){var k=0,el=t-I;while(k<list.length-1&&el>=dur(list[k])){el-=dur(list[k]);k++}var p=el/D,m=list[k];
+ else if(t<end){var k=0,el=t-I;while(k<list.length-1&&el>=dur(list[k])){el-=dur(list[k]);k++}var m=list[k],p=el/dur(m);
   if(m.videoWidth!==undefined){if(cur!==m){stopV();cur=m;m.currentTime=0;m.play().catch(function(){})}}else stopV();
-  x.fillStyle='#000';x.fillRect(0,0,W,H);shot(k,p);var left=dur(m)-el;flash(el<.4?Math.pow(1-el/.4,1.5):1-left/.1)}
+  x.fillStyle='#000';x.fillRect(0,0,W,H);shot(k,p);var left=dur(m)-el;flash(el<.18?1:el<.65?Math.pow(1-(el-.18)/.47,1.3):1-left/.18)}
  else{stopV();x.fillStyle='#0b0f1a';x.fillRect(0,0,W,H);/* تنكتب حرف حرف */
   var msg='Happy New Year',nc=Math.max(0,Math.floor((t-end-.3)/.14));x.save();x.direction='ltr';x.textAlign='left';x.font='900 72px '+YF;x.fillStyle='#d9b65a';
   var fw=x.measureText(msg).width,k2=Math.min(1,(W-80)/fw);x.translate(W/2,H/2);x.scale(k2,k2);x.fillText(msg.slice(0,nc),-fw/2,0);
