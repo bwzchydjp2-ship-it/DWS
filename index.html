@@ -9655,7 +9655,7 @@ Object.keys(D).forEach(function(k){var b=document.createElement('button');b.type
   b.onclick=function(){deco=k;[].forEach.call($('orn').children,function(c){c.className=''});b.className='on'};$('orn').appendChild(b)});
 function draw(){
   window.__dwsBoss&&window.__dwsBoss(sr,root);
-  window.__dwsAwards&&window.__dwsAwards(sr,root,uid,balls,OWNER,ADM);
+  
   window.__dwsIntro&&window.__dwsIntro(sr,root);
   window.__dwsRemind&&window.__dwsRemind(sr,root,uid,balls,TA,openBox);
   var ks=Object.keys(balls).sort(function(a,b){return (balls[b].uid===uid)-(balls[a].uid===uid)||a-b});
@@ -9799,7 +9799,7 @@ function read(i){var b=balls[i],t=b.name;
   show(t,'دا تنفتح...');
   root.collection('msgs').doc(String(i)).get().then(function(d){window.__dwsMsg($('db'),root.collection('msgs').doc(String(i)),d,b.uid===uid,uid)},function(){$('db').textContent='ما گدرت أفتحها. جرّب بعد شوية.'});
 }
-function tick(){if(!root)return;window.__dwsAwards&&window.__dwsAwards(sr,root,uid,balls,OWNER,ADM);var s=Math.floor((OPEN-Date.now())/1000);
+function tick(){if(!root)return;var s=Math.floor((OPEN-Date.now())/1000);
   $('vid').hidden=!(s<=0||OWNER);
   if(s>0&&s<=30)setTimeout(tick,OPEN-Date.now()+200);
   if(s>0){$('cd').textContent='تنفتح بعد '+Math.floor(s/86400)+' يوم و'+Math.floor(s/3600)%24+' ساعة و'+Math.floor(s/60)%60+' دقيقة';return}
