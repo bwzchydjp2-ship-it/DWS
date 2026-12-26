@@ -11980,7 +11980,7 @@ var col=ref.collection('film'),host=document.createElement('div'),sr=host.attach
 sr.innerHTML='<style>:host{all:initial}#b{position:absolute;left:0;top:96px;z-index:3;width:54px;height:54px;margin:0;padding:0;border-radius:50%;font-size:26px;border:2px solid #fff3c4;box-shadow:0 0 14px rgba(217,182,90,.8)}#o{position:fixed;inset:0;z-index:99995;background:#0b0f1a;color:#f4ead2;overflow:auto;text-align:center;direction:rtl;font:16px system-ui,sans-serif;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 30px}[hidden]{display:none!important}canvas{width:100%;max-width:320px;border-radius:14px;border:1px solid #6b5a33}button,label{font:700 16px system-ui,sans-serif;background:#d9b65a;color:#1a1408;border:0;border-radius:10px;padding:11px 15px;margin:5px;display:inline-block;position:relative;overflow:hidden}label input{position:absolute;inset:0;width:100%;height:100%;opacity:0}#th div{display:inline-block;position:relative;margin:4px}#th img{width:74px;height:74px;object-fit:cover;border-radius:8px}#th button{position:absolute;top:-6px;left:-6px;padding:2px 8px;margin:0;background:#a3242c;color:#fff}</style>'
 +'<button id="b" aria-label="فيلم السنة" title="فيلم السنة">🎞️</button><div id="o" hidden><canvas id="c" width="720" height="1280"></canvas><div><button id="play"></button><button id="dl">⬇️ نزّل الفيلم</button><label>🎵 اختار أغنية<input id="sf" type="file"></label></div><audio id="au" loop></audio><div id="up"><label>📷 أضف صور وفيديوهات<input id="f" type="file" accept="image/*,video/*" multiple></label></div><div id="mix" hidden><div>تبدي الأغنية من: <b id="at">0:00</b></div><input id="pos" type="range" min="0" max="0" step="1" value="0" style="width:80%;direction:ltr"><br><button id="hear">🎧 اسمع من هنا</button></div><p id="st"></p><div id="help" hidden style="position:fixed;inset:0;z-index:5;background:rgba(5,7,14,.92);display:flex;align-items:center;justify-content:center;padding:20px"><div style="background:#151b2e;border:1px solid #6b5a33;border-radius:16px;padding:18px;max-width:340px;text-align:right;line-height:1.8;max-height:85vh;overflow:auto"><div id="ht"></div><button id="ok" style="display:block;margin:12px auto 0">فهمت</button></div></div><div id="save"></div><div id="th"></div></div>';
 host.id='yfBtn';host.style.cssText='display:block;position:relative;height:0';var tr=after.parentNode.querySelector('#tree');after.parentNode.insertBefore(host,tr||after.nextSibling);
-var $=function(i){return sr.getElementById(i)},c=$('c'),x=c.getContext('2d'),W=720,H=1280,D=1,I=3,list=[],t0=0,on=false,ac,cur=null,live=false,mine={},busy=false;
+var $=function(i){return sr.getElementById(i)},c=$('c'),x=c.getContext('2d'),W=720,H=1280,D=.7,I=3,list=[],t0=0,on=false,ac,cur=null,live=false,mine={},busy=false;
 function note(t){$('st').textContent=t}
 function isOpen(){return GSG&&Date.now()>=1798743600000} /* GSG تنفتح 31/12 الساعة 10 بالليل، والشجرة الثانية بدون موعد */
 function can(){return !GSG||owner||isOpen()}
@@ -12024,9 +12024,9 @@ function old(m){var d=dim(m),wide=d[0]>d[1],h=wide?Math.round(d[1]*Q/d[0]):Q,top
 /* الصورة ثابتة ويا تقريب خفيف، والانتقال بوميض فلاش */
 function shot(k,p){var m=list[k],d=dim(m);if(!d[0])return;var z=.97+.05*Math.min(1,p);x.save();back(m);x.translate(W/2,H/2);
  /* تنرمي من جوّه: تطلع بسرعة وهي تدور، تعبر مكانها شوية وترجع تستقر */
- var q=Math.max(0,Math.min(1,(p*dur(m)-.04)/.42)),u=q-1,e=1+2.4*u*u*u+1.4*u*u;x.translate((k%2?1:-1)*(1-e)*140,(1-e)*H);x.rotate((k%2?1:-1)*(1-e)*.6);x.scale(z,z);old(m);x.restore()}
+ var q=Math.max(0,Math.min(1,(p*dur(m)-.03)/.3)),u=q-1,e=1+2.4*u*u*u+1.4*u*u;x.translate((k%2?1:-1)*(1-e)*140,(1-e)*H);x.rotate((k%2?1:-1)*(1-e)*.6);x.scale(z,z);old(m);x.restore()}
 function flash(a){if(a<=0)return;x.globalAlpha=Math.min(1,a);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.globalAlpha=1}
-function dur(m){return m.videoWidth!==undefined?3:D}
+function dur(m){return m.videoWidth!==undefined?2:D}
 function total(){return list.reduce(function(a,m){return a+dur(m)},0)}
 function stopV(){if(cur){cur.pause();cur=null}}
 /* نهاية الفيلم نفس فيديو الشجرة: عاصفة ندف مضيئة تكبر وبعدين بياض */
@@ -12041,7 +12041,7 @@ function draw(){
  if(t<I){x.fillStyle='#0b0f1a';x.fillRect(0,0,W,H);year(on?t:1.5)}
  else if(t<end){var k=0,el=t-I;while(k<list.length-1&&el>=dur(list[k])){el-=dur(list[k]);k++}var m=list[k],p=el/dur(m);
   if(m.videoWidth!==undefined){if(cur!==m){stopV();cur=m;m.currentTime=0;m.play().catch(function(){})}}else stopV();
-  x.fillStyle='#000';x.fillRect(0,0,W,H);shot(k,p);var left=dur(m)-el;flash(el<.08?1:el<.3?Math.pow(1-(el-.08)/.22,1.3):1-left/.1)}
+  x.fillStyle='#000';x.fillRect(0,0,W,H);shot(k,p);var left=dur(m)-el;flash(el<.06?1:el<.22?Math.pow(1-(el-.06)/.16,1.3):1-left/.08)}
  else{stopV();x.fillStyle='#0b0f1a';x.fillRect(0,0,W,H);/* تنكتب حرف حرف */
   var msg='Happy New Year',nc=Math.max(0,Math.floor((t-end-.3)/.14));x.save();x.direction='ltr';x.textAlign='left';x.font='900 72px '+YF;x.fillStyle='#d9b65a';
   var fw=x.measureText(msg).width,k2=Math.min(1,(W-80)/fw);x.translate(W/2,H/2);x.scale(k2,k2);x.fillText(msg.slice(0,nc),-fw/2,0);
@@ -12135,7 +12135,7 @@ function done(parts,type){var mime=(type||'video/webm').split(';')[0],name='gsg-
  b.textContent='💾 احفظ الفيديو';b.onclick=function(){if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(function(){})}else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;sr.appendChild(a);a.click();a.remove()}};
  $('save').appendChild(b);note('الفيديو جاهز.')}
 function help(){var key='yf_help_'+ref.id;try{if(localStorage.getItem(key))return}catch(e){}
- var t=['🎞️ <b>شلون يشتغل الفيلم</b>','📷 اضغط «أضف صور وفيديوهات» وضيف شكد ما تريد.','🖼️ العريضة تنعرض كاملة، والطولية تنگص مربع، فخلي المهم بالنص.','🎬 الفيديو أقل من 10MB، وينعرض منه 3 ثواني بدون صوت.','✕ تگدر تمسح إضافاتك بس.'];
+ var t=['🎞️ <b>شلون يشتغل الفيلم</b>','📷 اضغط «أضف صور وفيديوهات» وضيف شكد ما تريد.','🖼️ العريضة تنعرض كاملة، والطولية تنگص مربع، فخلي المهم بالنص.','🎬 الفيديو أقل من 10MB، وينعرض منه ثانيتين بدون صوت.','✕ تگدر تمسح إضافاتك بس.'];
  t.push(can()?'🎵 اختار أغنية، واضغط «شغّل الفيلم» مرة حتى يتحمّل ومرة حتى يشتغل. وتگدر تنزّله.':'⏰ يوم 31 الساعة 10 بالليل تطلع أزرار الأغنية والتشغيل والتنزيل.');t.push('👆 اضغط على أي مكان فارغ حتى ترجع للشجرة.');
  $('ht').innerHTML=t.join('<br>');$('help').hidden=false;$('ok').onclick=function(){$('help').hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}}
 $('b').onclick=function(){help();all=null;$('o').hidden=false;$('b').hidden=true;live=true;ui();draw();loadMine()};
