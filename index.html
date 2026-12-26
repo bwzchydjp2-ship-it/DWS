@@ -12076,8 +12076,36 @@ $('f').onclick=function(){this.value=''};
 $('f').onchange=function(){if(busy)return;var fs=[].slice.call(this.files),done=0,bad=0,big=0,base=Date.now();
  if(!fs.length)return;busy=true;
  function put(id,img,t){var doc={uid:uid,img:img,t:t};return col.doc(id).set(doc).then(function(){mine[id]=doc})}
- function video(f,t,label){if(f.size>10*1048576){big++;return Promise.reject()}
-  return new Promise(function(ok,no){var r=new FileReader();r.onerror=no;r.onload=function(){ok(r.result)};r.readAsDataURL(f)}).then(function(d){
+ /* الفيديو ما ينرفع كامل: صاحبه يختار ثانيتين وبس هاي تنرفع */
+var queue=Promise.resolve();
+function trim(f){var p=queue.then(function(){return pick(f)});queue=p.catch(function(){});return p}
+function pick(f){return new Promise(function(ok,no){
+ var box=document.createElement('div');box.id='trim';box.style.cssText='position:fixed;inset:0;z-index:6;background:rgba(5,7,14,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px';
+ box.innerHTML='<div>✂️ اختار الثانيتين اللي تريدها</div><video muted playsinline style="max-width:100%;max-height:52vh;border-radius:10px"></video><input type="range" min="0" max="0" step="0.1" value="0" style="width:85%;direction:ltr"><div class="tx">من الثانية 0.0</div><button class="go">✅ ارفع هاي الثانيتين</button><button class="no">إلغاء</button>';
+ $('o').appendChild(box);
+ var v=box.querySelector('video'),r=box.querySelector('input'),go=box.querySelector('.go'),url=URL.createObjectURL(f),st=0,working=false;
+ function end(err,b){v.pause();v.onerror=v.ontimeupdate=v.onended=null;URL.revokeObjectURL(url);box.remove();err?no(err):ok(b)}
+ v.onloadedmetadata=function(){r.max=Math.max(0,(v.duration||0)-2).toFixed(1);v.play().catch(function(){})};
+ v.ontimeupdate=function(){if(!working&&v.currentTime>st+2)v.currentTime=st};
+ v.onended=function(){if(!working){v.currentTime=st;v.play().catch(function(){})}};
+ v.onerror=function(){note('ما گدرت أفتح هذا الفيديو.');end(1)};
+ r.oninput=function(){st=+r.value;box.querySelector('.tx').textContent='من الثانية '+st.toFixed(1);v.currentTime=st;v.play().catch(function(){})};
+ box.querySelector('.no').onclick=function(){if(!working)end(1)};
+ go.onclick=function(){if(working)return;
+  var k=document.createElement('canvas'),sc=Math.min(1,720/Math.max(v.videoWidth,v.videoHeight));k.width=Math.round(v.videoWidth*sc/2)*2;k.height=Math.round(v.videoHeight*sc/2)*2;
+  if(!window.MediaRecorder||!k.captureStream||!k.width){note('هذا المتصفح ما يگدر يقص الفيديو. جرّب Safari أو Chrome محدّث.');end(1);return}
+  working=true;go.disabled=true;r.disabled=true;go.textContent='دا ينقص...';
+  var g=k.getContext('2d'),type=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp8','video/webm'].filter(function(m){return MediaRecorder.isTypeSupported(m)})[0];
+  v.pause();v.onended=null;
+  function record(){g.drawImage(v,0,0,k.width,k.height);var rc=new MediaRecorder(k.captureStream(30),type?{mimeType:type,videoBitsPerSecond:2500000}:{}),parts=[],on=true;
+   rc.ondataavailable=function(x){if(x.data.size)parts.push(x.data)};
+   rc.onstop=function(){var b=new Blob(parts,{type:(type||'video/webm').split(';')[0]});if(b.size<1000){note('ما انقص الفيديو، جرّب مرة ثانية.');end(1)}else end(null,b)};
+   (function frame(){if(!on)return;g.drawImage(v,0,0,k.width,k.height);requestAnimationFrame(frame)})();
+   v.play().then(function(){rc.start();setTimeout(function(){on=false;rc.stop()},2050)},function(){on=false;note('ما اشتغل الفيديو، جرّب مرة ثانية.');end(1)})}
+  if(Math.abs(v.currentTime-st)<.05)record();else{v.onseeked=function(){v.onseeked=null;record()};v.currentTime=st}};
+ v.src=url;v.load()})}
+function video(f,t,label){return trim(f).then(function(clip){
+  return new Promise(function(ok,no){var r=new FileReader();r.onerror=no;r.onload=function(){ok(r.result)};r.readAsDataURL(clip)})}).then(function(d){
    var L=700000,n=Math.ceil(d.length/L),ids=[];
    var nx=0,dn=0,stop=false;
    function part(){if(stop||nx>=n)return Promise.resolve();var p=nx++,id=uid+'_'+(t*100+p);ids.push(id);return put(id,'v:'+p+'/'+n+':'+d.slice(p*L,(p+1)*L),t).then(function(){dn++;note(label+' ('+Math.round(dn/n*100)+'%)');return part()})}
@@ -12086,7 +12114,7 @@ $('f').onchange=function(){if(busy)return;var fs=[].slice.call(this.files),done=
   var nextFile=0,left=fs.length;
  function worker(){var j=nextFile++;if(j>=fs.length)return;var f=fs[j],t=base+j,label='دا يرتفع '+(j+1)+' من '+fs.length;note(label+'...');
   (f.type.indexOf('video')===0?video(f,t,label):small(f).then(function(d){return put(uid+'_'+t,d,t)})).then(function(){done++},function(){bad++}).then(function(){
-   if(--left){worker();return}busy=false;all=null;loading=null;thumbs();note('انرفع '+done+(bad?'، وما انرفع '+bad:'')+(big?' (الفيديو لازم أقل من 10MB، قصّه وجرّب)':''))})}
+   if(--left){worker();return}busy=false;all=null;loading=null;thumbs();note('انرفع '+done+(bad?'، وما انرفع '+bad:''))})}
  worker();worker();worker()};
 /* يجمع أجزاء الفيديو ويحضّر كل الصور والفيديوهات للعرض */
 function media(a){var g={},items=[];a.forEach(function(o){if(!isVid(o)){items.push({t:o.t,src:o.img});return}var m=o.img.match(/^v:(\d+)\/(\d+):/),k=o.uid+'_'+o.t;g[k]=g[k]||{t:o.t,n:+m[2],p:[]};g[k].p[+m[1]]=o.img.slice(m[0].length)});
@@ -12155,7 +12183,7 @@ function help(){var key='yf_help_'+ref.id;try{if(localStorage.getItem(key))retur
  t.push(can()?'🎵 اختار أغنية، واضغط «شغّل الفيلم» مرة حتى يتحمّل ومرة حتى يشتغل. وتگدر تنزّله.':'⏰ يوم 31 الساعة 10 بالليل تطلع أزرار الأغنية والتشغيل والتنزيل.');
  $('ht').innerHTML=t.join('<br>');$('help').hidden=false;$('ok').onclick=function(){$('help').hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}}
 $('b').onclick=function(){help();all=null;loading=null;if(can())setTimeout(function(){if(!busy&&!rec)load().then(function(){note('الفيلم جاهز، اضغط «شغّل الفيلم».')},function(){})},300);$('o').hidden=false;$('b').hidden=true;live=true;ui();draw();loadMine()};
-$('o').onclick=function(e){if(rec||e.target.closest('button,label,input,a,#th,#help,#mix'))return;/* الضغط على أي مكان فارغ يرجّع للشجرة */$('o').hidden=true;$('b').hidden=false;live=false;on=false;$('au').pause();if(ac){ac.close();ac=null}};
+$('o').onclick=function(e){if(rec||e.target.closest('button,label,input,a,#th,#help,#mix,#trim'))return;/* الضغط على أي مكان فارغ يرجّع للشجرة */$('o').hidden=true;$('b').hidden=false;live=false;on=false;$('au').pause();if(ac){ac.close();ac=null}};
 };
 </script>
 </body>
