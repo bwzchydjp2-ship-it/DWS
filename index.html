@@ -12135,8 +12135,8 @@ function done(parts,type){var mime=(type||'video/webm').split(';')[0],name='gsg-
  b.textContent='💾 احفظ الفيديو';b.onclick=function(){if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(function(){})}else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;sr.appendChild(a);a.click();a.remove()}};
  $('save').appendChild(b);note('الفيديو جاهز.')}
 function help(){var key='yf_help_'+ref.id;try{if(localStorage.getItem(key))return}catch(e){}
- var t=['🎞️ <b>شلون يشتغل الفيلم</b>','📷 اضغط «أضف صور وفيديوهات» وضيف شكد ما تريد.','🖼️ العريضة تنعرض كاملة، والطولية تنگص مربع، فخلي المهم بالنص.','🎬 الفيديو أقل من 10MB، وينعرض منه ثانيتين بدون صوت.','✕ تگدر تمسح إضافاتك بس.'];
- t.push(can()?'🎵 اختار أغنية، واضغط «شغّل الفيلم» مرة حتى يتحمّل ومرة حتى يشتغل. وتگدر تنزّله.':'⏰ يوم 31 الساعة 10 بالليل تطلع أزرار الأغنية والتشغيل والتنزيل.');t.push('👆 اضغط على أي مكان فارغ حتى ترجع للشجرة.');
+ var t=['🎞️ <b>شلون يشتغل الفيلم</b>','📷 اضغط «أضف صور وفيديوهات» وضيف من 3 إلى 4 صور أو فيديوهات.'];
+ t.push(can()?'🎵 اختار أغنية، واضغط «شغّل الفيلم» مرة حتى يتحمّل ومرة حتى يشتغل. وتگدر تنزّله.':'⏰ يوم 31 الساعة 10 بالليل تطلع أزرار الأغنية والتشغيل والتنزيل.');
  $('ht').innerHTML=t.join('<br>');$('help').hidden=false;$('ok').onclick=function(){$('help').hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}}
 $('b').onclick=function(){help();all=null;$('o').hidden=false;$('b').hidden=true;live=true;ui();draw();loadMine()};
 $('o').onclick=function(e){if(rec||e.target.closest('button,label,input,a,#th,#help,#mix'))return;/* الضغط على أي مكان فارغ يرجّع للشجرة */$('o').hidden=true;$('b').hidden=false;live=false;on=false;$('au').pause();if(ac){ac.close();ac=null}};
