@@ -12141,8 +12141,10 @@ function useSong(f){if(song)setFrom(0);song=f;$('au').src=URL.createObjectURL(f)
 function store(fn){try{var r=indexedDB.open('yearFilm',1);r.onupgradeneeded=function(){r.result.createObjectStore('song')};r.onsuccess=function(){try{fn(r.result.transaction('song','readwrite').objectStore('song'))}catch(e){}}}catch(e){}}
 store(function(o){var g=o.get(ref.id);g.onsuccess=function(){if(g.result&&!song)useSong(g.result)}});
 $('sf').onchange=function(){var f=this.files[0];if(!f)return;if(!/^(audio|video)\//.test(f.type)&&!/\.(mp3|m4a|aac|wav|ogg|mp4|mov)$/i.test(f.name)){note('هذا مو ملف صوت. اختار mp3 أو m4a.');this.value='';return}useSong(f);note('انضافت الأغنية.');store(function(o){o.put(f,ref.id)})};
-/* خلط عشوائي بكل تشغيل */
-function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* خلط عشوائي بكل تشغيل، والفيديوهات بس بالوسط والنهاية: أول ثلث من الفيلم صور */
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function mix(a){var ph=shuffle(a.filter(function(m){return m.videoWidth===undefined})),vd=a.filter(function(m){return m.videoWidth!==undefined});
+ var head=ph.splice(0,Math.ceil(a.length/3));return head.concat(shuffle(ph.concat(vd)))}
 function start(silent){stopV();on=true;t0=performance.now();if(silent)return;var a=$('au');if(a.getAttribute('src')){a.currentTime=from;if(pg)fade(pc,pg,I+total()+8);a.play()}}
 var pc=null,pg=null;
 function fade(ctx,g,sec){var n=ctx.currentTime;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(1,n);g.gain.setValueAtTime(1,n+Math.max(0,sec-4));g.gain.linearRampToValueAtTime(0,n+sec)}
