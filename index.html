@@ -9380,7 +9380,7 @@ function panel(){
 window.__dwsMsg=function(box,ref,d,mine,uid){
   var o=d.exists?d.data():{},text=o.text||'';
   box.textContent=text||'ما كتب رسالة.';
-  if(!mine||o.e)return;
+  if(!mine||o.e||Date.now()>=1798686000000)return;
   var t=document.createElement('textarea'),b=document.createElement('button');
   t.rows=3;t.maxLength=600;t.value=text;
   b.textContent=text?'حفظ التعديل (مرة وحدة)':'حفظ الرسالة';
@@ -9676,7 +9676,7 @@ function draw(){
   var n=Object.keys(balls).length;$('count').textContent=n+' من '+N+' علّقوا';
   $('form').hidden=Date.now()>=OPEN||n>=N||Object.keys(balls).some(function(k){return balls[k].uid===uid});
   $('hint').hidden=!n;
-  $('ren').hidden=!Object.keys(balls).some(function(k){return balls[k].uid===uid});
+  $('ren').hidden=Date.now()>=1798686000000||!Object.keys(balls).some(function(k){return balls[k].uid===uid});
 }
 $('tree').onclick=function(e){var g=e.target.closest('[data-i]');if(g){openBox(g.getAttribute('data-i'));return}
   var o=e.target.closest('[data-orn]');if(o){var b=balls[o.getAttribute('data-orn')];read(o.getAttribute('data-orn'))}};
@@ -9789,6 +9789,7 @@ function editTpl(){
 $('dx').onclick=function(){$('dlg').hidden=true};
 /* تعديل الاسم والرسالة: كل وحدة منهن مرة وحدة */
 $('ren').onclick=function(){
+  if(Date.now()>=1798686000000){$('ren').hidden=true;return} /* التعديل يسد يوم 31 الساعة 6 الصبح */
   var k=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];if(k==null)return;
   show('✏️ عدّل اسمك ورسالتك','');
   var d=$('db');d.appendChild(mk('label','','اسمك (يتعدّل مرة وحدة)'));
@@ -10222,7 +10223,7 @@ function draw(){
   var n=Object.keys(balls).length;$('count').textContent=n+' علّقوا';
   $('form').hidden=Date.now()>=OPEN||n>=N||Object.keys(balls).some(function(k){return balls[k].uid===uid});
   $('hint').hidden=!n;
-  $('ren').hidden=!Object.keys(balls).some(function(k){return balls[k].uid===uid});
+  $('ren').hidden=Date.now()>=1798686000000||!Object.keys(balls).some(function(k){return balls[k].uid===uid});
 }
 $('tree').onclick=function(e){var g=e.target.closest('[data-i]');if(g){openBox(g.getAttribute('data-i'));return}
   var o=e.target.closest('[data-orn]');if(o){var b=balls[o.getAttribute('data-orn')];read(o.getAttribute('data-orn'))}};
@@ -10335,6 +10336,7 @@ function editTpl(){
 $('dx').onclick=function(){$('dlg').hidden=true};
 /* تعديل الاسم والرسالة: كل وحدة منهن مرة وحدة */
 $('ren').onclick=function(){
+  if(Date.now()>=1798686000000){$('ren').hidden=true;return} /* التعديل يسد يوم 31 الساعة 6 الصبح */
   var k=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];if(k==null)return;
   show('✏️ عدّل اسمك ورسالتك','');
   var d=$('db');d.appendChild(mk('label','','اسمك (يتعدّل مرة وحدة)'));
@@ -10820,7 +10822,7 @@ function draw(){
   var n=Object.keys(balls).length;$('count').textContent=n+' علّقوا';
   $('form').hidden=Date.now()>=OPEN||n>=N||Object.keys(balls).some(function(k){return balls[k].uid===uid});
   $('hint').hidden=!n;
-  $('ren').hidden=!Object.keys(balls).some(function(k){return balls[k].uid===uid});
+  $('ren').hidden=Date.now()>=1798686000000||!Object.keys(balls).some(function(k){return balls[k].uid===uid});
 }
 $('tree').onclick=function(e){var g=e.target.closest('[data-i]');if(g){openBox(g.getAttribute('data-i'));return}
   var o=e.target.closest('[data-orn]');if(o){var b=balls[o.getAttribute('data-orn')];read(o.getAttribute('data-orn'))}};
@@ -10875,6 +10877,7 @@ function why(e){var c=e&&e.code||'';return c==='permission-denied'?'Firebase ر�
 $('dx').onclick=function(){$('dlg').hidden=true};
 /* تعديل الاسم والرسالة: كل وحدة منهن مرة وحدة */
 $('ren').onclick=function(){
+  if(Date.now()>=1798686000000){$('ren').hidden=true;return} /* التعديل يسد يوم 31 الساعة 6 الصبح */
   var k=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];if(k==null)return;
   show('✏️ عدّل اسمك ورسالتك','');
   var d=$('db');d.appendChild(mk('label','','اسمك (يتعدّل مرة وحدة)'));
@@ -11371,7 +11374,7 @@ function draw(){
   var n=Object.keys(balls).length;$('count').textContent=n+' علّقوا';
   $('form').hidden=Date.now()>=OPEN||n>=N||Object.keys(balls).some(function(k){return balls[k].uid===uid});
   $('hint').hidden=!n||TYPE==='orn';
-  $('ren').hidden=!Object.keys(balls).some(function(k){return balls[k].uid===uid});
+  $('ren').hidden=Date.now()>=1798686000000||!Object.keys(balls).some(function(k){return balls[k].uid===uid});
 }
 $('tree').onclick=function(e){var g=e.target.closest('[data-i]');if(g){openBox(g.getAttribute('data-i'));return}
   var o=e.target.closest('[data-orn]');if(o){var b=balls[o.getAttribute('data-orn')];read(o.getAttribute('data-orn'))}};
@@ -11425,6 +11428,7 @@ function why(e){var c=e&&e.code||'';return c==='permission-denied'?'Firebase ر�
 $('dx').onclick=function(){$('dlg').hidden=true};
 /* تعديل الاسم والرسالة: كل وحدة منهن مرة وحدة */
 $('ren').onclick=function(){
+  if(Date.now()>=1798686000000){$('ren').hidden=true;return} /* التعديل يسد يوم 31 الساعة 6 الصبح */
   var k=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];if(k==null)return;
   show('✏️ عدّل اسمك ورسالتك','');
   var d=$('db');d.appendChild(mk('label','','اسمك (يتعدّل مرة وحدة)'));
