@@ -9380,14 +9380,14 @@ function panel(){
 window.__dwsMsg=function(box,ref,d,mine,uid){
   var o=d.exists?d.data():{},text=o.text||'';
   box.textContent=text||'ما كتب رسالة.';
-  if(!mine||o.e||Date.now()>=1798686000000)return;
+  if(!mine||Date.now()>=1798686000000)return;
   var t=document.createElement('textarea'),b=document.createElement('button');
   t.rows=3;t.maxLength=600;t.value=text;
-  b.textContent=text?'حفظ التعديل (مرة وحدة)':'حفظ الرسالة';
+  b.textContent=text?'حفظ التعديل':'حفظ الرسالة';
   b.onclick=function(){
     var v=t.value.trim();if(!v||v===text)return;b.disabled=true;
-    var n={uid:uid,text:v};if(text)n.e=true;
-    ref.set(n).then(function(){box.textContent=v+'\n\nانحفظت ✓'},function(){b.disabled=false;b.textContent='ما انحفظت، جرّب مرة ثانية'});
+    var n={uid:uid,text:v};
+    ref.set(n).then(function(){text=v;box.firstChild.textContent=v;b.disabled=false;b.textContent='انحفظت ✓ (تگدر تعدّل بعد)'},function(){b.disabled=false;b.textContent='ما انحفظت، جرّب مرة ثانية'});
   };
   box.appendChild(t);box.appendChild(b);
 };
@@ -9792,18 +9792,18 @@ $('ren').onclick=function(){
   if(Date.now()>=1798686000000){$('ren').hidden=true;return} /* التعديل يسد يوم 31 الساعة 6 الصبح */
   var k=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];if(k==null)return;
   show('✏️ عدّل اسمك ورسالتك','');
-  var d=$('db');d.appendChild(mk('label','','اسمك (يتعدّل مرة وحدة)'));
-  if(balls[k].ne)d.appendChild(mk('p','','عدّلت اسمك من قبل.'));else{
+  var d=$('db');d.appendChild(mk('label','','اسمك (يتعدّل لحد صبح يوم 31)'));
+  {
     var f=mk('input'),s=mk('button','','حفظ الاسم'),m=mk('p');f.maxLength=24;f.value=balls[k].name;
     d.appendChild(f);d.appendChild(s);d.appendChild(m);
     s.onclick=function(){var v=f.value.trim();if(!v||v===balls[k].name){m.textContent='اكتب اسم جديد.';return}
       s.disabled=true;m.textContent='دا ينحفظ...';
-      root.collection('balls').doc(String(k)).update({name:v,ne:true}).then(function(){m.textContent='انحفظ اسمك ✓';s.hidden=true},function(e){s.disabled=false;m.textContent=why(e)});
+      root.collection('balls').doc(String(k)).update({name:v,ne:true}).then(function(){balls[k].name=v;s.disabled=false;m.textContent='انحفظ اسمك ✓'},function(e){s.disabled=false;m.textContent=why(e)});
     };
   }
-  d.appendChild(mk('label','','رسالتك على الزينة (تتعدّل مرة وحدة)'));
+  d.appendChild(mk('label','','رسالتك على الزينة (تتعدّل لحد صبح يوم 31)'));
   var box=mk('div','','دا تتحمّل...'),ref=root.collection('msgs').doc(String(k));box.style.whiteSpace='pre-wrap';d.appendChild(box);
-  ref.get().then(function(y){window.__dwsMsg(box,ref,y,true,uid);if(y.exists&&y.data().e)box.appendChild(mk('p','','عدّلت رسالتك من قبل.'))},function(){box.textContent='ما گدرت أفتح رسالتك. جرّب بعد شوية.'});
+  ref.get().then(function(y){window.__dwsMsg(box,ref,y,true,uid)},function(){box.textContent='ما گدرت أفتح رسالتك. جرّب بعد شوية.'});
 };
 function read(i){var b=balls[i],t=b.name;
   if(Date.now()<OPEN&&b.uid!==uid){show(t,'الرسالة مقفولة لحد يوم الفتح 🔒\nوإذا تريد تكتبله، اضغط على صندوقه جوّه الشجرة 🎁');return}
@@ -10339,18 +10339,18 @@ $('ren').onclick=function(){
   if(Date.now()>=1798686000000){$('ren').hidden=true;return} /* التعديل يسد يوم 31 الساعة 6 الصبح */
   var k=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];if(k==null)return;
   show('✏️ عدّل اسمك ورسالتك','');
-  var d=$('db');d.appendChild(mk('label','','اسمك (يتعدّل مرة وحدة)'));
-  if(balls[k].ne)d.appendChild(mk('p','','عدّلت اسمك من قبل.'));else{
+  var d=$('db');d.appendChild(mk('label','','اسمك (يتعدّل لحد صبح يوم 31)'));
+  {
     var f=mk('input'),s=mk('button','','حفظ الاسم'),m=mk('p');f.maxLength=24;f.value=balls[k].name;
     d.appendChild(f);d.appendChild(s);d.appendChild(m);
     s.onclick=function(){var v=f.value.trim();if(!v||v===balls[k].name){m.textContent='اكتب اسم جديد.';return}
       s.disabled=true;m.textContent='دا ينحفظ...';
-      root.collection('balls').doc(String(k)).update({name:v,ne:true}).then(function(){m.textContent='انحفظ اسمك ✓';s.hidden=true},function(e){s.disabled=false;m.textContent=why(e)});
+      root.collection('balls').doc(String(k)).update({name:v,ne:true}).then(function(){balls[k].name=v;s.disabled=false;m.textContent='انحفظ اسمك ✓'},function(e){s.disabled=false;m.textContent=why(e)});
     };
   }
-  d.appendChild(mk('label','','رسالتك على الزينة (تتعدّل مرة وحدة)'));
+  d.appendChild(mk('label','','رسالتك على الزينة (تتعدّل لحد صبح يوم 31)'));
   var box=mk('div','','دا تتحمّل...'),ref=root.collection('msgs').doc(String(k));box.style.whiteSpace='pre-wrap';d.appendChild(box);
-  ref.get().then(function(y){window.__dwsMsg(box,ref,y,true,uid);if(y.exists&&y.data().e)box.appendChild(mk('p','','عدّلت رسالتك من قبل.'))},function(){box.textContent='ما گدرت أفتح رسالتك. جرّب بعد شوية.'});
+  ref.get().then(function(y){window.__dwsMsg(box,ref,y,true,uid)},function(){box.textContent='ما گدرت أفتح رسالتك. جرّب بعد شوية.'});
 };
 function read(i){var b=balls[i],t=b.name;
   if(Date.now()<OPEN&&b.uid!==uid){show(t,'الرسالة مقفولة لحد يوم الفتح 🔒\nوإذا تريد تكتبله، اضغط على صندوقه جوّه الشجرة 🎁');return}
@@ -10880,18 +10880,18 @@ $('ren').onclick=function(){
   if(Date.now()>=1798686000000){$('ren').hidden=true;return} /* التعديل يسد يوم 31 الساعة 6 الصبح */
   var k=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];if(k==null)return;
   show('✏️ عدّل اسمك ورسالتك','');
-  var d=$('db');d.appendChild(mk('label','','اسمك (يتعدّل مرة وحدة)'));
-  if(balls[k].ne)d.appendChild(mk('p','','عدّلت اسمك من قبل.'));else{
+  var d=$('db');d.appendChild(mk('label','','اسمك (يتعدّل لحد صبح يوم 31)'));
+  {
     var f=mk('input'),s=mk('button','','حفظ الاسم'),m=mk('p');f.maxLength=24;f.value=balls[k].name;
     d.appendChild(f);d.appendChild(s);d.appendChild(m);
     s.onclick=function(){var v=f.value.trim();if(!v||v===balls[k].name){m.textContent='اكتب اسم جديد.';return}
       s.disabled=true;m.textContent='دا ينحفظ...';
-      root.collection('balls').doc(String(k)).update({name:v,ne:true}).then(function(){m.textContent='انحفظ اسمك ✓';s.hidden=true},function(e){s.disabled=false;m.textContent=why(e)});
+      root.collection('balls').doc(String(k)).update({name:v,ne:true}).then(function(){balls[k].name=v;s.disabled=false;m.textContent='انحفظ اسمك ✓'},function(e){s.disabled=false;m.textContent=why(e)});
     };
   }
-  d.appendChild(mk('label','','رسالتك على الزينة (تتعدّل مرة وحدة)'));
+  d.appendChild(mk('label','','رسالتك على الزينة (تتعدّل لحد صبح يوم 31)'));
   var box=mk('div','','دا تتحمّل...'),ref=root.collection('msgs').doc(String(k));box.style.whiteSpace='pre-wrap';d.appendChild(box);
-  ref.get().then(function(y){window.__dwsMsg(box,ref,y,true,uid);if(y.exists&&y.data().e)box.appendChild(mk('p','','عدّلت رسالتك من قبل.'))},function(){box.textContent='ما گدرت أفتح رسالتك. جرّب بعد شوية.'});
+  ref.get().then(function(y){window.__dwsMsg(box,ref,y,true,uid)},function(){box.textContent='ما گدرت أفتح رسالتك. جرّب بعد شوية.'});
 };
 function read(i){var b=balls[i],t=b.name;
   if(Date.now()<OPEN&&b.uid!==uid){show(t,'الرسالة مقفولة لحد يوم الفتح 🔒\nوإذا تريد تكتبله، اضغط على صندوقه جوّه الشجرة 🎁');return}
@@ -11431,18 +11431,18 @@ $('ren').onclick=function(){
   if(Date.now()>=1798686000000){$('ren').hidden=true;return} /* التعديل يسد يوم 31 الساعة 6 الصبح */
   var k=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];if(k==null)return;
   show('✏️ عدّل اسمك ورسالتك','');
-  var d=$('db');d.appendChild(mk('label','','اسمك (يتعدّل مرة وحدة)'));
-  if(balls[k].ne)d.appendChild(mk('p','','عدّلت اسمك من قبل.'));else{
+  var d=$('db');d.appendChild(mk('label','','اسمك (يتعدّل لحد صبح يوم 31)'));
+  {
     var f=mk('input'),s=mk('button','','حفظ الاسم'),m=mk('p');f.maxLength=24;f.value=balls[k].name;
     d.appendChild(f);d.appendChild(s);d.appendChild(m);
     s.onclick=function(){var v=f.value.trim();if(!v||v===balls[k].name){m.textContent='اكتب اسم جديد.';return}
       s.disabled=true;m.textContent='دا ينحفظ...';
-      root.collection('balls').doc(String(k)).update({name:v,ne:true}).then(function(){m.textContent='انحفظ اسمك ✓';s.hidden=true},function(e){s.disabled=false;m.textContent=why(e)});
+      root.collection('balls').doc(String(k)).update({name:v,ne:true}).then(function(){balls[k].name=v;s.disabled=false;m.textContent='انحفظ اسمك ✓'},function(e){s.disabled=false;m.textContent=why(e)});
     };
   }
-  d.appendChild(mk('label','','رسالتك على الزينة (تتعدّل مرة وحدة)'));
+  d.appendChild(mk('label','','رسالتك على الزينة (تتعدّل لحد صبح يوم 31)'));
   var box=mk('div','','دا تتحمّل...'),ref=root.collection('msgs').doc(String(k));box.style.whiteSpace='pre-wrap';d.appendChild(box);
-  ref.get().then(function(y){window.__dwsMsg(box,ref,y,true,uid);if(y.exists&&y.data().e)box.appendChild(mk('p','','عدّلت رسالتك من قبل.'))},function(){box.textContent='ما گدرت أفتح رسالتك. جرّب بعد شوية.'});
+  ref.get().then(function(y){window.__dwsMsg(box,ref,y,true,uid)},function(){box.textContent='ما گدرت أفتح رسالتك. جرّب بعد شوية.'});
 };
 var PAPERS=['#fbf3e2','#fde4e4','#e4f4e8','#e3eefc','#f3e6fb'],EMO=['🎄','🎁','❄️','⭐','🦌','🕯️','💌','❤️'];
 var DEF={title:'رسالة إلك',q:['أكثر شي أحبه بيك','ذكرى ما أنساها وياك','أمنيتي إلك بالسنة الجديدة'],color:PAPERS[0],emoji:'🎄',anon:true},tpl=DEF;
