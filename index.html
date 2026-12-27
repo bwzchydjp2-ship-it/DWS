@@ -18,13 +18,13 @@
 <meta property="og:site_name" content="DWS">
 <meta property="og:title" content="Dead Writers Society">
 <meta name="twitter:title" content="Dead Writers Society">
-<meta name="description" content="افتح الظرف لتقرأها.">
+<meta name="description" content="">
 <meta property="og:type" content="website">
-<meta property="og:description" content="افتح الظرف لتقرأها.">
+<meta property="og:description" content="">
 <meta property="og:image" content="https://bwzchydjp2-ship-it.github.io/DWS/preview.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:description" content="افتح الظرف لتقرأها.">
+<meta name="twitter:description" content="">
 <meta name="twitter:image" content="https://bwzchydjp2-ship-it.github.io/DWS/preview.png">
 <meta name="theme-color" content="#0b0607">
 <style>@media print{html,body{background:#fff!important}body>*:not(#readOv){display:none!important}
@@ -9851,9 +9851,25 @@ $('hang').onclick=function(){
 /* ---------- فيديو الشجرة 15 ثانية (HD + زينة) ---------- */
 var recording=false,TITLE=sr.querySelector('h1').textContent;
 function treeImage(){
-  var svg=$('tree').cloneNode(true),vb=svg.getAttribute('viewBox').split(' '),H=+vb[3];
+  var svg=$('tree').cloneNode(true),H;
+  /* الفيديو: بدون أسماء، والهدايا مرتبة ومتكدسة بشكل هرم تحت الشجرة */
+  [].forEach.call(svg.querySelectorAll('[data-i]'),function(g){g.parentNode.removeChild(g)});
+  var gp=svg.querySelector('path[fill="#dbe9f8"]'),gimg=svg.querySelector('image[width="400"][height="540"]'),
+    ks=Object.keys(balls).sort(function(a,b){return a-b}),W=[],left=ks.length,c;
+  while(left>55){W.push(10);left-=10}
+  c=1;while(c*(c+1)/2<left)c++;
+  for(;left>0&&c>0;c--){var tk=Math.min(c,left);W.push(tk);left-=tk}
+  W.reverse();
+  var G='',idx=0,YB=516,SP=24;
+  W.forEach(function(cnt,r){for(var j=0;j<cnt;j++){var i=ks[idx++],b=balls[i],px=200+(j-(cnt-1)/2)*34,py=YB+r*SP-15;
+    G+='<g class="vg" transform="translate('+px+' '+py+')"><g transform="scale(1.25)">'+box(codeOf(b,i))+'</g></g>'}});
+  H=Math.max(560,Math.round(YB+Math.max(W.length-1,0)*SP+48));
+  if(gp)gp.parentNode.removeChild(gp);
+  if(gimg)gimg.insertAdjacentHTML('beforebegin','<path d="M0 498Q100 470 200 486T400 480V'+H+'H0Z" fill="#dbe9f8"/>');
+  svg.insertAdjacentHTML('beforeend',G);
+  [].forEach.call(svg.querySelectorAll('text'),function(t){t.parentNode.removeChild(t)});
+  svg.setAttribute('viewBox','0 0 400 '+H);
   svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width',1600);svg.setAttribute('height',H*4);
-  [].forEach.call(svg.querySelectorAll('[data-i]'),function(g){var b=balls[g.getAttribute('data-i')],t=g.querySelector('text');if(b&&t&&b.uid===uid)t.textContent=Array.from(String(b.name).replace(/[^\p{L}\p{M}\p{N}\p{P}\p{S} \u200d]|[\u034f\u115f\u1160\u17b4\u17b5\u2800\u3164\uffa0]/gu,' ').replace(/ +/g,' ').trim()).slice(0,7).join('').trim()});
   var add=window.__dwsLayers(svg);
   return new Promise(function(ok,no){var im=new Image();im.onload=function(){setTimeout(function(){add(im).then(ok)},400)};im.onerror=no;
     im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg))});
@@ -12007,7 +12023,7 @@ var GSG=ref.id==='122df1783062a8a2d9968137307002951cb46030678961e9b78cd6e36d93e5
 if((ref.id!==TREE&&!GSG)||!after||after.parentNode.querySelector('#yfBtn'))return;
 var col=ref.collection('film'),host=document.createElement('div'),sr=host.attachShadow({mode:'open'});
 sr.innerHTML='<style>:host{all:initial}#b{position:absolute;left:0;top:96px;z-index:3;width:54px;height:54px;margin:0;padding:0;border-radius:50%;font-size:26px;border:2px solid #fff3c4;box-shadow:0 0 14px rgba(217,182,90,.8)}#o{position:fixed;inset:0;z-index:99995;background:#0b0f1a;color:#f4ead2;overflow:auto;text-align:center;direction:rtl;font:16px system-ui,sans-serif;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 30px}[hidden]{display:none!important}canvas{width:100%;max-width:320px;border-radius:14px;border:1px solid #6b5a33}button,label{font:700 16px system-ui,sans-serif;background:#d9b65a;color:#1a1408;border:0;border-radius:10px;padding:11px 15px;margin:5px;display:inline-block;position:relative;overflow:hidden}label input{position:absolute;inset:0;width:100%;height:100%;opacity:0}#th div{display:inline-block;position:relative;margin:4px}#th img{width:74px;height:74px;object-fit:cover;border-radius:8px}#th button{position:absolute;top:-6px;left:-6px;padding:2px 8px;margin:0;background:#a3242c;color:#fff}</style>'
-+'<button id="b" aria-label="فيلم السنة" title="فيلم السنة">🎞️</button><div id="o" hidden><canvas id="c" width="720" height="1280"></canvas><div><button id="play"></button><button id="dl">⬇️ نزّل الفيلم</button><label>🎵 اختار أغنية<input id="sf" type="file"></label></div><audio id="au" loop></audio><div id="up"><label>📷 أضف صور وفيديوهات<input id="f" type="file" accept="image/*,video/*" multiple></label></div><div id="mix" hidden><div>تبدي الأغنية من: <b id="at">0:00</b></div><input id="pos" type="range" min="0" max="0" step="1" value="0" style="width:80%;direction:ltr"><br><button id="hear">🎧 اسمع من هنا</button></div><p id="st"></p><div id="help" hidden style="position:fixed;inset:0;z-index:5;background:rgba(5,7,14,.92);display:flex;align-items:center;justify-content:center;padding:20px"><div style="background:#151b2e;border:1px solid #6b5a33;border-radius:16px;padding:18px;max-width:340px;text-align:right;line-height:1.8;max-height:85vh;overflow:auto"><div id="ht"></div><button id="ok" style="display:block;margin:12px auto 0">فهمت</button></div></div><div id="save"></div><div id="th"></div></div>';
++'<button id="b" aria-label="فيلم السنة" title="فيلم السنة">🎞️</button><div id="o" hidden><canvas id="c" width="720" height="1280"></canvas><div><button id="play"></button><button id="dl">⬇️ نزّل الفيلم</button><label>🎵 اختار أغنية<input id="sf" type="file"></label></div><audio id="au" loop></audio><div id="up"><label>📷 أضف صور وفيديوهات<input id="f" type="file" accept="image/*,video/*" multiple></label></div><div id="mix" hidden><div>تبدي الأغنية من: <b id="at">0:00</b></div><input id="pos" type="range" min="0" max="0" step="1" value="0" style="width:80%;direction:ltr"><br><button id="hear">🎧 اسمع من هنا</button></div><p id="st"></p><div id="help" hidden style="position:fixed;inset:0;z-index:5;background:rgba(5,7,14,.92);display:flex;align-items:center;justify-content:center;padding:20px"><div style="background:#151b2e;border:1px solid #6b5a33;border-radius:16px;padding:18px;max-width:340px;text-align:right;line-height:1.8;max-height:85vh;overflow:auto"><div id="ht"></div><button id="ok" style="display:block;margin:12px auto 0">فهمت</button></div></div><div id="save"></div><p id="cnt"></p><button id="ab" hidden>🛡️ إدارة الفيلم</button><div id="adm"></div><div id="th"></div></div>';
 host.id='yfBtn';host.style.cssText='display:block;position:relative;height:0';var tr=after.parentNode.querySelector('#tree');after.parentNode.insertBefore(host,tr||after.nextSibling);
 var $=function(i){return sr.getElementById(i)},c=$('c'),x=c.getContext('2d'),W=720,H=1280,D=.7,I=6,list=[],t0=0,on=false,ac,cur=null,live=false,mine={},busy=false;
 function note(t){$('st').textContent=t}
@@ -12086,13 +12102,30 @@ function draw(){
  if(on&&t>end+8){on=false;$('au').pause()}
  if(live)requestAnimationFrame(draw)}
 function isVid(o){return o.img.indexOf('v:')===0}
-function thumbs(){$('th').innerHTML='';var seen={};Object.keys(mine).sort().forEach(function(id){var o=mine[id],v=isVid(o);if(v&&seen[o.t])return;seen[o.t]=1;
+function thumbs(){publish();$('th').innerHTML='';var seen={};Object.keys(mine).sort().forEach(function(id){var o=mine[id],v=isVid(o);if(v&&seen[o.t])return;seen[o.t]=1;
  var d=document.createElement('div'),b=document.createElement('button'),i;if(v){i=document.createElement('span');i.textContent='🎬';i.style.cssText='display:inline-block;width:74px;height:74px;line-height:74px;font-size:34px;background:#1d2338;border-radius:8px'}else{i=new Image();i.src=o.img}d.appendChild(i);
  if(true){b.textContent='✕';b.onclick=function(){if(!confirm(v?'أمسح هذا الفيديو؟':'أمسح هاي الصورة؟'))return;var ids=v?Object.keys(mine).filter(function(k){return mine[k].t===o.t&&isVid(mine[k])}):[id];
   Promise.all(ids.map(function(k){return col.doc(k).delete().then(function(){delete mine[k]})})).then(function(){all=loading=null;thumbs()},function(){all=loading=null;thumbs();note('ما انمسح، جرّب مرة ثانية.')})};d.appendChild(b)}$('th').appendChild(d)})}
 function count(){var s={};Object.keys(mine).forEach(function(k){s[isVid(mine[k])?'v'+mine[k].t:k]=1});return Object.keys(s).length}
 var openTimer=0;
-function ui(){clearTimeout(openTimer);if(GSG&&!isOpen())openTimer=setTimeout(function(){ui();note('انفتح الفيلم. اختاروا أغنية واضغطوا شغّل.')},1798743600000-Date.now()+200);$('play').textContent='▶️ شغّل الفيلم';var k=can();['play','dl'].forEach(function(n){$(n).hidden=!k});$('sf').parentNode.hidden=!k;$('mix').hidden=!k||!$('au').getAttribute('src');if(!k)$('o').setAttribute('data-wait','1')}
+/* العدّاد: كل شخص يسجّل عدد إضافاته بس، بدون ما تنكشف صوره */
+var counts=ref.collection('filmCount');
+function tally(){return counts.get().then(function(q){var p=0,v=0;q.forEach(function(d){var o=d.data();p+=o.p||0;v+=o.v||0});$('cnt').textContent='🎞️ بالفيلم هسه: '+p+' صورة و'+v+' فيديو'},function(){$('cnt').textContent=''})}
+function publish(){var p=0,v={};Object.keys(mine).forEach(function(k){if(isVid(mine[k]))v[mine[k].t]=1;else p++});counts.doc(uid).set({p:p,v:Object.keys(v).length}).then(tally,tally)}
+/* إدارة الفيلم: تظهر لصاحب الشجرة بس */
+function manage(){var box=$('adm');box.textContent='دا يتحمّل...';
+ var first=GSG?ref.collection('admins').doc(uid).set({s:adm}).catch(function(){}):Promise.resolve();
+ first.then(function(){return col.get()}).then(function(q){var g={};q.forEach(function(d){var o=d.data(),k=isVid(o)?o.uid+'_v'+o.t:d.id;(g[k]=g[k]||{o:o,ids:[]}).ids.push(d.id)});
+  box.textContent=Object.keys(g).length?'':'ماكو إضافات.';
+  Object.keys(g).forEach(function(k){var it=g[k],v=isVid(it.o),d=document.createElement('div'),b=document.createElement('button'),i;d.style.cssText='display:inline-block;margin:4px';
+   if(v){i=document.createElement('span');i.textContent='🎬';i.style.cssText='display:inline-block;width:74px;height:74px;line-height:74px;font-size:34px;background:#1d2338;border-radius:8px'}else{i=new Image();i.src=it.o.img;i.style.cssText='width:74px;height:74px;object-fit:cover;border-radius:8px'}
+   b.textContent='✕ امسح';b.style.cssText='display:block;margin:2px auto;font-size:13px;padding:4px 8px';
+   b.onclick=function(){if(!confirm('أمسح هذا من الفيلم نهائياً؟'))return;b.disabled=true;var u=it.o.uid;
+    Promise.all(it.ids.map(function(id){return col.doc(id).delete()})).then(function(){it.ids.forEach(function(id){delete mine[id]});delete g[k];d.remove();all=loading=null;thumbs();
+     /* نصلّح عداد صاحب الإضافة */
+     var p=0,vs={};Object.keys(g).forEach(function(j){var o=g[j].o;if(o.uid!==u)return;if(isVid(o))vs[o.t]=1;else p++});return counts.doc(u).set({p:p,v:Object.keys(vs).length}).then(tally,tally)},function(){b.disabled=false;note('ما انمسح. تأكد من قواعد Firebase.')})};
+   d.appendChild(i);d.appendChild(b);box.appendChild(d)})},function(){box.textContent='ما تحمّلت. تأكد من قواعد Firebase.'})}
+function ui(){$('ab').hidden=!owner;$('ab').onclick=function(){if($('adm').textContent||$('adm').children.length)$('adm').textContent='';else manage()};tally();clearTimeout(openTimer);if(GSG&&!isOpen())openTimer=setTimeout(function(){ui();note('انفتح الفيلم. اختاروا أغنية واضغطوا شغّل.')},1798743600000-Date.now()+200);$('play').textContent='▶️ شغّل الفيلم';var k=can();['play','dl'].forEach(function(n){$(n).hidden=!k});$('sf').parentNode.hidden=!k;$('mix').hidden=!k||!$('au').getAttribute('src');if(!k)$('o').setAttribute('data-wait','1')}
 function loadMine(){return col.where('uid','==',uid).get().then(function(q){mine={};q.forEach(function(d){mine[d.id]=d.data()});thumbs();note('إضافاتك بالفيلم: '+count()+(can()?'':'. يوم 31 الساعة 10 بالليل تختارون أغنية ويطلعلكم الفيلم.'))},function(){note('ما گدرت أجيب صورك. تأكد من النت (أو من قواعد Firebase).')})}
 function small(f){return new Promise(function(ok,no){var r=new FileReader();r.onerror=no;r.onload=function(){var im=new Image();im.onerror=no;im.onload=function(){var k=document.createElement('canvas'),g=k.getContext('2d'),side=900,q=.78,d;
  do{var s=Math.min(1,side/Math.max(im.width,im.height));k.width=Math.round(im.width*s);k.height=Math.round(im.height*s);g.drawImage(im,0,0,k.width,k.height);d=k.toDataURL('image/jpeg',q);side*=.82;q-=.06}while(d.length>350000&&q>.4);ok(d)};im.src=r.result};r.readAsDataURL(f)})}
@@ -12209,7 +12242,7 @@ function help(){var key='yf_help_'+ref.id;try{if(localStorage.getItem(key))retur
  t.push(can()?'🎵 اختار أغنية، واضغط «شغّل الفيلم» مرة حتى يتحمّل ومرة حتى يشتغل. وتگدر تنزّله.':'⏰ يوم 31 الساعة 10 بالليل تطلع أزرار الأغنية والتشغيل والتنزيل.');
  $('ht').innerHTML=t.join('<br>');$('help').hidden=false;$('ok').onclick=function(){$('help').hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}}
 $('b').onclick=function(){help();all=null;loading=null;if(can())setTimeout(function(){if(!busy&&!rec)load().then(function(){note('الفيلم جاهز، اضغط «شغّل الفيلم».')},function(){})},300);$('o').hidden=false;$('b').hidden=true;live=true;ui();draw();loadMine()};
-$('o').onclick=function(e){if(rec||e.target.closest('button,label,input,a,#th,#help,#mix,#trim'))return;/* الضغط على أي مكان فارغ يرجّع للشجرة */$('o').hidden=true;$('b').hidden=false;live=false;on=false;$('au').pause();if(ac){ac.close();ac=null}};
+$('o').onclick=function(e){if(rec||e.target.closest('button,label,input,a,#th,#help,#mix,#trim,#adm'))return;/* الضغط على أي مكان فارغ يرجّع للشجرة */$('o').hidden=true;$('b').hidden=false;live=false;on=false;$('au').pause();if(ac){ac.close();ac=null}};
 };
 </script>
 </body>
