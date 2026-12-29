@@ -12217,9 +12217,9 @@ function manage(){var box=$('adm');box.textContent='دا يتحمّل...';
    d.appendChild(i);d.appendChild(b);box.appendChild(d)})},function(){box.textContent='ما تحمّلت. تأكد من قواعد Firebase.'})}
 /* تحويل الفيديوهات القديمة (المحفوظة كمقطع) إلى لقطات، لصاحب الشجرة */
 function isOld(it){if(!isVid(it.o))return false;return !it.parts.some(function(o){return /^v:0\/\d+:F\|/.test(o.img)})}
-function fixOld(g,btn){var keys=Object.keys(g).filter(function(k){return isOld(g[k])}),n=0,ok=0,still=0,fail=0,hold=document.createElement('div');
+function fixOld(g,btn){var keys=Object.keys(g).filter(function(k){return isOld(g[k])}),n=0,ok=0,still=0,fail=0,denied=0,hold=document.createElement('div');
  hold.style.cssText='position:absolute;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:.01';$('o').appendChild(hold);btn.disabled=true;
- function next(){if(n>=keys.length){hold.remove();all=loading=null;note('انصلح '+ok+(still?'، و'+still+' ثابت من الأصل (لازم يترفع من جديد)':'')+(fail?'، و'+fail+' ما انفتح على هذا الجهاز':''));manage();return}
+ function next(){if(n>=keys.length){hold.remove();all=loading=null;var msg='انصلح '+ok+' من '+keys.length+(still?'، و'+still+' ثابت من الأصل (لازم يترفع من جديد)':'')+(fail?'، و'+fail+' ما انفتح على هذا الجهاز':'')+(denied?'، و'+denied+' رفضته قواعد Firebase (انشر القواعد الجديدة)':'');note(msg);alert(msg);manage();return}
   var it=g[keys[n++]];btn.textContent='دا يتصلّح '+n+' من '+keys.length+'...';
   var p=[],first;it.parts.forEach(function(o,i){var m=o.img.match(/^v:(\d+)\/(\d+):/);p[+m[1]]=o.img.slice(m[0].length);if(+m[1]===0)first=it.ids[i]});
   if(!first){fail++;next();return}
@@ -12227,7 +12227,7 @@ function fixOld(g,btn){var keys=Object.keys(g).filter(function(k){return isOld(g
    var q=.68,urls,d;do{urls=v._frames.map(function(k){return k.toDataURL('image/jpeg',q)});d='F|'+urls.join('|');q-=.12}while(d.length>690000&&q>.2);
    if(new Set(urls).size<2){still++;return}
    if(d.length>690000){fail++;return}
-   return col.doc(first).set({uid:it.o.uid,img:'v:0/1:'+d,t:it.o.t}).then(function(){return Promise.all(it.ids.filter(function(id){return id!==first}).map(function(id){return col.doc(id).delete()}))}).then(function(){ok++})}).then(next,function(){fail++;next()})}
+   return col.doc(first).set({uid:it.o.uid,img:'v:0/1:'+d,t:it.o.t}).then(function(){return Promise.all(it.ids.filter(function(id){return id!==first}).map(function(id){return col.doc(id).delete()}))}).then(function(){ok++})}).then(next,function(x){if(x&&x.code==='permission-denied')denied++;else fail++;next()})}
  next()}
 function ui(){themes();$('ab').hidden=!owner;$('ab').onclick=function(){if($('adm').textContent||$('adm').children.length)$('adm').textContent='';else manage()};tally();clearTimeout(openTimer);if(GSG&&!isOpen())openTimer=setTimeout(function(){ui();note('انفتح الفيلم. اختاروا أغنية واضغطوا شغّل.')},1798743600000-Date.now()+200);$('play').textContent='▶️ شغّل الفيلم';var k=can();['play','dl'].forEach(function(n){$(n).hidden=!k});$('sf').parentNode.hidden=!k;$('mix').hidden=!k||!$('au').getAttribute('src');if(!k)$('o').setAttribute('data-wait','1')}
 function loadMine(){return col.where('uid','==',uid).get().then(function(q){mine={};q.forEach(function(d){mine[d.id]=d.data()});thumbs();note('إضافاتك بالفيلم: '+count()+(can()?'':'. يوم 31 الساعة 10 بالليل تختارون أغنية ويطلعلكم الفيلم.'))},function(){note('ما گدرت أجيب صورك. تأكد من النت (أو من قواعد Firebase).')})}
