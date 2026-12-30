@@ -9150,8 +9150,8 @@ window.__dwsLayers=function(svg){
   function far(a){return Math.hypot(a.x-200,a.y-300)}
   var orn=items.filter(function(a){return !a.box}).sort(function(a,b){return far(a)-far(b)});
   var box=items.filter(function(a){return a.box}).sort(function(a,b){return b.y-a.y||a.x-b.x});
-  orn.forEach(function(a,i){a.at=1.2+7*i/orn.length});
-  box.forEach(function(a,i){a.at=8.5+4*i/box.length});
+  orn.forEach(function(a,i){a.at=0.8+4.6*i/orn.length});
+  box.forEach(function(a,i){a.at=5.8+4*i/box.length});
   return function(im){
     return Promise.all(items.map(function(a){return new Promise(function(ok){
       var s=new Image();s.onload=function(){a.im=s;ok()};s.onerror=function(){ok()};
@@ -9601,7 +9601,7 @@ function base(){if(BASE)return BASE;
   +`<circle cx="200" cy="44" r="60" fill="url(#glow)" opacity=".3" class="li"/>`;
 }
 /* 60 مكان داخل الشجرة */
-var P=[],rows=[[118,1],[150,2],[182,3],[214,4],[246,5],[278,6],[310,7],[342,7],[374,8],[406,8],[438,9]],half=[0,20,40,52,70,92,108,122,136,152,166];
+var P=[],rows=[[118,1],[150,2],[182,3],[214,4],[246,5],[278,6],[310,7],[342,7],[374,8],[406,8],[438,9]],half=[0,17,33,43,58,76,89,101,112,125,136];
 rows.forEach(function(q,r){var n=q[1],h=half[r];for(var i=0;i<n;i++)P.push([n===1?200:200-h+2*h*i/(n-1),q[0]+(i%2)*7-(n===1?0:0)])});
 /* ---------- المنطق ---------- */
 var db,uid,root,balls={},busy=false,des=[0,0,0,0],deco='r',started=false,snowing=false;
@@ -9828,13 +9828,13 @@ function treeImage(){
   /* الفيديو: بدون أسماء، والهدايا مرتبة ومتكدسة بشكل هرم تحت الشجرة */
   [].forEach.call(svg.querySelectorAll('[data-i]'),function(g){g.parentNode.removeChild(g)});
   var gp=svg.querySelector('path[fill="#dbe9f8"]'),gimg=svg.querySelector('image[width="400"][height="540"]'),
-    ks=Object.keys(balls).sort(function(a,b){return a-b}),W=[],left=ks.length,B=11;
-  /* الهدايا تنرصف على طول الأرض من جوّه، وكل صف فوگه أقصر بواحد حتى يصير هرم لمن يكفّن */
+    ks=Object.keys(balls).sort(function(a,b){return a-b}),W=[],left=ks.length,B=1;
+  /* هرم حقيقي: كل صف أقصر من اللي جوّاه بواحد، والقمة لفوگ */
   while(B*(B+1)/2<left)B++;
   for(var c=B;left>0&&c>0;c--){var tk=Math.min(c,left);W.push(tk);left-=tk}
-  var G='',idx=0,YB=500,SP=20,SX=Math.min(35,360/(B-1));
+  var G='',idx=0,YB=497,SP=Math.min(27,230/Math.max(1,W.length-1)),SX=Math.min(36,340/Math.max(1,B-1));
   W.forEach(function(cnt,r){for(var j=0;j<cnt;j++){var i=ks[idx++],b=balls[i],px=200+(j-(cnt-1)/2)*SX,py=YB+(W.length-1-r)*SP-15;
-    G+='<g class="vg" transform="translate('+px+' '+py+')"><g transform="scale('+(1.25*SX/35)+')">'+box(codeOf(b,i))+'</g></g>'}});
+    G+='<g class="vg" transform="translate('+px+' '+py+')"><g transform="scale('+(1.25*Math.min(1,SX/34))+')">'+box(codeOf(b,i))+'</g></g>'}});
   H=Math.max(560,Math.round(YB+Math.max(W.length-1,0)*SP+48));
   if(gp)gp.parentNode.removeChild(gp);
   if(gimg)gimg.insertAdjacentHTML('beforebegin','<path d="M0 498Q100 470 200 486T400 480V'+H+'H0Z" fill="#dbe9f8"/>');
@@ -10167,7 +10167,7 @@ function base(){if(BASE)return BASE;
   +`<circle cx="200" cy="44" r="60" fill="url(#glow)" opacity=".3" class="li"/>`;
 }
 /* 60 مكان داخل الشجرة */
-var P=[],rows=[[118,1],[150,2],[182,3],[214,4],[246,5],[278,6],[310,7],[342,7],[374,8],[406,8],[438,9]],half=[0,20,40,52,70,92,108,122,136,152,166];
+var P=[],rows=[[118,1],[150,2],[182,3],[214,4],[246,5],[278,6],[310,7],[342,7],[374,8],[406,8],[438,9]],half=[0,17,33,43,58,76,89,101,112,125,136];
 rows.forEach(function(q,r){var n=q[1],h=half[r];for(var i=0;i<n;i++)P.push([n===1?200:200-h+2*h*i/(n-1),q[0]+(i%2)*7-(n===1?0:0)])});
 /* ---------- المنطق ---------- */
 var db,uid,root,balls={},busy=false,des=[0,0,0,0],deco='r',started=false,snowing=false;
@@ -10393,13 +10393,13 @@ function treeImage(){
   /* الفيديو: بدون أسماء، والهدايا مرتبة ومتكدسة بشكل هرم تحت الشجرة */
   [].forEach.call(svg.querySelectorAll('[data-i]'),function(g){g.parentNode.removeChild(g)});
   var gp=svg.querySelector('path[fill="#a9c4e6"]'),gimg=svg.querySelector('image[width="400"][height="540"]'),
-    ks=Object.keys(balls).sort(function(a,b){return a-b}),W=[],left=ks.length,B=11;
-  /* الهدايا تنرصف على طول الأرض من جوّه، وكل صف فوگه أقصر بواحد حتى يصير هرم لمن يكفّن */
+    ks=Object.keys(balls).sort(function(a,b){return a-b}),W=[],left=ks.length,B=1;
+  /* هرم حقيقي: كل صف أقصر من اللي جوّاه بواحد، والقمة لفوگ */
   while(B*(B+1)/2<left)B++;
   for(var c=B;left>0&&c>0;c--){var tk=Math.min(c,left);W.push(tk);left-=tk}
-  var G='',idx=0,YB=500,SP=20,SX=Math.min(35,360/(B-1));
+  var G='',idx=0,YB=497,SP=Math.min(27,230/Math.max(1,W.length-1)),SX=Math.min(36,340/Math.max(1,B-1));
   W.forEach(function(cnt,r){for(var j=0;j<cnt;j++){var i=ks[idx++],b=balls[i],px=200+(j-(cnt-1)/2)*SX,py=YB+(W.length-1-r)*SP-15;
-    G+='<g class="vg" transform="translate('+px+' '+py+')"><g transform="scale('+(1.25*SX/35)+')">'+box(codeOf(b,i))+'</g></g>'}});
+    G+='<g class="vg" transform="translate('+px+' '+py+')"><g transform="scale('+(1.25*Math.min(1,SX/34))+')">'+box(codeOf(b,i))+'</g></g>'}});
   H=Math.max(560,Math.round(YB+Math.max(W.length-1,0)*SP+48));
   if(gp)gp.parentNode.removeChild(gp);
   if(gimg)gimg.insertAdjacentHTML('beforebegin','<path d="M0 498Q100 470 200 486T400 480V'+H+'H0Z" fill="#a9c4e6"/>');
@@ -10768,7 +10768,7 @@ function base(){if(BASE)return BASE;
   +`<circle cx="200" cy="44" r="60" fill="url(#glow)" opacity=".3" class="li"/>`;
 }
 /* 60 مكان داخل الشجرة */
-var P=[],rows=[[118,1],[150,2],[182,3],[214,4],[246,5],[278,6],[310,7],[342,7],[374,8],[406,8],[438,9]],half=[0,20,40,52,70,92,108,122,136,152,166];
+var P=[],rows=[[118,1],[150,2],[182,3],[214,4],[246,5],[278,6],[310,7],[342,7],[374,8],[406,8],[438,9]],half=[0,17,33,43,58,76,89,101,112,125,136];
 rows.forEach(function(q,r){var n=q[1],h=half[r];for(var i=0;i<n;i++)P.push([n===1?200:200-h+2*h*i/(n-1),q[0]+(i%2)*7-(n===1?0:0)])});
 /* ---------- المنطق ---------- */
 var db,uid,root,balls={},busy=false,des=[0,0,0,0],deco='r',started=false,snowing=false;
@@ -10936,13 +10936,13 @@ function treeImage(){
   /* الفيديو: بدون أسماء، والهدايا مرتبة ومتكدسة بشكل هرم تحت الشجرة */
   [].forEach.call(svg.querySelectorAll('[data-i]'),function(g){g.parentNode.removeChild(g)});
   var gp=svg.querySelector('path[fill="#a9c4e6"]'),gimg=svg.querySelector('image[width="400"][height="540"]'),
-    ks=Object.keys(balls).sort(function(a,b){return a-b}),W=[],left=ks.length,B=11;
-  /* الهدايا تنرصف على طول الأرض من جوّه، وكل صف فوگه أقصر بواحد حتى يصير هرم لمن يكفّن */
+    ks=Object.keys(balls).sort(function(a,b){return a-b}),W=[],left=ks.length,B=1;
+  /* هرم حقيقي: كل صف أقصر من اللي جوّاه بواحد، والقمة لفوگ */
   while(B*(B+1)/2<left)B++;
   for(var c=B;left>0&&c>0;c--){var tk=Math.min(c,left);W.push(tk);left-=tk}
-  var G='',idx=0,YB=500,SP=20,SX=Math.min(35,360/(B-1));
+  var G='',idx=0,YB=497,SP=Math.min(27,230/Math.max(1,W.length-1)),SX=Math.min(36,340/Math.max(1,B-1));
   W.forEach(function(cnt,r){for(var j=0;j<cnt;j++){var i=ks[idx++],b=balls[i],px=200+(j-(cnt-1)/2)*SX,py=YB+(W.length-1-r)*SP-15;
-    G+='<g class="vg" transform="translate('+px+' '+py+')"><g transform="scale('+(1.25*SX/35)+')">'+box(codeOf(b,i))+'</g></g>'}});
+    G+='<g class="vg" transform="translate('+px+' '+py+')"><g transform="scale('+(1.25*Math.min(1,SX/34))+')">'+box(codeOf(b,i))+'</g></g>'}});
   H=Math.max(560,Math.round(YB+Math.max(W.length-1,0)*SP+48));
   if(gp)gp.parentNode.removeChild(gp);
   if(gimg)gimg.insertAdjacentHTML('beforebegin','<path d="M0 498Q100 470 200 486T400 480V'+H+'H0Z" fill="#a9c4e6"/>');
@@ -11321,7 +11321,7 @@ function base(){if(BASE)return BASE;
   +`<circle cx="200" cy="44" r="60" fill="url(#glow)" opacity=".3" class="li"/>`;
 }
 /* 60 مكان داخل الشجرة */
-var P=[],rows=[[118,1],[150,2],[182,3],[214,4],[246,5],[278,6],[310,7],[342,7],[374,8],[406,8],[438,9]],half=[0,20,40,52,70,92,108,122,136,152,166];
+var P=[],rows=[[118,1],[150,2],[182,3],[214,4],[246,5],[278,6],[310,7],[342,7],[374,8],[406,8],[438,9]],half=[0,17,33,43,58,76,89,101,112,125,136];
 rows.forEach(function(q,r){var n=q[1],h=half[r];for(var i=0;i<n;i++)P.push([n===1?200:200-h+2*h*i/(n-1),q[0]+(i%2)*7-(n===1?0:0)])});
 /* ---------- المنطق ---------- */
 var db,uid,root,balls={},busy=false,des=[0,0,0,0],deco='r',started=false,snowing=false;
@@ -11571,13 +11571,13 @@ function treeImage(){
   /* الفيديو: بدون أسماء، والهدايا مرتبة ومتكدسة بشكل هرم تحت الشجرة */
   [].forEach.call(svg.querySelectorAll('[data-i]'),function(g){g.parentNode.removeChild(g)});
   var gp=svg.querySelector('path[fill="#a9c4e6"]'),gimg=svg.querySelector('image[width="400"][height="540"]'),
-    ks=Object.keys(balls).sort(function(a,b){return a-b}),W=[],left=ks.length,B=11;
-  /* الهدايا تنرصف على طول الأرض من جوّه، وكل صف فوگه أقصر بواحد حتى يصير هرم لمن يكفّن */
+    ks=Object.keys(balls).sort(function(a,b){return a-b}),W=[],left=ks.length,B=1;
+  /* هرم حقيقي: كل صف أقصر من اللي جوّاه بواحد، والقمة لفوگ */
   while(B*(B+1)/2<left)B++;
   for(var c=B;left>0&&c>0;c--){var tk=Math.min(c,left);W.push(tk);left-=tk}
-  var G='',idx=0,YB=500,SP=20,SX=Math.min(35,360/(B-1));
+  var G='',idx=0,YB=497,SP=Math.min(27,230/Math.max(1,W.length-1)),SX=Math.min(36,340/Math.max(1,B-1));
   W.forEach(function(cnt,r){for(var j=0;j<cnt;j++){var i=ks[idx++],b=balls[i],px=200+(j-(cnt-1)/2)*SX,py=YB+(W.length-1-r)*SP-15;
-    G+='<g class="vg" transform="translate('+px+' '+py+')"><g transform="scale('+(1.25*SX/35)+')">'+box(codeOf(b,i))+'</g></g>'}});
+    G+='<g class="vg" transform="translate('+px+' '+py+')"><g transform="scale('+(1.25*Math.min(1,SX/34))+')">'+box(codeOf(b,i))+'</g></g>'}});
   H=Math.max(560,Math.round(YB+Math.max(W.length-1,0)*SP+48));
   if(gp)gp.parentNode.removeChild(gp);
   if(gimg)gimg.insertAdjacentHTML('beforebegin','<path d="M0 498Q100 470 200 486T400 480V'+H+'H0Z" fill="#a9c4e6"/>');
@@ -12206,6 +12206,7 @@ function manage(){var box=$('adm');box.textContent='دا يتحمّل...';
  first.then(function(){return col.get()}).then(function(q){var g={};q.forEach(function(d){var o=d.data(),k=isVid(o)?o.uid+'_v'+o.t:d.id;g[k]=g[k]||{o:o,ids:[],parts:[]};g[k].ids.push(d.id);g[k].parts.push(o)});
   box.textContent=Object.keys(g).length?'':'ماكو إضافات.';
   var olds=Object.keys(g).filter(function(k){return isOld(g[k])}).length;
+  var nv=Object.keys(g).filter(function(k){return isVid(g[k].o)}).length,info=document.createElement('div');info.textContent='الفيديوهات: '+nv+'، القديمة اللي تحتاج تصليح: '+olds+' (نسخة 2)';box.appendChild(info);
   if(olds){var fb=document.createElement('button');fb.textContent='🔧 صلّح الفيديوهات القديمة ('+olds+')';fb.style.cssText='display:block;margin:6px auto';fb.onclick=function(){fixOld(g,fb)};box.appendChild(fb)}
   Object.keys(g).forEach(function(k){var it=g[k],v=isVid(it.o),d=document.createElement('div'),b=document.createElement('button'),i;d.style.cssText='display:inline-block;margin:4px';
    if(v){i=document.createElement('span');i.textContent='🎬';i.style.cssText='display:inline-block;width:74px;height:74px;line-height:74px;font-size:34px;background:#1d2338;border-radius:8px'}else{i=new Image();i.src=it.o.img;i.style.cssText='width:74px;height:74px;object-fit:cover;border-radius:8px'}
