@@ -7438,7 +7438,11 @@ var FCM_VAPID_KEY='';
     var txt='';
     try{
       var F=FONTS[l.font]||FONTS.amiri,P=PAPERS[l.paper]||PAPERS.aged,ink=l.ink||INKS[0][1],fam=F[1],base=Math.round(F[2]*34);
-      try{await Promise.race([Promise.all([document.fonts.load('700 '+base+'px '+fam,F[3]==='en'?'Abcdefgh':'حأب'),document.fonts.load(base+'px '+fam,F[3]==='en'?'Abcdefgh':'حأب')]),new Promise(function(r){setTimeout(r,2500)})])}catch(e){}
+      /* كل خطوط الصورة تتحمّل قبل الرسم (الرسالة والعنوان والتاريخ)، حتى تطلع نفسها على كل جهاز */
+      try{var sample=(JSON.stringify(l)+' Happy birthday من إلى 0123456789/:').slice(0,4000),
+        fams=[fam,"Rakkas","Amiri","'Scheherazade New'","'Reem Kufi'"],jobs=[];
+        fams.forEach(function(f){['400','700'].forEach(function(w){jobs.push(document.fonts.load(w+' '+base+'px '+f,sample).catch(function(){}))})});
+        await Promise.race([Promise.all(jobs),new Promise(function(r){setTimeout(r,8000)})])}catch(e){}
       var W=1320,pad=100,M=90,mw=W-pad*2,cv=document.createElement('canvas'),x=cv.getContext('2d');
       x.direction='rtl';
       function wrap(t,font){
@@ -9815,11 +9819,13 @@ $('hang').onclick=function(){
   if(!free.length){note('الشجرة امتلت.');return}
   if(busy)return;busy=true;$('hang').disabled=true;note('دا تتعلّق...');
   randomBox();
-  var slot=String(window.__dwsPick(free,P)),w=db.batch();
+  /* إذا انرفض المكان (مثلاً بيه رسالة قديمة) نجرّب مكان ثاني */
+  function attempt(left){var slot=String(window.__dwsPick(free,P)),w=db.batch();
   w.set(root.collection('members').doc(uid),{slot:slot});
   w.set(root.collection('balls').doc(slot),{uid:uid,name:name,deco:pack()});
   w.set(root.collection('msgs').doc(slot),{uid:uid,text:text});
-  w.commit().then(function(){note('زينتك تعلّقت وصندوقك انحط ✓')},function(e){note(why(e))}).then(function(){busy=false;$('hang').disabled=false});
+  return w.commit().catch(function(e){var i=free.map(String).indexOf(slot);if(i>-1)free.splice(i,1);if(e&&e.code==='permission-denied'&&left>0&&free.length)return attempt(left-1);throw e})}
+  attempt(5).then(function(){note('زينتك تعلّقت وصندوقك انحط ✓')},function(e){note(why(e))}).then(function(){busy=false;$('hang').disabled=false});
 };
 /* ---------- فيديو الشجرة 15 ثانية (HD + زينة) ---------- */
 var recording=false,TITLE=sr.querySelector('h1').textContent;
@@ -10380,11 +10386,13 @@ $('hang').onclick=function(){
   if(!free.length){note('الشجرة امتلت.');return}
   if(busy)return;busy=true;$('hang').disabled=true;note('دا تتعلّق...');
   randomBox();
-  var slot=String(window.__dwsPick(free,P)),w=db.batch();
+  /* إذا انرفض المكان (مثلاً بيه رسالة قديمة) نجرّب مكان ثاني */
+  function attempt(left){var slot=String(window.__dwsPick(free,P)),w=db.batch();
   w.set(root.collection('members').doc(uid),{slot:slot});
   w.set(root.collection('balls').doc(slot),{uid:uid,name:name,deco:pack()});
   w.set(root.collection('msgs').doc(slot),{uid:uid,text:text});
-  w.commit().then(function(){note('زينتك تعلّقت وصندوقك انحط ✓')},function(e){note(why(e))}).then(function(){busy=false;$('hang').disabled=false});
+  return w.commit().catch(function(e){var i=free.map(String).indexOf(slot);if(i>-1)free.splice(i,1);if(e&&e.code==='permission-denied'&&left>0&&free.length)return attempt(left-1);throw e})}
+  attempt(5).then(function(){note('زينتك تعلّقت وصندوقك انحط ✓')},function(e){note(why(e))}).then(function(){busy=false;$('hang').disabled=false});
 };
 /* ---------- فيديو الشجرة 15 ثانية (HD + زينة) ---------- */
 var recording=false,TITLE=sr.querySelector('h1').textContent;
@@ -10923,11 +10931,13 @@ $('hang').onclick=function(){
   if(!free.length){note('الشجرة امتلت.');return}
   if(busy)return;busy=true;$('hang').disabled=true;note('دا تتعلّق...');
   randomBox();
-  var slot=String(window.__dwsPick(free,P)),w=db.batch();
+  /* إذا انرفض المكان (مثلاً بيه رسالة قديمة) نجرّب مكان ثاني */
+  function attempt(left){var slot=String(window.__dwsPick(free,P)),w=db.batch();
   w.set(root.collection('members').doc(uid),{slot:slot});
   w.set(root.collection('balls').doc(slot),{uid:uid,name:name,deco:pack()});
   w.set(root.collection('msgs').doc(slot),{uid:uid,text:$('msg').value.trim()});
-  w.commit().then(function(){note('زينتك تعلّقت وصندوقك انحط ✓')},function(e){note(why(e))}).then(function(){busy=false;$('hang').disabled=false});
+  return w.commit().catch(function(e){var i=free.map(String).indexOf(slot);if(i>-1)free.splice(i,1);if(e&&e.code==='permission-denied'&&left>0&&free.length)return attempt(left-1);throw e})}
+  attempt(5).then(function(){note('زينتك تعلّقت وصندوقك انحط ✓')},function(e){note(why(e))}).then(function(){busy=false;$('hang').disabled=false});
 };
 /* ---------- فيديو الشجرة 15 ثانية (HD + زينة) ---------- */
 var recording=false,TITLE=sr.querySelector('h1').textContent;
@@ -11558,11 +11568,13 @@ $('hang').onclick=function(){
   if(!free.length){note('الشجرة امتلت.');return}
   if(busy)return;busy=true;$('hang').disabled=true;note('دا تتعلّق...');
   randomBox();
-  var slot=String(window.__dwsPick(free,P)),w=db.batch();
+  /* إذا انرفض المكان (مثلاً بيه رسالة قديمة) نجرّب مكان ثاني */
+  function attempt(left){var slot=String(window.__dwsPick(free,P)),w=db.batch();
   w.set(root.collection('members').doc(uid),{slot:slot});
   w.set(root.collection('balls').doc(slot),{uid:uid,name:name,deco:pack()});
   w.set(root.collection('msgs').doc(slot),{uid:uid,text:text});
-  w.commit().then(function(){note(TYPE==='orn'?'زينتك تعلّقت ✓':'زينتك تعلّقت وصندوقك انحط ✓')},function(e){note(why(e))}).then(function(){busy=false;$('hang').disabled=false});
+  return w.commit().catch(function(e){var i=free.map(String).indexOf(slot);if(i>-1)free.splice(i,1);if(e&&e.code==='permission-denied'&&left>0&&free.length)return attempt(left-1);throw e})}
+  attempt(5).then(function(){note(TYPE==='orn'?'زينتك تعلّقت ✓':'زينتك تعلّقت وصندوقك انحط ✓')},function(e){note(why(e))}).then(function(){busy=false;$('hang').disabled=false});
 };
 /* ---------- فيديو الشجرة 15 ثانية (HD + زينة) ---------- */
 var recording=false,TITLE=sr.querySelector('h1').textContent;
