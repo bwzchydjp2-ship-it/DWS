@@ -9362,6 +9362,12 @@ function panel(){
 <script>
 /* صاحب الرسالة يعدّلها مرة وحدة */
 window.__dwsDir=function(v){var m=String(v||'').match(/\p{L}/u);return m&&!/[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(m[0])?'ltr':'rtl'};
+/* عرض احتياطي: إذا وگع رسم الصندوق يطلع محتواه كنص */
+window.__dwsPlain=function(l,er){var c=document.createElement('div');c.className='card';c.style.cssText='width:100%;color:#3a1d14;background:#fffaf0;white-space:pre-wrap;word-break:break-word;text-align:center;padding:12px;margin:6px 0';
+  function add(t,css){var e=document.createElement('div');e.textContent=t;e.dir='auto';if(css)e.style.cssText=css;c.appendChild(e)}
+  add('🎁 من: '+(l.from||'مجهول'),'font-weight:bold');var q=[].concat(l.q||[]);
+  [].concat(l.a||[]).forEach(function(v,i){if(v)add(String(q[i]&&q[i]!=='card'?q[i]:v))});
+  add('('+String(er&&er.message||er).slice(0,120)+')','font-size:10px;opacity:.5;direction:ltr');return c};
 document.addEventListener('input',function(e){var t=e.target;if(t&&t.tagName==='TEXTAREA'&&!t.classList.contains('tw')){t.dir=window.__dwsDir(t.value);t.style.textAlign='start'}},true);
 window.__dwsMsg=function(box,ref,d,mine,uid){
   var o=d.exists?d.data():{},text=o.text||'';
@@ -9717,7 +9723,7 @@ function openBox(k){
     show('🎁 صندوقك','دا ينفتح...');
     col.get().then(function(q){var d=$('db');d.textContent='';var n=0;
       var wrap=mk('div');wrap.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:10px 0';
-      q.forEach(function(y){var i=n++,l=y.data(),c=mk('div','card');c.setAttribute('data-uid',l.from&&l.uid||'');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
+      q.forEach(function(y){var i=n++,l=y.data()||{};try{var c=mk('div','card');c.setAttribute('data-uid',l.from&&l.uid||'');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
         var row=mk('div','gifts'),note='';(l.a||[]).forEach(function(v,i){if(l.q&&l.q[i]==='card'){note=v;return}
           var g=mk('figure');if(Object.prototype.hasOwnProperty.call(TA,v))g.innerHTML=toyArt(v);else var sp=mk('span','',v);sp.dir=window.__dwsDir(v);g.appendChild(sp);g.appendChild(mk('figcaption','',l.q&&l.q[i]||''));row.appendChild(g)});
         if(row.children.length)c.appendChild(row);
@@ -9731,8 +9737,8 @@ function openBox(k){
         bx.onclick=function(){bx.disabled=true;try{localStorage.setItem(gk,'1')}catch(e){}var done=function(){bx.hidden=true;c.hidden=false;window.__dwsReveal&&window.__dwsReveal(c,i);c.scrollIntoView({block:'nearest',behavior:'smooth'})};
           var sv0=bx.querySelector('svg');window.__dwsFrom=sv0&&sv0.getBoundingClientRect();done();return;
           bx.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'scale(1.25)',opacity:0}],{duration:700}).onfinish=done};
-        wrap.appendChild(bx);wrap.appendChild(c)});
-      if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap);window.__dwsBare&&window.__dwsBare(d,wrap,box,function(u){var k=Object.keys(balls).filter(function(k){return balls[k].uid===u})[0];return k==null?null:codeOf(balls[k],k)})}
+        wrap.appendChild(bx);wrap.appendChild(c)}catch(er){wrap.appendChild(window.__dwsPlain(l,er))}});
+      if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap);try{window.__dwsBare&&window.__dwsBare(d,wrap,box,function(u){var k=Object.keys(balls).filter(function(k){return balls[k].uid===u})[0];return k==null?null:codeOf(balls[k],k)})}catch(er){d.appendChild(wrap);[].forEach.call(wrap.querySelectorAll('.card'),function(c){c.hidden=false});$('dlg').hidden=false}}
       if(!n)d.textContent='صندوقك فارغ.'},function(){$('db').textContent='ما گدرت أفتحه. جرّب بعد شوية من نفس المتصفح.'});
     return}
   if(over){show('🎁 صندوق '+b.name,'انسدّ الصندوق. بس صاحبه يفتحه.');return}
@@ -10284,7 +10290,7 @@ function openBox(k){
     show('🎁 صندوقك','دا ينفتح...');
     col.get().then(function(q){var d=$('db');d.textContent='';var n=0;
       var wrap=mk('div');wrap.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:10px 0';
-      q.forEach(function(y){var i=n++,l=y.data(),c=mk('div','card');c.setAttribute('data-uid',l.from&&l.uid||'');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
+      q.forEach(function(y){var i=n++,l=y.data()||{};try{var c=mk('div','card');c.setAttribute('data-uid',l.from&&l.uid||'');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
         var row=mk('div','gifts'),note='';(l.a||[]).forEach(function(v,i){if(l.q&&l.q[i]==='card'){note=v;return}
           var g=mk('figure');if(Object.prototype.hasOwnProperty.call(TA,v))g.innerHTML=toyArt(v);else var sp=mk('span','',v);sp.dir=window.__dwsDir(v);g.appendChild(sp);g.appendChild(mk('figcaption','',l.q&&l.q[i]||''));row.appendChild(g)});
         if(row.children.length)c.appendChild(row);
@@ -10298,8 +10304,8 @@ function openBox(k){
         bx.onclick=function(){bx.disabled=true;try{localStorage.setItem(gk,'1')}catch(e){}var done=function(){bx.hidden=true;c.hidden=false;window.__dwsReveal&&window.__dwsReveal(c,i);c.scrollIntoView({block:'nearest',behavior:'smooth'})};
           var sv0=bx.querySelector('svg');window.__dwsFrom=sv0&&sv0.getBoundingClientRect();done();return;
           bx.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'scale(1.25)',opacity:0}],{duration:700}).onfinish=done};
-        wrap.appendChild(bx);wrap.appendChild(c)});
-      if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap);window.__dwsBare&&window.__dwsBare(d,wrap,box,function(u){var k=Object.keys(balls).filter(function(k){return balls[k].uid===u})[0];return k==null?null:codeOf(balls[k],k)})}
+        wrap.appendChild(bx);wrap.appendChild(c)}catch(er){wrap.appendChild(window.__dwsPlain(l,er))}});
+      if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap);try{window.__dwsBare&&window.__dwsBare(d,wrap,box,function(u){var k=Object.keys(balls).filter(function(k){return balls[k].uid===u})[0];return k==null?null:codeOf(balls[k],k)})}catch(er){d.appendChild(wrap);[].forEach.call(wrap.querySelectorAll('.card'),function(c){c.hidden=false});$('dlg').hidden=false}}
       if(!n)d.textContent='صندوقك فارغ.'},function(){$('db').textContent='ما گدرت أفتحه. جرّب بعد شوية من نفس المتصفح.'});
     return}
   if(over){show('🎁 صندوق '+b.name,'انسدّ الصندوق. بس صاحبه يفتحه.');return}
@@ -10848,7 +10854,7 @@ function openBox(k){
     show('🎁 صندوقك','دا ينفتح...');
     col.get().then(function(q){var d=$('db');d.textContent='';var n=0;
       var wrap=mk('div');wrap.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:10px 0';
-      q.forEach(function(y){var i=n++,l=y.data(),c=mk('div','card');c.setAttribute('data-uid',l.from&&l.uid||'');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
+      q.forEach(function(y){var i=n++,l=y.data()||{};try{var c=mk('div','card');c.setAttribute('data-uid',l.from&&l.uid||'');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
         var row=mk('div','gifts'),note='';(l.a||[]).forEach(function(v,i){if(l.q&&l.q[i]==='card'){note=v;return}
           var g=mk('figure');if(Object.prototype.hasOwnProperty.call(TA,v))g.innerHTML=toyArt(v);else var sp=mk('span','',v);sp.dir=window.__dwsDir(v);g.appendChild(sp);g.appendChild(mk('figcaption','',l.q&&l.q[i]||''));row.appendChild(g)});
         if(row.children.length)c.appendChild(row);
@@ -10862,8 +10868,8 @@ function openBox(k){
         bx.onclick=function(){bx.disabled=true;try{localStorage.setItem(gk,'1')}catch(e){}var done=function(){bx.hidden=true;c.hidden=false;window.__dwsReveal&&window.__dwsReveal(c,i);c.scrollIntoView({block:'nearest',behavior:'smooth'})};
           var sv0=bx.querySelector('svg');window.__dwsFrom=sv0&&sv0.getBoundingClientRect();done();return;
           bx.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'scale(1.25)',opacity:0}],{duration:700}).onfinish=done};
-        wrap.appendChild(bx);wrap.appendChild(c)});
-      if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap);window.__dwsBare&&window.__dwsBare(d,wrap,box,function(u){var k=Object.keys(balls).filter(function(k){return balls[k].uid===u})[0];return k==null?null:codeOf(balls[k],k)})}
+        wrap.appendChild(bx);wrap.appendChild(c)}catch(er){wrap.appendChild(window.__dwsPlain(l,er))}});
+      if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap);try{window.__dwsBare&&window.__dwsBare(d,wrap,box,function(u){var k=Object.keys(balls).filter(function(k){return balls[k].uid===u})[0];return k==null?null:codeOf(balls[k],k)})}catch(er){d.appendChild(wrap);[].forEach.call(wrap.querySelectorAll('.card'),function(c){c.hidden=false});$('dlg').hidden=false}}
       if(!n)d.textContent='صندوقك فارغ.'},function(){$('db').textContent='ما گدرت أفتحه. جرّب بعد شوية من نفس المتصفح.'});
     return}
   if(over){show('🎁 صندوق '+b.name,'انسدّ الصندوق. بس صاحبه يفتحه.');return}
@@ -11403,7 +11409,7 @@ function openToy(k){
     show('🎁 صندوقك','دا ينفتح...');
     (TEST?Promise.resolve(FAKE.map(function(x){return {data:function(){return x}}})):col.get()).then(function(q){var d=$('db');d.textContent='';var n=0;
       var wrap=mk('div');wrap.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:10px 0';
-      q.forEach(function(y){var i=n++,l=y.data(),c=mk('div','card');c.setAttribute('data-uid',l.from&&l.uid||'');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
+      q.forEach(function(y){var i=n++,l=y.data()||{};try{var c=mk('div','card');c.setAttribute('data-uid',l.from&&l.uid||'');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
         var row=mk('div','gifts'),note='';(l.a||[]).forEach(function(v,i){if(l.q&&l.q[i]==='card'){note=v;return}
           var g=mk('figure');if(Object.prototype.hasOwnProperty.call(TA,v))g.innerHTML=toyArt(v);else var sp=mk('span','',v);sp.dir=window.__dwsDir(v);g.appendChild(sp);g.appendChild(mk('figcaption','',l.q&&l.q[i]||''));row.appendChild(g)});
         if(row.children.length)c.appendChild(row);
@@ -11417,8 +11423,8 @@ function openToy(k){
         bx.onclick=function(){bx.disabled=true;try{localStorage.setItem(gk,'1')}catch(e){}var done=function(){bx.hidden=true;c.hidden=false;window.__dwsReveal&&window.__dwsReveal(c,i);c.scrollIntoView({block:'nearest',behavior:'smooth'})};
           var sv0=bx.querySelector('svg');window.__dwsFrom=sv0&&sv0.getBoundingClientRect();done();return;
           bx.animate([{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'scale(1.25)',opacity:0}],{duration:700}).onfinish=done};
-        wrap.appendChild(bx);wrap.appendChild(c)});
-      if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap);window.__dwsBare&&window.__dwsBare(d,wrap,box,function(u){var k=Object.keys(balls).filter(function(k){return balls[k].uid===u})[0];return k==null?null:codeOf(balls[k],k)})}
+        wrap.appendChild(bx);wrap.appendChild(c)}catch(er){wrap.appendChild(window.__dwsPlain(l,er))}});
+      if(n){var h=mk('p','','وصلك '+(n===1?'صندوق واحد':n===2?'صندوقين':n+(n<11?' صناديق':' صندوق'))+'، اضغط حتى ينفتح 🎁');h.style.textAlign='center';d.appendChild(h);d.appendChild(wrap);try{window.__dwsBare&&window.__dwsBare(d,wrap,box,function(u){var k=Object.keys(balls).filter(function(k){return balls[k].uid===u})[0];return k==null?null:codeOf(balls[k],k)})}catch(er){d.appendChild(wrap);[].forEach.call(wrap.querySelectorAll('.card'),function(c){c.hidden=false});$('dlg').hidden=false}}
       if(!n)d.textContent='صندوقك فارغ.'},function(){$('db').textContent='ما گدرت أفتحه. جرّب بعد شوية من نفس المتصفح.'});
     return}
   if(over){show('🎁 صندوق '+b.name,'انسدّ الصندوق. بس صاحبه يفتحه.');return}
@@ -11466,8 +11472,8 @@ function openLetter(k){
     if(!over){show('🎁 صندوقك','أصدقاؤك يكتبولك هنا. ينفتح يوم 31 الساعة 10 بالليل 🔒');return}
     show('🎁 صندوقك','دا ينفتح...');
     col.get().then(function(q){var d=$('db');d.textContent='';var n=0;
-      q.forEach(function(x){n++;var l=x.data(),c=mk('div','card');c.style.setProperty('--paper',tpl.color);c.appendChild(mk('b','',tpl.emoji+' من: '+(l.from||'مجهول')));
-        (l.a||[]).forEach(function(a,i){if(!a)return;c.appendChild(mk('div','',(l.q&&l.q[i]||'')+':'));c.appendChild(mk('p','',a))});d.appendChild(c)});
+      q.forEach(function(x){n++;var l=x.data()||{};try{var c=mk('div','card');c.style.setProperty('--paper',tpl.color);c.appendChild(mk('b','',tpl.emoji+' من: '+(l.from||'مجهول')));
+        (l.a||[]).forEach(function(a,i){if(!a)return;c.appendChild(mk('div','',(l.q&&l.q[i]||'')+':'));c.appendChild(mk('p','',a))});d.appendChild(c)}catch(er){d.appendChild(window.__dwsPlain(l,er))}});
       if(!n)d.textContent='ما وصلتك رسائل بالصندوق.'},function(){$('db').textContent='ما گدرت أفتحه. جرّب بعد شوية من نفس المتصفح.'});
     return}
   if(over){show('🎁 صندوق '+b.name,'انسدّت الكتابة. بس صاحب الصندوق يفتحه.');return}
