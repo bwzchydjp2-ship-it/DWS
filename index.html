@@ -10021,7 +10021,7 @@ try{
   if(OWNER)ADM=localStorage.getItem('dws_tree2_adm')||ADM;
 }catch(e){}
 if(TK.indexOf('.')<0)return;
-var OPEN=1798743600000,N=100000;
+var OPEN=1798750740000,N=100000;
 var host=document.createElement('div');host.id='dwsTree2';document.body.appendChild(host);
 var sr=host.attachShadow({mode:'open'});
 function vis(on){host.style.cssText=on?'display:block!important;visibility:visible!important;opacity:1!important;position:fixed;inset:0;z-index:2147483646':'display:none';$('page').hidden=!on;$('fab').hidden=true}
@@ -10241,7 +10241,7 @@ function draw(){
   var n=Object.keys(balls).length;$('count').textContent=n+' علّقوا';
   $('form').hidden=Date.now()>=OPEN||n>=N||Object.keys(balls).some(function(k){return balls[k].uid===uid});
   $('hint').hidden=!n;
-  $('ren').hidden=Date.now()>=1798686000000||!Object.keys(balls).some(function(k){return balls[k].uid===uid});
+  $('ren').hidden=Date.now()>=OPEN||!Object.keys(balls).some(function(k){return balls[k].uid===uid});
 }
 $('tree').onclick=function(e){var g=e.target.closest('[data-i]');if(g){openBox(g.getAttribute('data-i'));return}
   var o=e.target.closest('[data-orn]');if(o){var b=balls[o.getAttribute('data-orn')];read(o.getAttribute('data-orn'))}};
@@ -10289,11 +10289,21 @@ return {
 })();
 function toyArt(k){return '<svg viewBox="-32 -34 64 68" width="100%" height="100%" aria-hidden="true">'+(TA[k]||'')+'</svg>'}
 TOYS.forEach(function(v,i){var g=TA[v[0]];if(!g)return;TA[v[0]]='<ellipse cx="0" cy="29" rx="20" ry="3.5" fill="#3a1d14" opacity=".18"/><g style="filter:saturate(1.2) drop-shadow(0 0 .7px rgba(45,20,10,.8)) drop-shadow(0 3px 2px rgba(45,20,10,.3))">'+g+'</g><path class="li" style="animation-delay:'+(i%5*.4)+'s" d="M23 -27q1 6 7 7q-6 1 -7 7q-1 -6 -7 -7q6 -1 7 -7z" fill="#ffd34d"/>'});
+var nsOk=false;
 function openBox(k){
   var b=balls[k],mine=b.uid===uid,col=root.collection('box').doc(String(k)).collection('letters'),over=Date.now()>=OPEN;
-  if(mine){
-    if(!over){show('🎁 صندوقك','أصدقاؤك يحطولك ألعاب هنا. ينفتح يوم 31 الساعة 10 بالليل 🔒');return}
-    show('🎁 صندوقك','دا ينفتح...');
+  var ns=String(b.name||'').trim()==='نسرين';
+  if(!mine&&over&&ns&&!nsOk){
+    show('🎁 صندوق '+b.name,'');var pd=$('db'),pi=mk('input'),pb=mk('button','','افتح الصندوق'),pm=mk('p');
+    pi.type='text';pi.placeholder='اكتب كلمة السر';pi.autocomplete='off';
+    pd.appendChild(pi);pd.appendChild(pb);pd.appendChild(pm);
+    pb.onclick=function(){var v=pi.value.trim();if(!v)return;pb.disabled=true;pm.textContent='دا يتأكد...';
+      root.collection('unlock').doc(uid).set({k:v}).then(function(){nsOk=true;openBox(k)},function(e){pb.disabled=false;pm.textContent=e&&e.code==='permission-denied'?'كلمة السر غلط.':'ما گدرت أتأكد، جرّب مرة ثانية.'})};
+    pi.onkeydown=function(e){if(e.key==='Enter')pb.onclick()};
+    return}
+  if(mine||(over&&ns&&nsOk)){
+    if(!over){show('🎁 صندوقك','أصدقاؤك يحطولك ألعاب هنا. ينفتح يوم 31 الساعة 11:59 بالليل 🔒');return}
+    show(mine?'🎁 صندوقك':'🎁 صندوق '+b.name,'دا ينفتح...');
     col.get().then(function(q){var d=$('db');d.textContent='';var n=0;
       var wrap=mk('div');wrap.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:10px 0';
       q.forEach(function(y){var i=n++,l=y.data()||{};try{var c=mk('div','card');c.setAttribute('data-uid',l.from&&l.uid||'');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
@@ -10354,10 +10364,10 @@ function editTpl(){
 $('dx').onclick=function(){$('dlg').hidden=true};
 /* تعديل الاسم والرسالة: كل وحدة منهن مرة وحدة */
 $('ren').onclick=function(){
-  if(Date.now()>=1798686000000){$('ren').hidden=true;return} /* التعديل يسد يوم 31 الساعة 6 الصبح */
+  if(Date.now()>=OPEN){$('ren').hidden=true;return} /* التعديل يسد وقت فتح الشجرة */
   var k=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];if(k==null)return;
   show('✏️ عدّل اسمك ورسالتك','');
-  var d=$('db');d.appendChild(mk('label','','اسمك (يتعدّل لحد صبح يوم 31)'));
+  var d=$('db');d.appendChild(mk('label','','اسمك (يتعدّل لحد ما تنفتح الشجرة)'));
   {
     var f=mk('input'),s=mk('button','','حفظ الاسم'),m=mk('p');f.maxLength=24;f.value=balls[k].name;
     d.appendChild(f);d.appendChild(s);d.appendChild(m);
@@ -10366,7 +10376,7 @@ $('ren').onclick=function(){
       root.collection('balls').doc(String(k)).update({name:v,ne:true}).then(function(){balls[k].name=v;s.disabled=false;m.textContent='انحفظ اسمك ✓'},function(e){s.disabled=false;m.textContent=why(e)});
     };
   }
-  d.appendChild(mk('label','','رسالتك على الزينة (تتعدّل لحد صبح يوم 31)'));
+  d.appendChild(mk('label','','رسالتك على الزينة (تتعدّل لحد ما تنفتح الشجرة)'));
   var box=mk('div','','دا تتحمّل...'),ref=root.collection('msgs').doc(String(k));box.style.whiteSpace='pre-wrap';d.appendChild(box);
   ref.get().then(function(y){window.__dwsMsg(box,ref,y,true,uid)},function(){box.textContent='ما گدرت أفتح رسالتك. جرّب بعد شوية.'});
 };
