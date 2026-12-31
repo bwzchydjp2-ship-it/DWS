@@ -9718,9 +9718,15 @@ function toyArt(k){return '<svg viewBox="-32 -34 64 68" width="100%" height="100
 TOYS.forEach(function(v,i){var g=TA[v[0]];if(!g)return;TA[v[0]]='<ellipse cx="0" cy="29" rx="20" ry="3.5" fill="#3a1d14" opacity=".18"/><g style="filter:saturate(1.2) drop-shadow(0 0 .7px rgba(45,20,10,.8)) drop-shadow(0 3px 2px rgba(45,20,10,.3))">'+g+'</g><path class="li" style="animation-delay:'+(i%5*.4)+'s" d="M23 -27q1 6 7 7q-6 1 -7 7q-1 -6 -7 -7q6 -1 7 -7z" fill="#ffd34d"/>'});
 function openBox(k){
   var b=balls[k],mine=b.uid===uid,col=root.collection('box').doc(String(k)).collection('letters'),over=Date.now()>=OPEN;
-  if(mine){
+  /* صندوق همام: ينفتح للكل بكلمة سر (التحقق بقواعد Firebase) */
+  var shared=!mine&&over&&/^\s*ه\u064F?مام\s*$/.test(String(b.name));
+  if(shared&&!b._ok){show('🔐 صندوق '+b.name,'');var dd=$('db'),pw=mk('input'),go=mk('button','','افتح'),msg=mk('p');pw.type='password';pw.placeholder='كلمة السر';pw.maxLength=20;dd.appendChild(pw);dd.appendChild(go);dd.appendChild(msg);
+    go.onclick=function(){var v=pw.value.replace(/[\u064B-\u0652\u0640\s]/g,'');if(!v)return;go.disabled=true;msg.textContent='دا يتأكد...';
+      root.collection('unlock').doc(uid).set({k:v}).then(function(){b._ok=true;openBox(k)},function(e){go.disabled=false;msg.textContent=e&&e.code==='permission-denied'?'كلمة السر غلط.':'ما گدرت أتأكد، جرّب مرة ثانية.'})};
+    return}
+  if(mine||b._ok){
     if(!over){show('🎁 صندوقك','أصدقاؤك يحطولك ألعاب هنا. ينفتح يوم 31 الساعة 10 بالليل 🔒');return}
-    show('🎁 صندوقك','دا ينفتح...');
+    show(mine?'🎁 صندوقك':'🎁 صندوق '+b.name,'دا ينفتح...');
     col.get().then(function(q){var d=$('db');d.textContent='';var n=0;
       var wrap=mk('div');wrap.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:10px 0';
       q.forEach(function(y){var i=n++,l=y.data()||{};try{var c=mk('div','card');c.setAttribute('data-uid',l.from&&l.uid||'');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
