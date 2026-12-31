@@ -10021,7 +10021,7 @@ try{
   if(OWNER)ADM=localStorage.getItem('dws_tree2_adm')||ADM;
 }catch(e){}
 if(TK.indexOf('.')<0)return;
-var OPEN=1798750740000,N=100000;
+var OPEN=1798756200000,N=100000;
 var host=document.createElement('div');host.id='dwsTree2';document.body.appendChild(host);
 var sr=host.attachShadow({mode:'open'});
 function vis(on){host.style.cssText=on?'display:block!important;visibility:visible!important;opacity:1!important;position:fixed;inset:0;z-index:2147483646':'display:none';$('page').hidden=!on;$('fab').hidden=true}
@@ -10302,7 +10302,7 @@ function openBox(k){
     pi.onkeydown=function(e){if(e.key==='Enter')pb.onclick()};
     return}
   if(mine||(over&&ns&&okBox===k)){
-    if(!over){show('🎁 صندوقك','أصدقاؤك يحطولك ألعاب هنا. ينفتح يوم 31 الساعة 11:59 بالليل 🔒');return}
+    if(!over){show('🎁 صندوقك','أصدقاؤك يحطولك ألعاب هنا. ينفتح الساعة 1:30 بالليل 🔒');return}
     show(mine?'🎁 صندوقك':'🎁 صندوق '+b.name,'دا ينفتح...');
     col.get().then(function(q){var d=$('db');d.textContent='';var n=0;
       var wrap=mk('div');wrap.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:10px 0';
