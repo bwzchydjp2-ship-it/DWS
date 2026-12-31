@@ -10289,19 +10289,19 @@ return {
 })();
 function toyArt(k){return '<svg viewBox="-32 -34 64 68" width="100%" height="100%" aria-hidden="true">'+(TA[k]||'')+'</svg>'}
 TOYS.forEach(function(v,i){var g=TA[v[0]];if(!g)return;TA[v[0]]='<ellipse cx="0" cy="29" rx="20" ry="3.5" fill="#3a1d14" opacity=".18"/><g style="filter:saturate(1.2) drop-shadow(0 0 .7px rgba(45,20,10,.8)) drop-shadow(0 3px 2px rgba(45,20,10,.3))">'+g+'</g><path class="li" style="animation-delay:'+(i%5*.4)+'s" d="M23 -27q1 6 7 7q-6 1 -7 7q-1 -6 -7 -7q6 -1 7 -7z" fill="#ffd34d"/>'});
-var nsOk=false;
+var okBox=null; /* القواعد تحفظ آخر كلمة سر بس */
 function openBox(k){
   var b=balls[k],mine=b.uid===uid,col=root.collection('box').doc(String(k)).collection('letters'),over=Date.now()>=OPEN;
-  var ns=String(b.name||'').trim()==='نسرين';
-  if(!mine&&over&&ns&&!nsOk){
+  var nm0=String(b.name||'').trim(),ns=nm0==='نسرين'||/^(ibrahem|[اإ]براهيم)$/i.test(nm0);
+  if(!mine&&over&&ns&&okBox!==k){
     show('🎁 صندوق '+b.name,'');var pd=$('db'),pi=mk('input'),pb=mk('button','','افتح الصندوق'),pm=mk('p');
     pi.type='text';pi.placeholder='اكتب كلمة السر';pi.autocomplete='off';
     pd.appendChild(pi);pd.appendChild(pb);pd.appendChild(pm);
     pb.onclick=function(){var v=pi.value.trim();if(!v)return;pb.disabled=true;pm.textContent='دا يتأكد...';
-      root.collection('unlock').doc(uid).set({k:v}).then(function(){nsOk=true;openBox(k)},function(e){pb.disabled=false;pm.textContent=e&&e.code==='permission-denied'?'كلمة السر غلط.':'ما گدرت أتأكد، جرّب مرة ثانية.'})};
+      root.collection('unlock').doc(uid).set({k:v}).then(function(){okBox=k;openBox(k)},function(e){pb.disabled=false;pm.textContent=e&&e.code==='permission-denied'?'كلمة السر غلط.':'ما گدرت أتأكد، جرّب مرة ثانية.'})};
     pi.onkeydown=function(e){if(e.key==='Enter')pb.onclick()};
     return}
-  if(mine||(over&&ns&&nsOk)){
+  if(mine||(over&&ns&&okBox===k)){
     if(!over){show('🎁 صندوقك','أصدقاؤك يحطولك ألعاب هنا. ينفتح يوم 31 الساعة 11:59 بالليل 🔒');return}
     show(mine?'🎁 صندوقك':'🎁 صندوق '+b.name,'دا ينفتح...');
     col.get().then(function(q){var d=$('db');d.textContent='';var n=0;
