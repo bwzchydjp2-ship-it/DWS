@@ -5215,8 +5215,15 @@ var FCM_VAPID_KEY='';
   function styleOf(o){var r={};STYLE_KEYS.forEach(function(k){if(o[k])r[k]=o[k]});return r}
   /* ورقة الظرف بنفس نوع وشكل ولون الورقة اللي اختارها المرسل */
   var SKIN={};
-  function skin(l,w,h){var k=(l.ptype||'old')+'|'+(l.paper||'aged')+'|'+h;if(SKIN[k])return SKIN[k];if(!window.__paint)return '';
-    try{var c=document.createElement('canvas');c.width=w;c.height=h;window.__paint(c.getContext('2d'),w,h,l.ptype||'old',PAPERS[l.paper]||PAPERS.aged);return SKIN[k]='url('+c.toDataURL()+')'}catch(e){return ''}}
+  function skin(l,w,h){var k=(l.ptype||'old')+'|'+(l.paper||'aged')+'|'+h+'|'+(l.id||'')+'|'+(l.to||'')+'|'+String(l.text||'').slice(0,400);if(SKIN[k])return SKIN[k];if(!window.__paint)return '';
+    try{var c=document.createElement('canvas');c.width=w;c.height=h;window.__paint(c.getContext('2d'),w,h,l.ptype||'old',PAPERS[l.paper]||PAPERS.aged);try{haze(c.getContext('2d'),l,w,h)}catch(e){}return SKIN[k]='url('+c.toDataURL()+')'}catch(e){return ''}}
+  /* كلام الرسالة على الورقة وهي تنفتح: يبين بس ما ينقرا (ظل ضبابي، لأن الآيفون ما يدعم فلتر الكانفس) */
+  function haze(x,l,w,h){var f=(FONTS[l.font]||FONTS.amiri)[1],y=70,M=62,far=w*3;x.save();x.direction='rtl';x.textAlign='right';x.textBaseline='alphabetic';
+    x.fillStyle='#000';x.shadowColor='rgba(45,28,14,.62)';x.shadowBlur=9;x.shadowOffsetX=far;
+    function line(t,size,bold){if(y>h-50)return;x.font=(bold?'700 ':'')+size+'px '+f;x.fillText(t,w-M-far,y);y+=size*1.75}
+    if(l.to)line('إلى: '+l.to,34,true);
+    String(l.text||'').split('\n').forEach(function(p){x.font='28px '+f;var cur='';p.split(' ').forEach(function(wd){var t=cur?cur+' '+wd:wd;if(cur&&x.measureText(t).width>w-M*2){line(cur,28);x.font='28px '+f;cur=wd}else cur=t});line(cur,28)});
+    var from=l.anon?'مجهول':(l.fromName||l.from||'');if(from)line('من: '+from,32,true);x.restore()}
   function dress(el,l){var u=skin(l,600,420);if(!el||!u)return;el.style.background=u+' center/100% 100% no-repeat';el.style.boxShadow='none'}
   function dressFold(d,l,i,n,h){var u=skin(l,600,800),f=d.querySelector('.fa');if(!f||!u)return;var at=n>1?i/(n-1)*100:0;
     f.style.background=u+' '+(h?'0 '+at+'%':at+'% 0')+'/'+(h?'100% '+n*100+'%':n*100+'% 100%')+' no-repeat';f.style.boxShadow='none'}
@@ -9788,7 +9795,7 @@ function read(i){var b=balls[i],t=b.name;
   root.collection('msgs').doc(String(i)).get().then(function(d){window.__dwsMsg($('db'),root.collection('msgs').doc(String(i)),d,b.uid===uid,uid)},function(){$('db').textContent='ما گدرت أفتحها. جرّب بعد شوية.'});
 }
 function tick(){if(!root)return;var s=Math.floor((OPEN-Date.now())/1000);
-  $('vid').hidden=!(s<=0||OWNER);
+  $('vid').hidden=!OWNER; /* تنزيل فيديو الشجرة لصاحبها بس */
   if(s>0&&s<=30)setTimeout(tick,OPEN-Date.now()+200);
   if(s>0){$('cd').textContent='تنفتح بعد '+Math.floor(s/86400)+' يوم و'+Math.floor(s/3600)%24+' ساعة و'+Math.floor(s/60)%60+' دقيقة';return}
   $('cd').textContent='انفتحت الشجرة! 🎉 اضغط على صندوقك';$('form').hidden=true;
@@ -10355,7 +10362,7 @@ function read(i){var b=balls[i],t=b.name;
   root.collection('msgs').doc(String(i)).get().then(function(d){window.__dwsMsg($('db'),root.collection('msgs').doc(String(i)),d,b.uid===uid,uid)},function(){$('db').textContent='ما گدرت أفتحها. جرّب بعد شوية.'});
 }
 function tick(){if(!root)return;var s=Math.floor((OPEN-Date.now())/1000);
-  $('vid').hidden=!(s<=0||OWNER);
+  $('vid').hidden=!OWNER; /* تنزيل فيديو الشجرة لصاحبها بس */
   if(s>0&&s<=30)setTimeout(tick,OPEN-Date.now()+200);
   if(s>0){$('cd').textContent='تنفتح بعد '+Math.floor(s/86400)+' يوم و'+Math.floor(s/3600)%24+' ساعة و'+Math.floor(s/60)%60+' دقيقة';return}
   $('cd').textContent='انفتحت الشجرة! 🎉 اضغط على صندوقك';$('form').hidden=true;
@@ -10900,7 +10907,7 @@ function read(i){var b=balls[i],t=b.name;
   root.collection('msgs').doc(String(i)).get().then(function(d){window.__dwsMsg($('db'),root.collection('msgs').doc(String(i)),d,b.uid===uid,uid)},function(){$('db').textContent='ما گدرت أفتحها. جرّب بعد شوية.'});
 }
 function tick(){if(!root)return;var s=Math.floor((OPEN-Date.now())/1000);
-  $('vid').hidden=!(s<=0||OWNER);
+  $('vid').hidden=!OWNER; /* تنزيل فيديو الشجرة لصاحبها بس */
   if(s>0&&s<=30)setTimeout(tick,OPEN-Date.now()+200);
   if(s>0){$('cd').textContent='تنفتح بعد '+Math.floor(s/86400)+' يوم و'+Math.floor(s/3600)%24+' ساعة و'+Math.floor(s/60)%60+' دقيقة';return}
   $('cd').textContent='انفتحت الشجرة! 🎉 اضغط على صندوقك';$('form').hidden=true;
@@ -11502,7 +11509,7 @@ function testButton(){
 function openBox(k){if(TYPE==='msg')openLetter(k);else if(TYPE==='toy')openToy(k)}
 function read(i){readMsg(i)}
 function tick(){if(!root)return;var s=Math.floor((OPEN-Date.now())/1000);
-  $('vid').hidden=!(s<=0||OWNER);
+  $('vid').hidden=!OWNER; /* تنزيل فيديو الشجرة لصاحبها بس */
   if(s>0&&s<=30)setTimeout(tick,OPEN-Date.now()+200);
   if(s>0){$('cd').textContent='تنفتح بعد '+Math.floor(s/86400)+' يوم و'+Math.floor(s/3600)%24+' ساعة و'+Math.floor(s/60)%60+' دقيقة';return}
   $('cd').textContent='انفتحت الشجرة! 🎉 اضغط على صندوقك';$('form').hidden=true;
@@ -12021,7 +12028,7 @@ host.id='yfBtn';host.style.cssText='display:block;position:relative;height:0';va
 var $=function(i){return sr.getElementById(i)},c=$('c'),x=c.getContext('2d'),W=720,H=1280,D=.7,I=6,list=[],t0=0,on=false,ac,cur=null,live=false,mine={},busy=false;
 function note(t){$('st').textContent=t}
 function isOpen(){return GSG&&Date.now()>=1798743600000} /* GSG تنفتح 31/12 الساعة 10 بالليل، والشجرة الثانية بدون موعد */
-function can(){return !GSG||owner||isOpen()}
+function can(){return !!owner} /* الفيلم يشوفه ويشغّله صاحب الشجرة بس */
 var snow=[];for(var i=0;i<70;i++)snow.push([Math.random()*W,Math.random()*H,1+Math.random()*3]);
 function txt(s,y,z,col){x.fillStyle=col;x.font='800 '+z+'px system-ui';x.textAlign='center';x.direction='rtl';x.fillText(s,W/2,y,W-60)}
 /* عنوان 2026: الأرقام تنزل وحدة وحدة، تلمع، وبالأخير تتناثر */
@@ -12242,8 +12249,8 @@ function fixOld(g,btn){var keys=Object.keys(g).filter(function(k){return isOld(g
    if(d.length>690000){fail++;return}
    return col.doc(first).set({uid:it.o.uid,img:'v:0/1:'+d,t:it.o.t}).then(function(){return Promise.all(it.ids.filter(function(id){return id!==first}).map(function(id){return col.doc(id).delete()}))}).then(function(){ok++})}).then(next,function(x){if(x&&x.code==='permission-denied')denied++;else fail++;next()})}
  next()}
-function ui(){themes();$('ab').hidden=!owner;$('ab').onclick=function(){if($('adm').textContent||$('adm').children.length)$('adm').textContent='';else manage()};tally();clearTimeout(openTimer);if(GSG&&!isOpen())openTimer=setTimeout(function(){ui();note('انفتح الفيلم. اختاروا أغنية واضغطوا شغّل.')},1798743600000-Date.now()+200);$('play').textContent='▶️ شغّل الفيلم';var k=can();['play','dl'].forEach(function(n){$(n).hidden=!k});$('sf').parentNode.hidden=!k;$('mix').hidden=!k||!$('au').getAttribute('src');if(!k)$('o').setAttribute('data-wait','1')}
-function loadMine(){return col.where('uid','==',uid).get().then(function(q){mine={};q.forEach(function(d){mine[d.id]=d.data()});thumbs();note('إضافاتك بالفيلم: '+count()+(can()?'':'. يوم 31 الساعة 10 بالليل تختارون أغنية ويطلعلكم الفيلم.'))},function(){note('ما گدرت أجيب صورك. تأكد من النت (أو من قواعد Firebase).')})}
+function ui(){themes();$('ab').hidden=!owner;$('ab').onclick=function(){if($('adm').textContent||$('adm').children.length)$('adm').textContent='';else manage()};tally();clearTimeout(openTimer);if(false)openTimer=setTimeout(function(){ui();note('انفتح الفيلم. اختاروا أغنية واضغطوا شغّل.')},1798743600000-Date.now()+200);$('play').textContent='▶️ شغّل الفيلم';var k=can();$('play').hidden=!k;$('dl').hidden=!k||!owner; /* تنزيل الفيلم لصاحب الشجرة بس */$('sf').parentNode.hidden=!k;$('mix').hidden=!k||!$('au').getAttribute('src');if(!k)$('o').setAttribute('data-wait','1')}
+function loadMine(){return col.where('uid','==',uid).get().then(function(q){mine={};q.forEach(function(d){mine[d.id]=d.data()});thumbs();note('إضافاتك بالفيلم: '+count()+(can()?'':'. انحفظت، وصاحب الشجرة يجمع الفيلم.'))},function(){note('ما گدرت أجيب صورك. تأكد من النت (أو من قواعد Firebase).')})}
 function small(f){return new Promise(function(ok,no){var r=new FileReader();r.onerror=no;r.onload=function(){var im=new Image();im.onerror=no;im.onload=function(){var k=document.createElement('canvas'),g=k.getContext('2d'),side=900,q=.78,d;
  do{var s=Math.min(1,side/Math.max(im.width,im.height));k.width=Math.round(im.width*s);k.height=Math.round(im.height*s);g.drawImage(im,0,0,k.width,k.height);d=k.toDataURL('image/jpeg',q);side*=.82;q-=.06}while(d.length>350000&&q>.4);ok(d)};im.src=r.result};r.readAsDataURL(f)})}
 $('f').onclick=function(){this.value=''};
@@ -12393,7 +12400,7 @@ function done(parts,type){var mime=(type||'video/webm').split(';')[0],name='gsg-
  $('save').appendChild(b);note('الفيديو جاهز.')}
 function help(){var key='yf_help_'+ref.id;try{if(localStorage.getItem(key))return}catch(e){}
  var t=['🎞️ <b>شلون يشتغل الفيلم</b>','📷 اضغط «أضف صور وفيديوهات» وضيف من 3 إلى 4 صور أو فيديوهات.'];
- t.push(can()?'🎵 اختار أغنية، واضغط «شغّل الفيلم» مرة حتى يتحمّل ومرة حتى يشتغل. وتگدر تنزّله.':'⏰ يوم 31 الساعة 10 بالليل تطلع أزرار الأغنية والتشغيل والتنزيل.');
+ if(can())t.push(can()?'🎵 اختار أغنية، واضغط «شغّل الفيلم» مرة حتى يتحمّل ومرة حتى يشتغل. ':'⏰ يوم 31 الساعة 10 بالليل تطلع أزرار الأغنية والتشغيل.');
  $('ht').innerHTML=t.join('<br>');$('help').hidden=false;$('ok').onclick=function(){$('help').hidden=true;try{localStorage.setItem(key,'1')}catch(e){}}}
 $('b').onclick=function(){help();all=null;loading=null;if(can())setTimeout(function(){if(!busy&&!rec)load().then(function(){note('الفيلم جاهز، اضغط «شغّل الفيلم».')},function(){})},300);$('o').hidden=false;$('b').hidden=true;live=true;ui();draw();loadMine()};
 $('o').onclick=function(e){if(rec||e.target.closest('button,label,input,a,#th,#help,#mix,#trim,#adm,#tp'))return;/* الضغط على أي مكان فارغ يرجّع للشجرة */$('o').hidden=true;$('b').hidden=false;live=false;on=false;$('au').pause();if(ac){ac.close();ac=null}};
