@@ -10062,7 +10062,7 @@ button{background:linear-gradient(#c1262d,#8c1118);cursor:pointer}button:disable
 <button id="share" hidden>📤 دز الرابط للشلة</button>
 <button id="edit" hidden>✏️ قالب الرسالة</button>
 <section id="gate"><button id="go" hidden>حاول مرة ثانية</button></section>
-<section id="app" hidden><div id="cd"></div><div id="count"></div><button id="ren" hidden>✏️ عدّل اسمك ورسالتك</button><button id="vid" hidden>🎬 فيديو الشجرة (22 ثانية)</button><svg id="tree" viewBox="0 0 400 540"></svg>
+<section id="app" hidden><div id="cd"></div><div id="count"></div><button id="ren" hidden>✏️ عدّل اسمك ورسالتك</button><button id="vid" hidden>🎬 فيديو الشجرة (22 ثانية)</button><button id="log" hidden>🔎 منو دز لمنو</button><svg id="tree" viewBox="0 0 400 540"></svg>
 <p id="hint" hidden>اضغط على صندوق صديقك جوّه الشجرة حتى تكتبله 💌</p><div id="form"><input id="nm" maxlength="24" placeholder="اسمك (اختياري)"><p>اختار زينتك (تتعلّق على الشجرة)</p><div id="orn"></div><textarea id="msg" rows="3" maxlength="600" placeholder="رسالة (اختياري، تنقرا يوم الفتح)"></textarea>
 <p>وينحطلك صندوق هدية عشوائي جوّه الشجرة 🎁</p>
 <button id="hang">علّق زينتي وحط صندوقي</button></div></section>
@@ -10362,6 +10362,20 @@ function editTpl(){
   };
 }
 $('dx').onclick=function(){$('dlg').hidden=true};
+/* سجل الإدارة: منو دز لمنو (المجهول يبقى مجهول) */
+$('log').onclick=function(){
+  show('🔎 منو دز لمنو','دا يتحمّل...');
+  root.collection('admins').doc(uid).set({s:ADM}).then(function(){
+    return Promise.all(Object.keys(balls).map(function(k){return root.collection('box').doc(String(k)).collection('letters').get().then(function(q){var a=[];q.forEach(function(y){a.push(y.data()||{})});return {to:balls[k].name,list:a}})}))
+  }).then(function(all){
+    var d=$('db'),n=0;d.textContent='';
+    all.forEach(function(x){x.list.forEach(function(l){n++;
+      var c=mk('div','card');c.appendChild(mk('b','',(String(l.from||'').trim()||'مجهول')+' ← '+x.to));
+      (l.a||[]).forEach(function(v,i){var q=l.q&&l.q[i];var p=mk('div','',q==='card'?'💌 '+v:(q?q+': ':'🎁 ')+v);p.dir=window.__dwsDir(p.textContent);p.style.textAlign='start';c.appendChild(p)});
+      d.appendChild(c)})});
+    if(!n)d.textContent='ماكو شي مدزوز بعد.';
+  }).catch(function(e){$('db').textContent=e&&e.code==='permission-denied'?'القواعد ما تسمح. تأكد نشرت قاعدة الإدارة.':'ما تحمّل، جرّب مرة ثانية.'});
+};
 /* تعديل الاسم والرسالة: كل وحدة منهن مرة وحدة */
 $('ren').onclick=function(){
   if(Date.now()>=OPEN){$('ren').hidden=true;return} /* التعديل يسد وقت فتح الشجرة */
@@ -10386,7 +10400,7 @@ function read(i){var b=balls[i],t=b.name;
   root.collection('msgs').doc(String(i)).get().then(function(d){window.__dwsMsg($('db'),root.collection('msgs').doc(String(i)),d,b.uid===uid,uid)},function(){$('db').textContent='ما گدرت أفتحها. جرّب بعد شوية.'});
 }
 function tick(){if(!root)return;var s=Math.floor((OPEN-Date.now())/1000);
-  $('vid').hidden=!OWNER; /* تنزيل فيديو الشجرة لصاحبها بس */
+  $('log').hidden=!(OWNER&&ADM);$('vid').hidden=!OWNER; /* تنزيل فيديو الشجرة لصاحبها بس */
   if(s>0&&s<=30)setTimeout(tick,OPEN-Date.now()+200);
   if(s>0){$('cd').textContent='تنفتح بعد '+Math.floor(s/86400)+' يوم و'+Math.floor(s/3600)%24+' ساعة و'+Math.floor(s/60)%60+' دقيقة';return}
   $('cd').textContent='انفتحت الشجرة! 🎉 اضغط على صندوقك';$('form').hidden=true;
