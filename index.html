@@ -9738,23 +9738,23 @@ function openBox(k){
   if(over){show('🎁 صندوق '+b.name,'انسدّ الصندوق. بس صاحبه يفتحه.');return}
   show('🎁 هدية لـ '+b.name,'دا يتحمّل...');
   col.doc(uid).get().then(function(y){return y.exists?y.data():{}},function(){return {}}).then(function(old){
-    var d=$('db');d.textContent='';if(old.e){d.textContent='عدّلت رسالتك مرة، وبعد ما تنعدل.';return}d.appendChild(mk('label','','اختار لحد 3 ألعاب'));
+    var d=$('db');d.textContent='';if(old.e===2){d.textContent='عدّلت رسالتك مرتين، وبعد ما تنعدل.';return}d.appendChild(mk('label','','اختار لحد 3 ألعاب'));
     var oq=old.q||[],picked=(old.a||[]).filter(function(v,i){return oq[i]!=='card'&&Object.prototype.hasOwnProperty.call(TA,v)}).slice(0,3),grid=mk('div','row');grid.style.flexWrap='wrap';d.appendChild(grid);
     TOYS.forEach(function(v){var btn=mk('button',picked.indexOf(v[0])>=0?'on':'');btn.innerHTML=toyArt(v[0]);btn.type='button';btn.title=v[1];btn.setAttribute('aria-label',v[1]);btn.style.cssText='width:64px;height:68px;padding:3px;background:#fff;border-radius:14px';
       btn.onclick=function(){var i=picked.indexOf(v[0]);if(i>=0)picked.splice(i,1);else if(picked.length<3)picked.push(v[0]);else return;btn.className=i>=0?'':'on'};grid.appendChild(btn)});
     d.appendChild(mk('label','','💌 البطاقة (اختياري)'));var card=mk('textarea');card.rows=3;card.maxLength=300;card.placeholder='اكتب كلمة حلوة ويّة هديتك';card.value=(old.a||[]).filter(function(v){return v&&!Object.prototype.hasOwnProperty.call(TA,v)}).join('\n');if(card.value.length>300)card.maxLength=card.value.length;card.dir=window.__dwsDir(card.value);card.style.textAlign='start';d.appendChild(card);
     d.appendChild(mk('label','','من (خليه فارغ إذا تريد تبقى مجهول)'));
     var f=mk('input');f.maxLength=24;var me=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];f.value=old.from!=null?old.from:(me!=null?balls[me].name:'');d.appendChild(f);
-    var s=mk('button','',old.a?'حفظ التعديل (مرة وحدة)':'حطها بالصندوق 🎁'),m=mk('p');d.appendChild(s);d.appendChild(m);
+    var s=mk('button','',old.a?(old.e?'حفظ التعديل (آخر مرة)':'حفظ التعديل (باقيلك مرتين)'):'حطها بالصندوق 🎁'),m=mk('p');d.appendChild(s);d.appendChild(m);
     s.onclick=function(){var text=card.value.trim();if(!picked.length&&!text){m.textContent='اختار لعبة أو اكتب بطاقة.';return}
       var names=picked.map(function(e){return (TOYS.filter(function(v){return v[0]===e})[0]||['',''])[1]});
       s.disabled=true;m.textContent='دا تنحط...';
-      col.doc(uid).set({...(old.a?{e:true}:{}),uid:uid,from:f.value.trim(),q:names.concat(text?['card']:[]),a:picked.concat(text?[text]:[])}).then(function(){m.textContent='انحطت بالصندوق ✓';s.hidden=true},function(e){m.textContent=why(e)}).then(function(){s.disabled=false})};
+      col.doc(uid).set({...(old.a?{e:old.e?2:true}:{}),uid:uid,from:f.value.trim(),q:names.concat(text?['card']:[]),a:picked.concat(text?[text]:[])}).then(function(){m.textContent='انحطت بالصندوق ✓';s.hidden=true},function(e){m.textContent=why(e)}).then(function(){s.disabled=false})};
   });
 }
 
 function why(e){var c=e&&e.code||'';return c==='permission-denied'?'Firebase رفضها: قواعد الأمان مو محدّثة (permission-denied).':'ما انحفظت. تأكد من الإنترنت'+(c?' ('+c+')':'')+'.'}
-function x_label(o){return o.a?'حفظ التعديل (مرة وحدة)':'حطها بالصندوق 🎁'}
+function x_label(o){return o.a?(o.e?'حفظ التعديل (آخر مرة)':'حفظ التعديل (باقيلك مرتين)'):'حطها بالصندوق 🎁'}
 function editTpl(){
   show('✏️ قالب الرسالة','');var d=$('db');
   function field(l,el){d.appendChild(mk('label','',l));d.appendChild(el);return el}
@@ -10305,23 +10305,23 @@ function openBox(k){
   if(over){show('🎁 صندوق '+b.name,'انسدّ الصندوق. بس صاحبه يفتحه.');return}
   show('🎁 هدية لـ '+b.name,'دا يتحمّل...');
   col.doc(uid).get().then(function(y){return y.exists?y.data():{}},function(){return {}}).then(function(old){
-    var d=$('db');d.textContent='';if(old.e){d.textContent='عدّلت رسالتك مرة، وبعد ما تنعدل.';return}d.appendChild(mk('label','','اختار لحد 3 ألعاب'));
+    var d=$('db');d.textContent='';if(old.e===2){d.textContent='عدّلت رسالتك مرتين، وبعد ما تنعدل.';return}d.appendChild(mk('label','','اختار لحد 3 ألعاب'));
     var oq=old.q||[],picked=(old.a||[]).filter(function(v,i){return oq[i]!=='card'&&Object.prototype.hasOwnProperty.call(TA,v)}).slice(0,3),grid=mk('div','row');grid.style.flexWrap='wrap';d.appendChild(grid);
     TOYS.forEach(function(v){var btn=mk('button',picked.indexOf(v[0])>=0?'on':'');btn.innerHTML=toyArt(v[0]);btn.type='button';btn.title=v[1];btn.setAttribute('aria-label',v[1]);btn.style.cssText='width:64px;height:68px;padding:3px;background:#fff;border-radius:14px';
       btn.onclick=function(){var i=picked.indexOf(v[0]);if(i>=0)picked.splice(i,1);else if(picked.length<3)picked.push(v[0]);else return;btn.className=i>=0?'':'on'};grid.appendChild(btn)});
     d.appendChild(mk('label','','💌 البطاقة (اختياري)'));var card=mk('textarea');card.rows=3;card.maxLength=300;card.placeholder='اكتب كلمة حلوة ويّة هديتك';card.value=(old.a||[]).filter(function(v){return v&&!Object.prototype.hasOwnProperty.call(TA,v)}).join('\n');if(card.value.length>300)card.maxLength=card.value.length;card.dir=window.__dwsDir(card.value);card.style.textAlign='start';d.appendChild(card);
     d.appendChild(mk('label','','من (خليه فارغ إذا تريد تبقى مجهول)'));
     var f=mk('input');f.maxLength=24;var me=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];f.value=old.from!=null?old.from:(me!=null?balls[me].name:'');d.appendChild(f);
-    var s=mk('button','',old.a?'حفظ التعديل (مرة وحدة)':'حطها بالصندوق 🎁'),m=mk('p');d.appendChild(s);d.appendChild(m);
+    var s=mk('button','',old.a?(old.e?'حفظ التعديل (آخر مرة)':'حفظ التعديل (باقيلك مرتين)'):'حطها بالصندوق 🎁'),m=mk('p');d.appendChild(s);d.appendChild(m);
     s.onclick=function(){var text=card.value.trim();if(!picked.length&&!text){m.textContent='اختار لعبة أو اكتب بطاقة.';return}
       var names=picked.map(function(e){return (TOYS.filter(function(v){return v[0]===e})[0]||['',''])[1]});
       s.disabled=true;m.textContent='دا تنحط...';
-      col.doc(uid).set({...(old.a?{e:true}:{}),uid:uid,from:f.value.trim(),q:names.concat(text?['card']:[]),a:picked.concat(text?[text]:[])}).then(function(){m.textContent='انحطت بالصندوق ✓';s.hidden=true},function(e){m.textContent=why(e)}).then(function(){s.disabled=false})};
+      col.doc(uid).set({...(old.a?{e:old.e?2:true}:{}),uid:uid,from:f.value.trim(),q:names.concat(text?['card']:[]),a:picked.concat(text?[text]:[])}).then(function(){m.textContent='انحطت بالصندوق ✓';s.hidden=true},function(e){m.textContent=why(e)}).then(function(){s.disabled=false})};
   });
 }
 
 function why(e){var c=e&&e.code||'';return c==='permission-denied'?'Firebase رفضها: قواعد الأمان مو محدّثة (permission-denied).':'ما انحفظت. تأكد من الإنترنت'+(c?' ('+c+')':'')+'.'}
-function x_label(o){return o.a?'حفظ التعديل (مرة وحدة)':'حطها بالصندوق 🎁'}
+function x_label(o){return o.a?(o.e?'حفظ التعديل (آخر مرة)':'حفظ التعديل (باقيلك مرتين)'):'حطها بالصندوق 🎁'}
 function editTpl(){
   show('✏️ قالب الرسالة','');var d=$('db');
   function field(l,el){d.appendChild(mk('label','',l));d.appendChild(el);return el}
@@ -10869,18 +10869,18 @@ function openBox(k){
   if(over){show('🎁 صندوق '+b.name,'انسدّ الصندوق. بس صاحبه يفتحه.');return}
   show('🎁 هدية لـ '+b.name,'دا يتحمّل...');
   col.doc(uid).get().then(function(y){return y.exists?y.data():{}},function(){return {}}).then(function(old){
-    var d=$('db');d.textContent='';if(old.e){d.textContent='عدّلت رسالتك مرة، وبعد ما تنعدل.';return}d.appendChild(mk('label','','اختار لحد 3 ألعاب'));
+    var d=$('db');d.textContent='';if(old.e===2){d.textContent='عدّلت رسالتك مرتين، وبعد ما تنعدل.';return}d.appendChild(mk('label','','اختار لحد 3 ألعاب'));
     var oq=old.q||[],picked=(old.a||[]).filter(function(v,i){return oq[i]!=='card'&&Object.prototype.hasOwnProperty.call(TA,v)}).slice(0,3),grid=mk('div','row');grid.style.flexWrap='wrap';d.appendChild(grid);
     TOYS.forEach(function(v){var btn=mk('button',picked.indexOf(v[0])>=0?'on':'');btn.innerHTML=toyArt(v[0]);btn.type='button';btn.title=v[1];btn.setAttribute('aria-label',v[1]);btn.style.cssText='width:64px;height:68px;padding:3px;background:#fff;border-radius:14px';
       btn.onclick=function(){var i=picked.indexOf(v[0]);if(i>=0)picked.splice(i,1);else if(picked.length<3)picked.push(v[0]);else return;btn.className=i>=0?'':'on'};grid.appendChild(btn)});
     d.appendChild(mk('label','','💌 البطاقة (اختياري)'));var card=mk('textarea');card.rows=3;card.maxLength=300;card.placeholder='اكتب كلمة حلوة ويّة هديتك';card.value=(old.a||[]).filter(function(v){return v&&!Object.prototype.hasOwnProperty.call(TA,v)}).join('\n');if(card.value.length>300)card.maxLength=card.value.length;card.dir=window.__dwsDir(card.value);card.style.textAlign='start';d.appendChild(card);
     d.appendChild(mk('label','','من (خليه فارغ إذا تريد تبقى مجهول)'));
     var f=mk('input');f.maxLength=24;var me=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];f.value=old.from!=null?old.from:(me!=null?balls[me].name:'');d.appendChild(f);
-    var s=mk('button','',old.a?'حفظ التعديل (مرة وحدة)':'حطها بالصندوق 🎁'),m=mk('p');d.appendChild(s);d.appendChild(m);
+    var s=mk('button','',old.a?(old.e?'حفظ التعديل (آخر مرة)':'حفظ التعديل (باقيلك مرتين)'):'حطها بالصندوق 🎁'),m=mk('p');d.appendChild(s);d.appendChild(m);
     s.onclick=function(){var text=card.value.trim();if(!picked.length&&!text){m.textContent='اختار لعبة أو اكتب بطاقة.';return}
       var names=picked.map(function(e){return (TOYS.filter(function(v){return v[0]===e})[0]||['',''])[1]});
       s.disabled=true;m.textContent='دا تنحط...';
-      col.doc(uid).set({...(old.a?{e:true}:{}),uid:uid,from:f.value.trim(),q:names.concat(text?['card']:[]),a:picked.concat(text?[text]:[])}).then(function(){m.textContent='انحطت بالصندوق ✓';s.hidden=true},function(e){m.textContent=why(e)}).then(function(){s.disabled=false})};
+      col.doc(uid).set({...(old.a?{e:old.e?2:true}:{}),uid:uid,from:f.value.trim(),q:names.concat(text?['card']:[]),a:picked.concat(text?[text]:[])}).then(function(){m.textContent='انحطت بالصندوق ✓';s.hidden=true},function(e){m.textContent=why(e)}).then(function(){s.disabled=false})};
   });
 }
 function why(e){var c=e&&e.code||'';return c==='permission-denied'?'Firebase رفضها: قواعد الأمان مو محدّثة (permission-denied).':'ما انحفظت. تأكد من الإنترنت'+(c?' ('+c+')':'')+'.'}
@@ -11424,18 +11424,18 @@ function openToy(k){
   if(over){show('🎁 صندوق '+b.name,'انسدّ الصندوق. بس صاحبه يفتحه.');return}
   show('🎁 هدية لـ '+b.name,'دا يتحمّل...');
   col.doc(uid).get().then(function(y){return y.exists?y.data():{}},function(){return {}}).then(function(old){
-    var d=$('db');d.textContent='';if(old.e){d.textContent='عدّلت رسالتك مرة، وبعد ما تنعدل.';return}d.appendChild(mk('label','','اختار لحد 3 ألعاب'));
+    var d=$('db');d.textContent='';if(old.e===2){d.textContent='عدّلت رسالتك مرتين، وبعد ما تنعدل.';return}d.appendChild(mk('label','','اختار لحد 3 ألعاب'));
     var oq=old.q||[],picked=(old.a||[]).filter(function(v,i){return oq[i]!=='card'&&Object.prototype.hasOwnProperty.call(TA,v)}).slice(0,3),grid=mk('div','row');grid.style.flexWrap='wrap';d.appendChild(grid);
     TOYS.forEach(function(v){var btn=mk('button',picked.indexOf(v[0])>=0?'on':'');btn.innerHTML=toyArt(v[0]);btn.type='button';btn.title=v[1];btn.setAttribute('aria-label',v[1]);btn.style.cssText='width:64px;height:68px;padding:3px;background:#fff;border-radius:14px';
       btn.onclick=function(){var i=picked.indexOf(v[0]);if(i>=0)picked.splice(i,1);else if(picked.length<3)picked.push(v[0]);else return;btn.className=i>=0?'':'on'};grid.appendChild(btn)});
     d.appendChild(mk('label','','💌 البطاقة (اختياري)'));var card=mk('textarea');card.rows=3;card.maxLength=300;card.placeholder='اكتب كلمة حلوة ويّة هديتك';card.value=(old.a||[]).filter(function(v){return v&&!Object.prototype.hasOwnProperty.call(TA,v)}).join('\n');if(card.value.length>300)card.maxLength=card.value.length;card.dir=window.__dwsDir(card.value);card.style.textAlign='start';d.appendChild(card);
     d.appendChild(mk('label','','من (خليه فارغ إذا تريد تبقى مجهول)'));
     var f=mk('input');f.maxLength=24;var me=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];f.value=old.from!=null?old.from:(me!=null?balls[me].name:'');d.appendChild(f);
-    var s=mk('button','',old.a?'حفظ التعديل (مرة وحدة)':'حطها بالصندوق 🎁'),m=mk('p');d.appendChild(s);d.appendChild(m);
+    var s=mk('button','',old.a?(old.e?'حفظ التعديل (آخر مرة)':'حفظ التعديل (باقيلك مرتين)'):'حطها بالصندوق 🎁'),m=mk('p');d.appendChild(s);d.appendChild(m);
     s.onclick=function(){var text=card.value.trim();if(!picked.length&&!text){m.textContent='اختار لعبة أو اكتب بطاقة.';return}
       var names=picked.map(function(e){return (TOYS.filter(function(v){return v[0]===e})[0]||['',''])[1]});
       s.disabled=true;m.textContent='دا تنحط...';
-      col.doc(uid).set({...(old.a?{e:true}:{}),uid:uid,from:f.value.trim(),q:names.concat(text?['card']:[]),a:picked.concat(text?[text]:[])}).then(function(){m.textContent='انحطت بالصندوق ✓';s.hidden=true},function(e){m.textContent=why(e)}).then(function(){s.disabled=false})};
+      col.doc(uid).set({...(old.a?{e:old.e?2:true}:{}),uid:uid,from:f.value.trim(),q:names.concat(text?['card']:[]),a:picked.concat(text?[text]:[])}).then(function(){m.textContent='انحطت بالصندوق ✓';s.hidden=true},function(e){m.textContent=why(e)}).then(function(){s.disabled=false})};
   });
 }
 function why(e){var c=e&&e.code||'';return c==='permission-denied'?'Firebase رفضها: قواعد الأمان مو محدّثة (permission-denied).':'ما انحفظت. تأكد من الإنترنت'+(c?' ('+c+')':'')+'.'}
@@ -11473,7 +11473,7 @@ function openLetter(k){
   if(over){show('🎁 صندوق '+b.name,'انسدّت الكتابة. بس صاحب الصندوق يفتحه.');return}
   show(tpl.emoji+' '+tpl.title+' · '+b.name,'دا يتحمّل...');$('dlg').firstElementChild.style.background=tpl.color;
   col.doc(uid).get().then(function(x){return x.exists?x.data():{}},function(){return {}}).then(function(old){
-    var d=$('db');d.textContent='';if(old.e){d.textContent='عدّلت رسالتك مرة، وبعد ما تنعدل.';return}var T=tpl,areas=T.q.map(function(q,i){d.appendChild(mk('label','',q));var a=mk('textarea');a.rows=2;a.maxLength=400;a.value=(old.a&&old.a[i])||'';d.appendChild(a);return a});
+    var d=$('db');d.textContent='';if(old.e===2){d.textContent='عدّلت رسالتك مرتين، وبعد ما تنعدل.';return}var T=tpl,areas=T.q.map(function(q,i){d.appendChild(mk('label','',q));var a=mk('textarea');a.rows=2;a.maxLength=400;a.value=(old.a&&old.a[i])||'';a.dir=window.__dwsDir(a.value);a.style.textAlign='start';d.appendChild(a);return a});
     d.appendChild(mk('label','',T.anon?'من (خليه فارغ إذا تريد تبقى مجهول)':'من'));
     var f=mk('input');f.maxLength=24;var me=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];f.value=old.from!=null?old.from:(me!=null?balls[me].name:'');d.appendChild(f);
     var s=mk('button','',x_label(old)),m=mk('p');d.appendChild(s);d.appendChild(m);
@@ -11481,10 +11481,10 @@ function openLetter(k){
       if(!ans.some(Boolean)){m.textContent='اكتب شي أول.';return}
       if(!T.anon&&!from){m.textContent='اكتب اسمك.';return}
       s.disabled=true;m.textContent='دا تنحفظ...';
-      col.doc(uid).set({...(old.a?{e:true}:{}),uid:uid,from:from,q:T.q,a:ans}).then(function(){m.textContent='انحطت بالصندوق ✓';s.hidden=true},function(e){m.textContent=why(e)}).then(function(){s.disabled=false})};
+      col.doc(uid).set({...(old.a?{e:old.e?2:true}:{}),uid:uid,from:from,q:T.q,a:ans}).then(function(){m.textContent='انحطت بالصندوق ✓';s.hidden=true},function(e){m.textContent=why(e)}).then(function(){s.disabled=false})};
   });
 }
-function x_label(o){return o.a?'حفظ التعديل (مرة وحدة)':'حطها بالصندوق 🎁'}
+function x_label(o){return o.a?(o.e?'حفظ التعديل (آخر مرة)':'حفظ التعديل (باقيلك مرتين)'):'حطها بالصندوق 🎁'}
 function readMsg(i){var b=balls[i],t=b.name;
   if(TEST&&b.fake){show(t,b.fake);return}
   if(Date.now()<OPEN&&b.uid!==uid){show(t,'الرسالة مقفولة لحد يوم الفتح 🔒\nوإذا تريد تكتبله، اضغط على صندوقه جوّه الشجرة 🎁');return}
