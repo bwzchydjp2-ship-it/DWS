@@ -9871,9 +9871,9 @@ function makeVideo(){
   recording=true;$('vid').disabled=true;show('🎬 فيديو الشجرة','دا يتسجّل... خلي الصفحة مفتوحة 22 ثانية.');
   function fail(){recording=false;$('vid').disabled=false;$('db').textContent='ما گدرت أسوي الفيديو. جرّب مرة ثانية.'}
   treeImage().then(function(im){
-    var x=cv.getContext('2d'),type=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0];
-    var ro={videoBitsPerSecond:12000000};if(type)ro.mimeType=type;
-    var rec=new MediaRecorder(cv.captureStream(30),ro),parts=[],t0=null;
+    var x=cv.getContext('2d'),type=['video/mp4;codecs=avc1.64002A','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0];
+    var ro={videoBitsPerSecond:20000000};if(type)ro.mimeType=type;
+    var rec=new MediaRecorder(cv.captureStream(60),ro),parts=[],t0=null;
     x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
     var k=Math.min(720/im.width,1130/im.height),w=im.width*k,h=im.height*k,ox=(720-w)/2,oy=Math.max(140,Math.min(150+(1100-h)/2,1280-h)),u=w/400,R=Math.random;
     var bg=x.createLinearGradient(0,0,0,1280);bg.addColorStop(0,'#030816');bg.addColorStop(.55,'#0d1f45');bg.addColorStop(1,'#1c3362');
@@ -10438,9 +10438,9 @@ function makeVideo(){
   recording=true;$('vid').disabled=true;show('🎬 فيديو الشجرة','دا يتسجّل... خلي الصفحة مفتوحة 22 ثانية.');
   function fail(){recording=false;$('vid').disabled=false;$('db').textContent='ما گدرت أسوي الفيديو. جرّب مرة ثانية.'}
   treeImage().then(function(im){
-    var x=cv.getContext('2d'),type=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0];
-    var ro={videoBitsPerSecond:12000000};if(type)ro.mimeType=type;
-    var rec=new MediaRecorder(cv.captureStream(30),ro),parts=[],t0=null;
+    var x=cv.getContext('2d'),type=['video/mp4;codecs=avc1.64002A','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0];
+    var ro={videoBitsPerSecond:20000000};if(type)ro.mimeType=type;
+    var rec=new MediaRecorder(cv.captureStream(60),ro),parts=[],t0=null;
     x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
     var k=Math.min(720/im.width,1130/im.height),w=im.width*k,h=im.height*k,ox=(720-w)/2,oy=Math.max(140,Math.min(150+(1100-h)/2,1280-h)),u=w/400,R=Math.random;
     var bg=x.createLinearGradient(0,0,0,1280);bg.addColorStop(0,'#030816');bg.addColorStop(.55,'#0d1f45');bg.addColorStop(1,'#1c3362');
@@ -10983,9 +10983,9 @@ function makeVideo(){
   recording=true;$('vid').disabled=true;show('🎬 فيديو الشجرة','دا يتسجّل... خلي الصفحة مفتوحة 22 ثانية.');
   function fail(){recording=false;$('vid').disabled=false;$('db').textContent='ما گدرت أسوي الفيديو. جرّب مرة ثانية.'}
   treeImage().then(function(im){
-    var x=cv.getContext('2d'),type=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0];
-    var ro={videoBitsPerSecond:12000000};if(type)ro.mimeType=type;
-    var rec=new MediaRecorder(cv.captureStream(30),ro),parts=[],t0=null;
+    var x=cv.getContext('2d'),type=['video/mp4;codecs=avc1.64002A','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0];
+    var ro={videoBitsPerSecond:20000000};if(type)ro.mimeType=type;
+    var rec=new MediaRecorder(cv.captureStream(60),ro),parts=[],t0=null;
     x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
     var k=Math.min(720/im.width,1130/im.height),w=im.width*k,h=im.height*k,ox=(720-w)/2,oy=Math.max(140,Math.min(150+(1100-h)/2,1280-h)),u=w/400,R=Math.random;
     var bg=x.createLinearGradient(0,0,0,1280);bg.addColorStop(0,'#030816');bg.addColorStop(.55,'#0d1f45');bg.addColorStop(1,'#1c3362');
@@ -11620,9 +11620,9 @@ function makeVideo(){
   recording=true;$('vid').disabled=true;show('🎬 فيديو الشجرة','دا يتسجّل... خلي الصفحة مفتوحة 22 ثانية.');
   function fail(){recording=false;$('vid').disabled=false;$('db').textContent='ما گدرت أسوي الفيديو. جرّب مرة ثانية.'}
   treeImage().then(function(im){
-    var x=cv.getContext('2d'),type=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0];
-    var ro={videoBitsPerSecond:12000000};if(type)ro.mimeType=type;
-    var rec=new MediaRecorder(cv.captureStream(30),ro),parts=[],t0=null;
+    var x=cv.getContext('2d'),type=['video/mp4;codecs=avc1.64002A','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0];
+    var ro={videoBitsPerSecond:20000000};if(type)ro.mimeType=type;
+    var rec=new MediaRecorder(cv.captureStream(60),ro),parts=[],t0=null;
     x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
     var k=Math.min(720/im.width,1130/im.height),w=im.width*k,h=im.height*k,ox=(720-w)/2,oy=Math.max(140,Math.min(150+(1100-h)/2,1280-h)),u=w/400,R=Math.random;
     var bg=x.createLinearGradient(0,0,0,1280);bg.addColorStop(0,'#030816');bg.addColorStop(.55,'#0d1f45');bg.addColorStop(1,'#1c3362');
@@ -12195,7 +12195,7 @@ function end0(v,t){/* تنكتب حرف حرف */
   if(nc<=msg.length&&Math.floor(t*3)%2===0)x.fillRect(-fw/2+x.measureText(msg.slice(0,nc)).width+4,-56,4,66);x.restore();
   x.save();x.direction='ltr';x.textAlign='center';x.font='900 64px '+YF;x.fillStyle='#d9b65a';x.globalAlpha=clamp((v-.3-msg.length*.14)/.6);x.fillText('GSG',W/2,H/2+110);x.restore()}
 function draw(){
- if(rec){var tn=performance.now();if(tn-lastF<28&&live){requestAnimationFrame(draw);return}lastF=tn}
+ if(rec){var tn=performance.now();if(tn-lastF<14&&live){requestAnimationFrame(draw);return}lastF=tn}
  var t=on?(performance.now()-t0)/1000:0,end=I+total();
  x.setTransform(c.width/W,0,0,c.height/H,0,0);
  x.globalAlpha=1;
@@ -12386,11 +12386,11 @@ $('dl').onclick=function(){if(rec)return;var AC=window.AudioContext||window.webk
  if(!song){note('اختار أغنيتك أول، حتى تتسجّل ويه الفيلم.');return}
  on=false;$('au').pause();if(ac)ac.close();ac=new AC();ac.resume();$('save').innerHTML='';rec=true;busyRec(true);
  load().then(function(){var buf=song.arrayBuffer().then(function(b){return new Promise(function(ok,no){ac.decodeAudioData(b,ok,no)})}).catch(function(){note('ما گدرت أقرأ هاي الأغنية. جرّب ملف mp3 أو m4a.');throw 1});
-  return buf.then(function(b){if(!rec||!live)throw 0;list=mix(all);var sec=I+total()+8,dest=ac.createMediaStreamDestination(),stream=(c.width=720,c.height=1280,c.captureStream(30)),parts=[];
+  return buf.then(function(b){if(!rec||!live)throw 0;list=mix(all);var sec=I+total()+8,dest=ac.createMediaStreamDestination(),stream=(c.width=1080,c.height=1920,c.captureStream(60)),parts=[];
    dest.stream.getAudioTracks().forEach(function(t){stream.addTrack(t)});
-   var type=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0];
-   c.width=720;c.height=1280;
-   rec=new MediaRecorder(stream,type?{mimeType:type,videoBitsPerSecond:6000000}:{});
+   var type=['video/mp4;codecs=avc1.64002A,mp4a.40.2','video/mp4;codecs=avc1.42E02A,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0];
+   c.width=1080;c.height=1920;
+   rec=new MediaRecorder(stream,type?{mimeType:type,videoBitsPerSecond:20000000,audioBitsPerSecond:192000}:{});
    rec.ondataavailable=function(e){if(e.data.size)parts.push(e.data)};
    rec.onstop=function(){clearTimeout(timer);var stopped=!live;rec=null;busyRec(false);on=false;c.width=720;c.height=1280;if(!stopped)done(parts,type)};
    rec.start(1000);start(true);
