@@ -9361,17 +9361,19 @@ function panel(){
 </script>
 <script>
 /* صاحب الرسالة يعدّلها مرة وحدة */
+window.__dwsDir=function(v){var m=String(v||'').match(/\p{L}/u);return m&&!/[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(m[0])?'ltr':'rtl'};
+document.addEventListener('input',function(e){var t=e.target;if(t&&t.tagName==='TEXTAREA'&&!t.classList.contains('tw')){t.dir=window.__dwsDir(t.value);t.style.textAlign='start'}},true);
 window.__dwsMsg=function(box,ref,d,mine,uid){
   var o=d.exists?d.data():{},text=o.text||'';
-  box.textContent=text||'ما كتب رسالة.';
+  var sh=document.createElement('div');sh.textContent=text||'ما كتب رسالة.';sh.dir=window.__dwsDir(sh.textContent);sh.style.textAlign='start';box.textContent='';box.appendChild(sh);
   if(!mine||Date.now()>=1798686000000)return;
   var t=document.createElement('textarea'),b=document.createElement('button');
-  t.rows=3;t.maxLength=600;t.value=text;
+  t.rows=3;t.maxLength=600;t.value=text;t.dir=window.__dwsDir(text);t.style.textAlign='start';
   b.textContent=text?'حفظ التعديل':'حفظ الرسالة';
   b.onclick=function(){
     var v=t.value.trim();if(!v||v===text)return;b.disabled=true;
     var n={uid:uid,text:v};
-    ref.set(n).then(function(){text=v;box.firstChild.textContent=v;b.disabled=false;b.textContent='انحفظت ✓ (تگدر تعدّل بعد)'},function(){b.disabled=false;b.textContent='ما انحفظت، جرّب مرة ثانية'});
+    ref.set(n).then(function(){text=v;box.firstChild.textContent=v;box.firstChild.dir=window.__dwsDir(v);b.disabled=false;b.textContent='انحفظت ✓ (تگدر تعدّل بعد)'},function(){b.disabled=false;b.textContent='ما انحفظت، جرّب مرة ثانية'});
   };
   box.appendChild(t);box.appendChild(b);
 };
@@ -9717,9 +9719,9 @@ function openBox(k){
       var wrap=mk('div');wrap.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:10px 0';
       q.forEach(function(y){var i=n++,l=y.data(),c=mk('div','card');c.setAttribute('data-uid',l.from&&l.uid||'');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
         var row=mk('div','gifts'),note='';(l.a||[]).forEach(function(v,i){if(l.q&&l.q[i]==='card'){note=v;return}
-          var g=mk('figure');if(Object.prototype.hasOwnProperty.call(TA,v))g.innerHTML=toyArt(v);else g.appendChild(mk('span','',v));g.appendChild(mk('figcaption','',l.q&&l.q[i]||''));row.appendChild(g)});
+          var g=mk('figure');if(Object.prototype.hasOwnProperty.call(TA,v))g.innerHTML=toyArt(v);else var sp=mk('span','',v);sp.dir=window.__dwsDir(v);g.appendChild(sp);g.appendChild(mk('figcaption','',l.q&&l.q[i]||''));row.appendChild(g)});
         if(row.children.length)c.appendChild(row);
-        if(note){var t=mk('div','note');t.appendChild(mk('b','','💌 بطاقة'));t.appendChild(mk('div','',note));c.appendChild(t)}
+        if(note){var t=mk('div','note');t.appendChild(mk('b','','💌 بطاقة'));var nd=mk('div','',note);nd.dir=window.__dwsDir(note);nd.style.textAlign='start';t.appendChild(nd);c.appendChild(t)}
         c.hidden=true;c.style.width='100%';
         var clr=[['#c1121f','#ffd34d'],['#1d6b3a','#ff5a5a'],['#1f4e9c','#ffe08a'],['#7a2e8e','#8ff0c0']][i%4];
         var bx=mk('button');bx.type='button';bx.style.cssText='width:112px;padding:6px;margin:0;background:transparent;border:0;box-shadow:none;cursor:pointer';
@@ -9740,7 +9742,7 @@ function openBox(k){
     var oq=old.q||[],picked=(old.a||[]).filter(function(v,i){return oq[i]!=='card'&&Object.prototype.hasOwnProperty.call(TA,v)}).slice(0,3),grid=mk('div','row');grid.style.flexWrap='wrap';d.appendChild(grid);
     TOYS.forEach(function(v){var btn=mk('button',picked.indexOf(v[0])>=0?'on':'');btn.innerHTML=toyArt(v[0]);btn.type='button';btn.title=v[1];btn.setAttribute('aria-label',v[1]);btn.style.cssText='width:64px;height:68px;padding:3px;background:#fff;border-radius:14px';
       btn.onclick=function(){var i=picked.indexOf(v[0]);if(i>=0)picked.splice(i,1);else if(picked.length<3)picked.push(v[0]);else return;btn.className=i>=0?'':'on'};grid.appendChild(btn)});
-    d.appendChild(mk('label','','💌 البطاقة (اختياري)'));var card=mk('textarea');card.rows=3;card.maxLength=300;card.placeholder='اكتب كلمة حلوة ويّة هديتك';card.value=(old.a||[]).filter(function(v){return v&&!Object.prototype.hasOwnProperty.call(TA,v)}).join('\n');if(card.value.length>300)card.maxLength=card.value.length;d.appendChild(card);
+    d.appendChild(mk('label','','💌 البطاقة (اختياري)'));var card=mk('textarea');card.rows=3;card.maxLength=300;card.placeholder='اكتب كلمة حلوة ويّة هديتك';card.value=(old.a||[]).filter(function(v){return v&&!Object.prototype.hasOwnProperty.call(TA,v)}).join('\n');if(card.value.length>300)card.maxLength=card.value.length;card.dir=window.__dwsDir(card.value);card.style.textAlign='start';d.appendChild(card);
     d.appendChild(mk('label','','من (خليه فارغ إذا تريد تبقى مجهول)'));
     var f=mk('input');f.maxLength=24;var me=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];f.value=old.from!=null?old.from:(me!=null?balls[me].name:'');d.appendChild(f);
     var s=mk('button','',old.a?'حفظ التعديل (مرة وحدة)':'حطها بالصندوق 🎁'),m=mk('p');d.appendChild(s);d.appendChild(m);
@@ -10284,9 +10286,9 @@ function openBox(k){
       var wrap=mk('div');wrap.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:10px 0';
       q.forEach(function(y){var i=n++,l=y.data(),c=mk('div','card');c.setAttribute('data-uid',l.from&&l.uid||'');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
         var row=mk('div','gifts'),note='';(l.a||[]).forEach(function(v,i){if(l.q&&l.q[i]==='card'){note=v;return}
-          var g=mk('figure');if(Object.prototype.hasOwnProperty.call(TA,v))g.innerHTML=toyArt(v);else g.appendChild(mk('span','',v));g.appendChild(mk('figcaption','',l.q&&l.q[i]||''));row.appendChild(g)});
+          var g=mk('figure');if(Object.prototype.hasOwnProperty.call(TA,v))g.innerHTML=toyArt(v);else var sp=mk('span','',v);sp.dir=window.__dwsDir(v);g.appendChild(sp);g.appendChild(mk('figcaption','',l.q&&l.q[i]||''));row.appendChild(g)});
         if(row.children.length)c.appendChild(row);
-        if(note){var t=mk('div','note');t.appendChild(mk('b','','💌 بطاقة'));t.appendChild(mk('div','',note));c.appendChild(t)}
+        if(note){var t=mk('div','note');t.appendChild(mk('b','','💌 بطاقة'));var nd=mk('div','',note);nd.dir=window.__dwsDir(note);nd.style.textAlign='start';t.appendChild(nd);c.appendChild(t)}
         c.hidden=true;c.style.width='100%';
         var clr=[['#c1121f','#ffd34d'],['#1d6b3a','#ff5a5a'],['#1f4e9c','#ffe08a'],['#7a2e8e','#8ff0c0']][i%4];
         var bx=mk('button');bx.type='button';bx.style.cssText='width:112px;padding:6px;margin:0;background:transparent;border:0;box-shadow:none;cursor:pointer';
@@ -10307,7 +10309,7 @@ function openBox(k){
     var oq=old.q||[],picked=(old.a||[]).filter(function(v,i){return oq[i]!=='card'&&Object.prototype.hasOwnProperty.call(TA,v)}).slice(0,3),grid=mk('div','row');grid.style.flexWrap='wrap';d.appendChild(grid);
     TOYS.forEach(function(v){var btn=mk('button',picked.indexOf(v[0])>=0?'on':'');btn.innerHTML=toyArt(v[0]);btn.type='button';btn.title=v[1];btn.setAttribute('aria-label',v[1]);btn.style.cssText='width:64px;height:68px;padding:3px;background:#fff;border-radius:14px';
       btn.onclick=function(){var i=picked.indexOf(v[0]);if(i>=0)picked.splice(i,1);else if(picked.length<3)picked.push(v[0]);else return;btn.className=i>=0?'':'on'};grid.appendChild(btn)});
-    d.appendChild(mk('label','','💌 البطاقة (اختياري)'));var card=mk('textarea');card.rows=3;card.maxLength=300;card.placeholder='اكتب كلمة حلوة ويّة هديتك';card.value=(old.a||[]).filter(function(v){return v&&!Object.prototype.hasOwnProperty.call(TA,v)}).join('\n');if(card.value.length>300)card.maxLength=card.value.length;d.appendChild(card);
+    d.appendChild(mk('label','','💌 البطاقة (اختياري)'));var card=mk('textarea');card.rows=3;card.maxLength=300;card.placeholder='اكتب كلمة حلوة ويّة هديتك';card.value=(old.a||[]).filter(function(v){return v&&!Object.prototype.hasOwnProperty.call(TA,v)}).join('\n');if(card.value.length>300)card.maxLength=card.value.length;card.dir=window.__dwsDir(card.value);card.style.textAlign='start';d.appendChild(card);
     d.appendChild(mk('label','','من (خليه فارغ إذا تريد تبقى مجهول)'));
     var f=mk('input');f.maxLength=24;var me=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];f.value=old.from!=null?old.from:(me!=null?balls[me].name:'');d.appendChild(f);
     var s=mk('button','',old.a?'حفظ التعديل (مرة وحدة)':'حطها بالصندوق 🎁'),m=mk('p');d.appendChild(s);d.appendChild(m);
@@ -10848,9 +10850,9 @@ function openBox(k){
       var wrap=mk('div');wrap.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:10px 0';
       q.forEach(function(y){var i=n++,l=y.data(),c=mk('div','card');c.setAttribute('data-uid',l.from&&l.uid||'');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
         var row=mk('div','gifts'),note='';(l.a||[]).forEach(function(v,i){if(l.q&&l.q[i]==='card'){note=v;return}
-          var g=mk('figure');if(Object.prototype.hasOwnProperty.call(TA,v))g.innerHTML=toyArt(v);else g.appendChild(mk('span','',v));g.appendChild(mk('figcaption','',l.q&&l.q[i]||''));row.appendChild(g)});
+          var g=mk('figure');if(Object.prototype.hasOwnProperty.call(TA,v))g.innerHTML=toyArt(v);else var sp=mk('span','',v);sp.dir=window.__dwsDir(v);g.appendChild(sp);g.appendChild(mk('figcaption','',l.q&&l.q[i]||''));row.appendChild(g)});
         if(row.children.length)c.appendChild(row);
-        if(note){var t=mk('div','note');t.appendChild(mk('b','','💌 بطاقة'));t.appendChild(mk('div','',note));c.appendChild(t)}
+        if(note){var t=mk('div','note');t.appendChild(mk('b','','💌 بطاقة'));var nd=mk('div','',note);nd.dir=window.__dwsDir(note);nd.style.textAlign='start';t.appendChild(nd);c.appendChild(t)}
         c.hidden=true;c.style.width='100%';
         var clr=[['#c1121f','#ffd34d'],['#1d6b3a','#ff5a5a'],['#1f4e9c','#ffe08a'],['#7a2e8e','#8ff0c0']][i%4];
         var bx=mk('button');bx.type='button';bx.style.cssText='width:112px;padding:6px;margin:0;background:transparent;border:0;box-shadow:none;cursor:pointer';
@@ -10871,7 +10873,7 @@ function openBox(k){
     var oq=old.q||[],picked=(old.a||[]).filter(function(v,i){return oq[i]!=='card'&&Object.prototype.hasOwnProperty.call(TA,v)}).slice(0,3),grid=mk('div','row');grid.style.flexWrap='wrap';d.appendChild(grid);
     TOYS.forEach(function(v){var btn=mk('button',picked.indexOf(v[0])>=0?'on':'');btn.innerHTML=toyArt(v[0]);btn.type='button';btn.title=v[1];btn.setAttribute('aria-label',v[1]);btn.style.cssText='width:64px;height:68px;padding:3px;background:#fff;border-radius:14px';
       btn.onclick=function(){var i=picked.indexOf(v[0]);if(i>=0)picked.splice(i,1);else if(picked.length<3)picked.push(v[0]);else return;btn.className=i>=0?'':'on'};grid.appendChild(btn)});
-    d.appendChild(mk('label','','💌 البطاقة (اختياري)'));var card=mk('textarea');card.rows=3;card.maxLength=300;card.placeholder='اكتب كلمة حلوة ويّة هديتك';card.value=(old.a||[]).filter(function(v){return v&&!Object.prototype.hasOwnProperty.call(TA,v)}).join('\n');if(card.value.length>300)card.maxLength=card.value.length;d.appendChild(card);
+    d.appendChild(mk('label','','💌 البطاقة (اختياري)'));var card=mk('textarea');card.rows=3;card.maxLength=300;card.placeholder='اكتب كلمة حلوة ويّة هديتك';card.value=(old.a||[]).filter(function(v){return v&&!Object.prototype.hasOwnProperty.call(TA,v)}).join('\n');if(card.value.length>300)card.maxLength=card.value.length;card.dir=window.__dwsDir(card.value);card.style.textAlign='start';d.appendChild(card);
     d.appendChild(mk('label','','من (خليه فارغ إذا تريد تبقى مجهول)'));
     var f=mk('input');f.maxLength=24;var me=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];f.value=old.from!=null?old.from:(me!=null?balls[me].name:'');d.appendChild(f);
     var s=mk('button','',old.a?'حفظ التعديل (مرة وحدة)':'حطها بالصندوق 🎁'),m=mk('p');d.appendChild(s);d.appendChild(m);
@@ -11403,9 +11405,9 @@ function openToy(k){
       var wrap=mk('div');wrap.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:10px 0';
       q.forEach(function(y){var i=n++,l=y.data(),c=mk('div','card');c.setAttribute('data-uid',l.from&&l.uid||'');c.style.setProperty('--paper','#f3e6fb');c.appendChild(mk('b','','🎁 من: '+(l.from||'مجهول')));
         var row=mk('div','gifts'),note='';(l.a||[]).forEach(function(v,i){if(l.q&&l.q[i]==='card'){note=v;return}
-          var g=mk('figure');if(Object.prototype.hasOwnProperty.call(TA,v))g.innerHTML=toyArt(v);else g.appendChild(mk('span','',v));g.appendChild(mk('figcaption','',l.q&&l.q[i]||''));row.appendChild(g)});
+          var g=mk('figure');if(Object.prototype.hasOwnProperty.call(TA,v))g.innerHTML=toyArt(v);else var sp=mk('span','',v);sp.dir=window.__dwsDir(v);g.appendChild(sp);g.appendChild(mk('figcaption','',l.q&&l.q[i]||''));row.appendChild(g)});
         if(row.children.length)c.appendChild(row);
-        if(note){var t=mk('div','note');t.appendChild(mk('b','','💌 بطاقة'));t.appendChild(mk('div','',note));c.appendChild(t)}
+        if(note){var t=mk('div','note');t.appendChild(mk('b','','💌 بطاقة'));var nd=mk('div','',note);nd.dir=window.__dwsDir(note);nd.style.textAlign='start';t.appendChild(nd);c.appendChild(t)}
         c.hidden=true;c.style.width='100%';
         var clr=[['#c1121f','#ffd34d'],['#1d6b3a','#ff5a5a'],['#1f4e9c','#ffe08a'],['#7a2e8e','#8ff0c0']][i%4];
         var bx=mk('button');bx.type='button';bx.style.cssText='width:112px;padding:6px;margin:0;background:transparent;border:0;box-shadow:none;cursor:pointer';
@@ -11426,7 +11428,7 @@ function openToy(k){
     var oq=old.q||[],picked=(old.a||[]).filter(function(v,i){return oq[i]!=='card'&&Object.prototype.hasOwnProperty.call(TA,v)}).slice(0,3),grid=mk('div','row');grid.style.flexWrap='wrap';d.appendChild(grid);
     TOYS.forEach(function(v){var btn=mk('button',picked.indexOf(v[0])>=0?'on':'');btn.innerHTML=toyArt(v[0]);btn.type='button';btn.title=v[1];btn.setAttribute('aria-label',v[1]);btn.style.cssText='width:64px;height:68px;padding:3px;background:#fff;border-radius:14px';
       btn.onclick=function(){var i=picked.indexOf(v[0]);if(i>=0)picked.splice(i,1);else if(picked.length<3)picked.push(v[0]);else return;btn.className=i>=0?'':'on'};grid.appendChild(btn)});
-    d.appendChild(mk('label','','💌 البطاقة (اختياري)'));var card=mk('textarea');card.rows=3;card.maxLength=300;card.placeholder='اكتب كلمة حلوة ويّة هديتك';card.value=(old.a||[]).filter(function(v){return v&&!Object.prototype.hasOwnProperty.call(TA,v)}).join('\n');if(card.value.length>300)card.maxLength=card.value.length;d.appendChild(card);
+    d.appendChild(mk('label','','💌 البطاقة (اختياري)'));var card=mk('textarea');card.rows=3;card.maxLength=300;card.placeholder='اكتب كلمة حلوة ويّة هديتك';card.value=(old.a||[]).filter(function(v){return v&&!Object.prototype.hasOwnProperty.call(TA,v)}).join('\n');if(card.value.length>300)card.maxLength=card.value.length;card.dir=window.__dwsDir(card.value);card.style.textAlign='start';d.appendChild(card);
     d.appendChild(mk('label','','من (خليه فارغ إذا تريد تبقى مجهول)'));
     var f=mk('input');f.maxLength=24;var me=Object.keys(balls).filter(function(i){return balls[i].uid===uid})[0];f.value=old.from!=null?old.from:(me!=null?balls[me].name:'');d.appendChild(f);
     var s=mk('button','',old.a?'حفظ التعديل (مرة وحدة)':'حطها بالصندوق 🎁'),m=mk('p');d.appendChild(s);d.appendChild(m);
@@ -12180,17 +12182,18 @@ function montage(u){var n=list.length,i=Math.min(n-1,Math.floor(u/G)),j,k;
   x.save();x.beginPath();x.arc(px,py,rr,0,7);x.clip();x.drawImage(k,px-rr,py-rr,rr*2,rr*2);x.restore();x.strokeStyle='#f0c453';x.lineWidth=4;x.beginPath();x.arc(px,py,rr,0,7);x.stroke()}}
 function ending(v,t){
  if(theme==='sunset'){island(t,.3+v/6);var nt=clamp((v-2)/4);x.fillStyle='rgba(8,10,30,'+nt*.75+')';x.fillRect(0,0,W,H);x.fillStyle='#fff';for(var i=0;i<60;i++){x.globalAlpha=nt*(.3+.7*Math.abs(Math.sin(t*1.5+i)));x.fillRect((i*137)%W,(i*89)%560,3,3)}x.globalAlpha=1;
-  big('Happy New Year',430,74,clamp((v-.8)/2),1);scarf(t,-40+v*130,250,1-clamp((v-5)/1.5));x.fillStyle='rgba(0,0,0,'+clamp((v-6.6)/1.3)+')';x.fillRect(0,0,W,H);return}
- if(theme==='cinema'){x.fillStyle='#08080a';x.fillRect(0,0,W,H);var y=Math.max(H/2,H+80-v*230);big('Happy New Year',y,74,1,1);big('2026',y+120,48,1,1);
+  big('Happy New Year',430,74,clamp((v-.8)/2),1);big('GSG',520,64,clamp((v-1.6)/2),1);scarf(t,-40+v*130,250,1-clamp((v-5)/1.5));x.fillStyle='rgba(0,0,0,'+clamp((v-6.6)/1.3)+')';x.fillRect(0,0,W,H);return}
+ if(theme==='cinema'){x.fillStyle='#08080a';x.fillRect(0,0,W,H);var y=Math.max(H/2,H+80-v*230);big('Happy New Year',y,74,1,1);big('2026',y+120,48,1,1);big('GSG',y+200,64,1,1);
   var r=900*(1-clamp((v-5.2)/2.4));x.fillStyle='#000';x.beginPath();x.rect(0,0,W,H);x.moveTo(W/2+Math.max(.1,r),H/2);x.arc(W/2,H/2,Math.max(.1,r),0,Math.PI*2,true);x.fill('evenodd');return}
  if(theme==='xmas'){x.fillStyle='#22060c';x.fillRect(0,0,W,H);for(var b=0;b<9;b++){var a=v-b*.7;if(a<0||a>1.6)continue;x.fillStyle=['#f0c453','#ff5564','#5fd08a','#fff'][b%4];x.globalAlpha=1-a/1.6;for(var i=0;i<36;i++){var an=i*.1745,d=(1-Math.pow(1-a/1.6,2))*(150+i%3*40);x.beginPath();x.arc(120+(b*263)%500+Math.cos(an)*d,230+(b*347)%700+Math.sin(an)*d+a*a*50,4,0,7);x.fill()}}
-  x.globalAlpha=1;var q=clamp((v-.4)/.8);big('Happy New Year',H/2,74,q,.5+.5*pop(q));var fo=clamp((v-6.6)/1.2);x.globalAlpha=fo;x.fillStyle='#fff4d6';x.fillRect(0,0,W,H);x.globalAlpha=1;return}
- if(theme==='ice'){var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#06142f');g.addColorStop(1,'#1c4a7a');x.fillStyle=g;x.fillRect(0,0,W,H);x.save();x.shadowColor='#bfe4ff';x.shadowBlur=30;var p=clamp((v-.3)/1.6);big('Happy New Year',H/2,74,p,1.25-.25*p);x.restore();flakes(t,35);return}
+  x.globalAlpha=1;var q=clamp((v-.4)/.8);big('Happy New Year',H/2,74,q,.5+.5*pop(q));big('GSG',H/2+110,64,clamp((v-1.2)/.8),1);var fo=clamp((v-6.6)/1.2);x.globalAlpha=fo;x.fillStyle='#fff4d6';x.fillRect(0,0,W,H);x.globalAlpha=1;return}
+ if(theme==='ice'){var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#06142f');g.addColorStop(1,'#1c4a7a');x.fillStyle=g;x.fillRect(0,0,W,H);x.save();x.shadowColor='#bfe4ff';x.shadowBlur=30;var p=clamp((v-.3)/1.6);big('Happy New Year',H/2,74,p,1.25-.25*p);big('GSG',H/2+110,64,clamp((v-1.5)/1),1);x.restore();flakes(t,35);return}
  end0(v,t)}
 function end0(v,t){/* تنكتب حرف حرف */
   var msg='Happy New Year',nc=Math.max(0,Math.floor((v-.3)/.14));x.save();x.direction='ltr';x.textAlign='left';x.font='900 72px '+YF;x.fillStyle='#d9b65a';
   var fw=x.measureText(msg).width,k2=Math.min(1,(W-80)/fw);x.translate(W/2,H/2);x.scale(k2,k2);x.fillText(msg.slice(0,nc),-fw/2,0);
-  if(nc<=msg.length&&Math.floor(t*3)%2===0)x.fillRect(-fw/2+x.measureText(msg.slice(0,nc)).width+4,-56,4,66);x.restore()}
+  if(nc<=msg.length&&Math.floor(t*3)%2===0)x.fillRect(-fw/2+x.measureText(msg.slice(0,nc)).width+4,-56,4,66);x.restore();
+  x.save();x.direction='ltr';x.textAlign='center';x.font='900 64px '+YF;x.fillStyle='#d9b65a';x.globalAlpha=clamp((v-.3-msg.length*.14)/.6);x.fillText('GSG',W/2,H/2+110);x.restore()}
 function draw(){
  if(rec){var tn=performance.now();if(tn-lastF<28&&live){requestAnimationFrame(draw);return}lastF=tn}
  var t=on?(performance.now()-t0)/1000:0,end=I+total();
