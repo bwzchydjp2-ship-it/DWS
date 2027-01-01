@@ -9429,6 +9429,47 @@ window.__dwsBoss=function(sr,root){
 })();
 </script>
 <script>
+/* لوحة كلمات سر الصناديق: لمدير GSG بس (التحقق بقواعد Firebase) */
+(function(){
+var norm=function(v){return String(v).replace(/[\u064B-\u0652\u0640\s]/g,'')},no=null;
+window.__dwsPwOk=null;
+window.__dwsPwGate=function(c){
+  if(c.mine||!c.over||window.__dwsPwOk===c.k||no===c.k)return false;
+  function old(){no=c.k;try{c.again()}finally{no=null}}
+  c.root.collection('pwOn').doc(c.k).get().then(function(d){
+    if(!d.exists)return old();
+    c.show('🔐 صندوق '+c.b.name,'');var box=c.$('db'),i=c.mk('input'),go=c.mk('button','','افتح'),m=c.mk('p');
+    i.type='password';i.placeholder='كلمة السر';i.maxLength=20;box.appendChild(i);box.appendChild(go);box.appendChild(m);
+    go.onclick=function(){var v=norm(i.value);if(!v)return;go.disabled=true;m.textContent='دا يتأكد...';
+      c.root.collection('unlock').doc(c.uid).set({k:v,s:c.k}).then(function(){c.reset();window.__dwsPwOk=c.k;try{c.again()}finally{window.__dwsPwOk=null}},
+        function(e){go.disabled=false;m.textContent=e&&e.code==='permission-denied'?'كلمة السر غلط.':'ما گدرت أتأكد، جرّب مرة ثانية.'})};
+  },old);
+  return true;
+};
+window.__dwsBoss=function(db,root,uid,c){
+  db.collection('dwsTrees').doc('122df1783062a8a2d9968137307002951cb46030678961e9b78cd6e36d93e5fa').collection('admins').doc(uid).get().then(function(a){
+    if(!a.exists||c.tree.parentNode.querySelector('.pwadm'))return;
+    var btn=c.mk('button','pwadm','🔐 كلمات السر');c.tree.parentNode.insertBefore(btn,c.tree);
+    btn.onclick=function(){
+      c.show('🔐 كلمات سر الصناديق','دا يتحمّل...');
+      root.collection('pass').get().then(function(q){
+        var cur={};q.forEach(function(d){cur[d.id]=(d.data()||{}).k});
+        var box=c.$('db'),balls=c.balls();box.textContent='';
+        Object.keys(balls).forEach(function(k){
+          var row=c.mk('div','card'),i=c.mk('input'),sv=c.mk('button','','حفظ'),rm=c.mk('button','','شيل'),m=c.mk('small');
+          row.appendChild(c.mk('b','',balls[k].name));i.placeholder='كلمة سر';i.maxLength=20;i.value=cur[k]||'';
+          [i,sv,rm,m].forEach(function(x){row.appendChild(x)});box.appendChild(row);
+          function done(t){return function(){m.textContent=t}}
+          sv.onclick=function(){var v=norm(i.value);if(!v)return;var w=db.batch();w.set(root.collection('pass').doc(k),{k:v});w.set(root.collection('pwOn').doc(k),{on:true});w.commit().then(done('انحفظت ✓'),done('ما انحفظت'))};
+          rm.onclick=function(){var w=db.batch();w.delete(root.collection('pass').doc(k));w.delete(root.collection('pwOn').doc(k));w.commit().then(function(){i.value='';m.textContent='انشالت ✓'},done('ما انشالت'))};
+        });
+      }).catch(function(){c.$('db').textContent='ما تحمّل. تأكد نشرت القواعد الجديدة.'});
+    };
+  }).catch(function(){});
+};
+})();
+</script>
+<script>
 (function(){
 /* خارج موسم الكريسمس: الشجرة مخفية */
 if(!window.DWSX){if(((window.__dwsTree&&!window.__dwsOwner)||(window.__dwsTree2&&!window.__dwsOwner2)||(window.__dwsTree3&&!window.__dwsOwner3))&&!document.getElementById('dwsSleep')){var c=document.createElement('div');c.id='dwsSleep';c.textContent='🌲 الشجرة نايمة هسه، وترجع يوم 1 كانون الأول.';c.style.cssText='position:fixed;inset:0;z-index:2147483646;display:flex!important;visibility:visible!important;align-items:center;justify-content:center;text-align:center;padding:30px;background:#0b1634;color:#f6efe0;font:20px Tahoma,sans-serif;direction:rtl';document.body.appendChild(c)}return}
@@ -9718,14 +9759,16 @@ function toyArt(k){return '<svg viewBox="-32 -34 64 68" width="100%" height="100
 TOYS.forEach(function(v,i){var g=TA[v[0]];if(!g)return;TA[v[0]]='<ellipse cx="0" cy="29" rx="20" ry="3.5" fill="#3a1d14" opacity=".18"/><g style="filter:saturate(1.2) drop-shadow(0 0 .7px rgba(45,20,10,.8)) drop-shadow(0 3px 2px rgba(45,20,10,.3))">'+g+'</g><path class="li" style="animation-delay:'+(i%5*.4)+'s" d="M23 -27q1 6 7 7q-6 1 -7 7q-1 -6 -7 -7q6 -1 7 -7z" fill="#ffd34d"/>'});
 var pwBox=null; /* القواعد تحفظ آخر كلمة سر بس */
 function openBox(k){
+  var g=balls[k];if(window.__dwsPwGate({k:String(k),b:g,mine:g.uid===uid,over:Date.now()>=OPEN,root:root,uid:uid,show:show,$:$,mk:mk,reset:function(){pwBox=null},again:function(){openBox(k)}}))return;
+  var pwOk=window.__dwsPwOk===String(k);
   var b=balls[k],mine=b.uid===uid,col=root.collection('box').doc(String(k)).collection('letters'),over=Date.now()>=OPEN;
   /* صندوق همام: ينفتح للكل بكلمة سر (التحقق بقواعد Firebase) */
   var shared=!mine&&over&&/^\s*(ه\u064F?مام|omar\s+fa[a-z]*|عمر\s+(ال)?فا\S*|مصطف[ىي]\s+م(حمد)?|[اإ]بدولا[هة]?)\s*$/i.test(String(b.name));
-  if(shared&&pwBox!==k){show('🔐 صندوق '+b.name,'');var dd=$('db'),pw=mk('input'),go=mk('button','','افتح'),msg=mk('p');pw.type='password';pw.placeholder='كلمة السر';pw.maxLength=20;dd.appendChild(pw);dd.appendChild(go);dd.appendChild(msg);
+  if(shared&&pwBox!==k&&!pwOk){show('🔐 صندوق '+b.name,'');var dd=$('db'),pw=mk('input'),go=mk('button','','افتح'),msg=mk('p');pw.type='password';pw.placeholder='كلمة السر';pw.maxLength=20;dd.appendChild(pw);dd.appendChild(go);dd.appendChild(msg);
     go.onclick=function(){var v=pw.value.replace(/[\u064B-\u0652\u0640\s]/g,'');if(!v)return;go.disabled=true;msg.textContent='دا يتأكد...';
       root.collection('unlock').doc(uid).set({k:v}).then(function(){pwBox=k;openBox(k)},function(e){go.disabled=false;msg.textContent=e&&e.code==='permission-denied'?'كلمة السر غلط.':'ما گدرت أتأكد، جرّب مرة ثانية.'})};
     return}
-  if(mine||(shared&&pwBox===k)){
+  if(mine||pwOk||(shared&&pwBox===k)){
     if(!over){show('🎁 صندوقك','أصدقاؤك يحطولك ألعاب هنا. ينفتح يوم 31 الساعة 10 بالليل 🔒');return}
     show(mine?'🎁 صندوقك':'🎁 صندوق '+b.name,'دا ينفتح...');
     col.get().then(function(q){var d=$('db');d.textContent='';var n=0;
@@ -9827,7 +9870,7 @@ $('go').onclick=function(){
   new Promise(function(ok,no){var off;off=au.onAuthStateChanged(function(u){setTimeout(function(){off&&off()},0);if(u){ok(u);return}setTimeout(function(){if(au.currentUser){ok(au.currentUser)}else au.signInAnonymously().then(function(r){ok(r.user)},no)},2500)})}).then(function(u){
     uid=u.uid;return sha(TK.replace('.','|'))}).then(function(k){
     var r=db.collection('dwsTrees').doc(k);
-    r.collection('balls').onSnapshot(function(q){balls={};q.forEach(function(d){balls[d.id]=d.data()});root=r;window.__dwsFilm&&window.__dwsFilm(r,uid,$('vid'),!!(OWNER&&ADM),ADM);
+    r.collection('balls').onSnapshot(function(q){balls={};q.forEach(function(d){balls[d.id]=d.data()});root=r;window.__dwsBoss(db,r,uid,{$:$,mk:mk,show:show,tree:$('tree'),balls:function(){return balls}});window.__dwsFilm&&window.__dwsFilm(r,uid,$('vid'),!!(OWNER&&ADM),ADM);
       if(!started){r.collection('config').doc('tpl').onSnapshot(function(d){if(d.exists)tpl=d.data();if(OWNER&&ADM)$('edit').hidden=true},function(){})}
      
       if(!started){started=true;$('gate').hidden=true;$('app').hidden=false;note('');setInterval(tick,30000)}draw();tick()},
@@ -10292,9 +10335,11 @@ function toyArt(k){return '<svg viewBox="-32 -34 64 68" width="100%" height="100
 TOYS.forEach(function(v,i){var g=TA[v[0]];if(!g)return;TA[v[0]]='<ellipse cx="0" cy="29" rx="20" ry="3.5" fill="#3a1d14" opacity=".18"/><g style="filter:saturate(1.2) drop-shadow(0 0 .7px rgba(45,20,10,.8)) drop-shadow(0 3px 2px rgba(45,20,10,.3))">'+g+'</g><path class="li" style="animation-delay:'+(i%5*.4)+'s" d="M23 -27q1 6 7 7q-6 1 -7 7q-1 -6 -7 -7q6 -1 7 -7z" fill="#ffd34d"/>'});
 var okBox=null; /* القواعد تحفظ آخر كلمة سر بس */
 function openBox(k){
+  var g=balls[k];if(window.__dwsPwGate({k:String(k),b:g,mine:g.uid===uid,over:Date.now()>=OPEN,root:root,uid:uid,show:show,$:$,mk:mk,reset:function(){okBox=null},again:function(){openBox(k)}}))return;
+  var pwOk=window.__dwsPwOk===String(k);
   var b=balls[k],mine=b.uid===uid,col=root.collection('box').doc(String(k)).collection('letters'),over=Date.now()>=OPEN;
   var nm0=String(b.name||'').trim(),ns=nm0==='نسرين'||/^(ibrahem|[اإ]براهيم)$/i.test(nm0);
-  if(!mine&&over&&ns&&okBox!==k){
+  if(!mine&&over&&ns&&okBox!==k&&!pwOk){
     show('🎁 صندوق '+b.name,'');var pd=$('db'),pi=mk('input'),pb=mk('button','','افتح الصندوق'),pm=mk('p');
     pi.type='text';pi.placeholder='اكتب كلمة السر';pi.autocomplete='off';
     pd.appendChild(pi);pd.appendChild(pb);pd.appendChild(pm);
@@ -10302,7 +10347,7 @@ function openBox(k){
       root.collection('unlock').doc(uid).set({k:v}).then(function(){okBox=k;openBox(k)},function(e){pb.disabled=false;pm.textContent=e&&e.code==='permission-denied'?'كلمة السر غلط.':'ما گدرت أتأكد، جرّب مرة ثانية.'})};
     pi.onkeydown=function(e){if(e.key==='Enter')pb.onclick()};
     return}
-  if(mine||(over&&ns&&okBox===k)){
+  if(mine||pwOk||(over&&ns&&okBox===k)){
     if(!over){show('🎁 صندوقك','أصدقاؤك يحطولك ألعاب هنا. ينفتح الساعة 1:30 بالليل 🔒');return}
     show(mine?'🎁 صندوقك':'🎁 صندوق '+b.name,'دا ينفتح...');
     col.get().then(function(q){var d=$('db');d.textContent='';var n=0;
@@ -10418,7 +10463,7 @@ $('go').onclick=function(){
   new Promise(function(ok,no){var off;off=au.onAuthStateChanged(function(u){setTimeout(function(){off&&off()},0);if(u){ok(u);return}setTimeout(function(){if(au.currentUser){ok(au.currentUser)}else au.signInAnonymously().then(function(r){ok(r.user)},no)},2500)})}).then(function(u){
     uid=u.uid;return sha(TK.replace('.','|'))}).then(function(k){
     var r=db.collection('dwsTrees').doc(k);
-    r.collection('balls').onSnapshot(function(q){balls={};q.forEach(function(d){balls[d.id]=d.data()});root=r;
+    r.collection('balls').onSnapshot(function(q){balls={};q.forEach(function(d){balls[d.id]=d.data()});root=r;window.__dwsBoss(db,r,uid,{$:$,mk:mk,show:show,tree:$('tree'),balls:function(){return balls}});
       if(!started){r.collection('config').doc('tpl').onSnapshot(function(d){if(d.exists)tpl=d.data();if(OWNER&&ADM)$('edit').hidden=true},function(){})}
      
       if(!started){started=true;$('gate').hidden=true;$('app').hidden=false;note('');setInterval(tick,30000)}draw();tick()},
@@ -10880,9 +10925,11 @@ function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 TOYS.forEach(function(v,i){var g=TA[v[0]];if(!g)return;TA[v[0]]='<ellipse cx="0" cy="29" rx="20" ry="3.5" fill="#3a1d14" opacity=".18"/><g style="filter:saturate(1.2) drop-shadow(0 0 .7px rgba(45,20,10,.8)) drop-shadow(0 3px 2px rgba(45,20,10,.3))">'+g+'</g><path class="li" style="animation-delay:'+(i%5*.4)+'s" d="M23 -27q1 6 7 7q-6 1 -7 7q-1 -6 -7 -7q6 -1 7 -7z" fill="#ffd34d"/>'});
 var zOk=false;
 function openBox(k){
+  var g=balls[k];if(window.__dwsPwGate({k:String(k),b:g,mine:g.uid===uid,over:Date.now()>=OPEN,root:root,uid:uid,show:show,$:$,mk:mk,reset:function(){zOk=false},again:function(){openBox(k)}}))return;
+  var pwOk=window.__dwsPwOk===String(k);
   var b=balls[k],mine=b.uid===uid,col=root.collection('box').doc(String(k)).collection('letters'),over=Date.now()>=OPEN;
   var zd=/^\s*(zaid|زيد)\s*$/i.test(String(b.name||''));
-  if(!mine&&over&&zd&&!zOk){
+  if(!mine&&over&&zd&&!zOk&&!pwOk){
     show('🎁 صندوق '+b.name,'');var pd=$('db'),pi=mk('input'),pb=mk('button','','افتح الصندوق'),pm=mk('p');
     pi.type='text';pi.placeholder='اكتب كلمة السر';pi.autocomplete='off';
     pd.appendChild(pi);pd.appendChild(pb);pd.appendChild(pm);
@@ -10890,7 +10937,7 @@ function openBox(k){
       root.collection('unlock').doc(uid).set({k:v}).then(function(){zOk=true;openBox(k)},function(e){pb.disabled=false;pm.textContent=e&&e.code==='permission-denied'?'كلمة السر غلط.':'ما گدرت أتأكد، جرّب مرة ثانية.'})};
     pi.onkeydown=function(e){if(e.key==='Enter')pb.onclick()};
     return}
-  if(mine||(over&&zd&&zOk)){
+  if(mine||pwOk||(over&&zd&&zOk)){
     if(!over){show('🎁 صندوقك','أصدقاؤك يحطولك ألعاب هنا. ينفتح يوم 31 الساعة 10 بالليل 🔒');return}
     show(mine?'🎁 صندوقك':'🎁 صندوق '+b.name,'دا ينفتح...');
     col.get().then(function(q){var d=$('db');d.textContent='';var n=0;
@@ -10973,7 +11020,7 @@ $('go').onclick=function(){
   new Promise(function(ok,no){var off;off=au.onAuthStateChanged(function(u){setTimeout(function(){off&&off()},0);if(u){ok(u);return}setTimeout(function(){if(au.currentUser){ok(au.currentUser)}else au.signInAnonymously().then(function(r){ok(r.user)},no)},2500)})}).then(function(u){
     uid=u.uid;return sha(TK.replace('.','|'))}).then(function(k){
     var r=db.collection('dwsTrees').doc(k);
-    r.collection('balls').onSnapshot(function(q){balls={};q.forEach(function(d){balls[d.id]=d.data()});root=r;
+    r.collection('balls').onSnapshot(function(q){balls={};q.forEach(function(d){balls[d.id]=d.data()});root=r;window.__dwsBoss(db,r,uid,{$:$,mk:mk,show:show,tree:$('tree'),balls:function(){return balls}});
       
      
       if(!started){started=true;$('gate').hidden=true;$('app').hidden=false;note('');setInterval(tick,30000)}draw();tick()},
