@@ -12526,7 +12526,7 @@ function panel(){
   var btn=document.getElementById('sendBtn');if(!btn||document.getElementById('dwsSnd'))return;
   var st=el('style','#dwsSnd{margin:10px 0;padding:10px;border:1px dashed #caa55a;border-radius:12px;text-align:center}#dwsSnd input{width:100%}body.rmode #dwsSnd{display:none}');document.head.appendChild(st);
   var box=el('div');box.id='dwsSnd';
-  var f=el('input');f.type='file';f.accept='audio/*';
+  var f=el('input');f.type='file';f.accept='.mp3,.m4a,.wav,.aac,audio/mpeg,audio/mp3,audio/*';
   var ctl=el('div'),st1=el('input'),ln=el('input'),info=el('p'),play=el('button','▶️ اسمع المقطع'),del=el('button','✖️ شيل الصوت');
   st1.type=ln.type='range';st1.min=0;st1.step=ln.step=0.5;ln.min=1;play.type=del.type='button';play.className=del.className='btn ghost';ctl.hidden=true;
   [el('div','يبدي من:'),st1,el('div','مدة التشغيل:'),ln,play,del].forEach(function(x){ctl.appendChild(x)});
