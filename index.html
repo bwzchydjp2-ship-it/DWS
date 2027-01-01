@@ -6018,7 +6018,7 @@ var FCM_VAPID_KEY='';
     var sh=clean({ownerUid:l.ownerUid,to:l.to,text:l.text,kind:l.kind,secret:l.secret,fromName:l.fromName,det:l.det,ts:l.ts,env:l.env,etype:l.etype,ptype:l.ptype,paper:l.paper,font:l.font,ink:l.ink,seal:l.seal,semb:l.semb,sch:l.sch,embc:l.embc,mot:l.mot,esh:l.esh,wsh:l.wsh,wft:l.wft,ta:l.ta,fz:l.fz,fb:l.fb,dr:l.dr,pl:l.pl,vc:l.vc,dlv:l.dlv,noRep:l.noRep,multi:l.multi,hd:l.hd,link:l.link,song:l.song,draw:l.draw,stk:l.stk,ph:l.ph,phc:l.phc,ob:l.ob,th:l.th,am:l.am,dth:(function(){try{return localStorage.getItem('dws_th')||''}catch(e){return ''}})(),dam:(function(){try{return localStorage.getItem('dws_amb')||''}catch(e){return ''}})(),qr:l.qr,qo:l.qo,cp:l.cp,asp:l.asp,openAt:l.openAt,cd:l.cd,pw:l.pw,pwh:l.pwh});
     if(o){if(l.readAt)sh.readAt=l.readAt;if(l.opens)sh.opens=l.opens}
     var sp=wto(dbh.doc('shared/'+l.id).set(sh).then(yes,function(e){lastErr=(e&&e.code)||String(e&&e.message||e);return false}),15000);
-    sp.then(function(ok){if(ok){l.shared=true;sentCol().doc(l.id).set(clean(l)).catch(function(){})}});
+    sp.then(function(ok){if(ok){try{window.__dwsSnd&&window.__dwsSnd.upload(l.id)}catch(e){}l.shared=true;sentCol().doc(l.id).set(clean(l)).catch(function(){})}});
     ceremony(l,sp,finish);
   }
   function sealReply(){
@@ -7781,7 +7781,8 @@ var FCM_VAPID_KEY='';
         }else if(!data.readAt){try{dbh.doc('shared/'+id).update({readAt:Date.now()}).catch(function(){})}catch(e){}}
       }
     });
-    var lk0=lockMsg(),lkOk=false;
+    try{window.__dwsSnd&&window.__dwsSnd.player(dbh,id,env,function(){return !lockMsg()&&okpw})}catch(e){}
+var lk0=lockMsg(),lkOk=false;
     if(lk0&&window.__rvLock){
       var lkH='<div class="dvLc">هذه الرسالة مؤجلة</div><div class="env-hg" data-at="'+oa+'">'+HGSVG+'<span class="hs"></span></div><div class="dvLc dvLs">تُفتح بتاريخ '+(typeof fmtDT==='function'?fmtDT(oa):'')+'</div><button type="button" class="dvLb">إضافة للتقويم</button>';
       lkOk=window.__rvLock(l.dlv||'',oa,lkH,function(){if(typeof ic!=='undefined'&&ic)ic.click()});
@@ -12505,6 +12506,67 @@ function help(){var key='yf_help_'+ref.id;try{if(localStorage.getItem(key))retur
 $('b').onclick=function(){help();all=null;loading=null;if(can())setTimeout(function(){if(!busy&&!rec)load().then(function(){note('الفيلم جاهز، اضغط «شغّل الفيلم».')},function(){})},300);$('o').hidden=false;$('b').hidden=true;live=true;ui();draw();loadMine()};
 $('o').onclick=function(e){if(rec||e.target.closest('button,label,input,a,#th,#help,#mix,#trim,#adm,#tp'))return;/* الضغط على أي مكان فارغ يرجّع للشجرة */$('o').hidden=true;$('b').hidden=false;live=false;on=false;$('au').pause();if(ac){ac.close();ac=null}};
 };
+</script>
+<script>
+/* صوت الرسائل: يضيفه المدير بس، ويشتغل أول ما المستلم يفتح الرسالة */
+(function(){
+var G='122df1783062a8a2d9968137307002951cb46030678961e9b78cd6e36d93e5fa',clip=null,buf=null,ctx=null,node=null,RATE=11025;
+function el(t,x){var e=document.createElement(t);if(x)e.textContent=x;return e}
+/* يقص المقطع ويصغّره حتى يكفيه مستند واحد */
+function wav(b,from,len){
+  var step=b.sampleRate/RATE,a=Math.floor(from*b.sampleRate),n=Math.floor(Math.min(len,b.duration-from)*RATE),v=new DataView(new ArrayBuffer(44+n*2)),ch=[],i,j,c;
+  for(c=0;c<b.numberOfChannels;c++)ch.push(b.getChannelData(c));
+  function str(o,t){for(var k=0;k<t.length;k++)v.setUint8(o+k,t.charCodeAt(k))}
+  str(0,'RIFF');v.setUint32(4,36+n*2,true);str(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,RATE,true);v.setUint32(28,RATE*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,n*2,true);
+  for(i=0;i<n;i++){var s0=a+Math.floor(i*step),s1=Math.max(s0+1,a+Math.floor((i+1)*step)),x=0,m=0;for(j=s0;j<s1&&j<b.length;j++){for(c=0;c<ch.length;c++){x+=ch[c][j];m++}}x=m?x/m:0;v.setInt16(44+i*2,Math.max(-1,Math.min(1,x))*32767,true)}
+  var u=new Uint8Array(v.buffer),o='';for(i=0;i<u.length;i+=32768)o+=String.fromCharCode.apply(null,u.subarray(i,i+32768));
+  return 'data:audio/wav;base64,'+btoa(o);
+}
+function panel(){
+  var btn=document.getElementById('sendBtn');if(!btn||document.getElementById('dwsSnd'))return;
+  var st=el('style','#dwsSnd{margin:10px 0;padding:10px;border:1px dashed #caa55a;border-radius:12px;text-align:center}#dwsSnd input{width:100%}body.rmode #dwsSnd{display:none}');document.head.appendChild(st);
+  var box=el('div');box.id='dwsSnd';
+  var f=el('input');f.type='file';f.accept='audio/*';
+  var ctl=el('div'),st1=el('input'),ln=el('input'),info=el('p'),play=el('button','▶️ اسمع المقطع'),del=el('button','✖️ شيل الصوت');
+  st1.type=ln.type='range';st1.min=0;st1.step=ln.step=0.5;ln.min=1;play.type=del.type='button';play.className=del.className='btn ghost';ctl.hidden=true;
+  [el('div','يبدي من:'),st1,el('div','مدة التشغيل:'),ln,play,del].forEach(function(x){ctl.appendChild(x)});
+  [el('b','🎵 صوت يشتغل ويه فتح الرسالة'),f,ctl,info].forEach(function(x){box.appendChild(x)});
+  btn.parentNode.parentNode.insertBefore(box,btn.parentNode);
+  function stop(){if(node){try{node.stop()}catch(e){}node=null}}
+  function cut(){if(!buf)return;ln.max=Math.max(1,Math.ceil((buf.duration-st1.value)*2)/2);clip=wav(buf,+st1.value,+ln.value);info.textContent='من الثانية '+st1.value+' لمدة '+Math.min(ln.value,buf.duration-st1.value).toFixed(1)+' ثانية. ينضاف من تضغط ختم وإرسال.'}
+  st1.onchange=ln.onchange=function(){stop();cut()};
+  f.onchange=function(){var file=f.files[0];if(!file)return;stop();info.textContent='دا يتحمّل...';clip=null;
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    var r=new FileReader();r.onload=function(){ctx.decodeAudioData(r.result,function(b){buf=b;st1.max=Math.max(0,Math.floor(b.duration-1));st1.value=0;ln.max=Math.ceil(b.duration*2)/2;ln.value=Math.min(15,b.duration);ctl.hidden=false;cut()},function(){info.textContent='ما گدرت أقرأ هذا الملف. جرّب mp3 أو m4a.'})};r.readAsArrayBuffer(file)};
+  play.onclick=function(){if(!buf)return;stop();ctx.resume();node=ctx.createBufferSource();node.buffer=buf;node.connect(ctx.destination);node.start(0,+st1.value,+ln.value)};
+  del.onclick=function(){stop();clip=buf=null;f.value='';ctl.hidden=true;info.textContent=''};
+  window.__dwsSnd.clear=del.onclick;
+}
+window.__dwsSnd={
+  upload:function(id){if(!clip)return;var a=clip;
+    var doc=firebase.firestore().collection('audio').doc(id),S=900000,n=Math.ceil(a.length/S),p=Promise.resolve();
+    /* المقطع الطويل يتقسم على عدة مستندات */
+    for(var i=0;i<n;i++)(function(i){p=p.then(function(){return doc.collection('parts').doc(String(i)).set({a:a.slice(i*S,(i+1)*S)})})})(i);
+    p.then(function(){return doc.set({n:n})}).then(function(){window.__dwsSnd.clear()},function(){alert('الرسالة انرسلت، بس الصوت ما انحفظ. تأكد نشرت قاعدة الصوت.')})},
+  player:function(db,id,env,can){
+    var au=null,tapped=false,bt=null;
+    function start(){au.currentTime=0;var p=au.play();if(p&&p.catch)p.catch(fallback)}
+    function fallback(){if(bt)return;bt=el('button','▶️ شغّل الصوت');bt.type='button';bt.style.cssText='position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:2147483647;padding:12px 22px;border-radius:30px;border:1px solid #caa55a;background:#8c1118;color:#fff';bt.onclick=function(){au.play();bt.remove();bt=null};document.body.appendChild(bt)}
+    var doc=db.collection('audio').doc(id);
+    doc.get().then(function(d){if(!d.exists)return;var q=[],n=(d.data()||{}).n||0;for(var i=0;i<n;i++)q.push(doc.collection('parts').doc(String(i)).get());
+      return Promise.all(q).then(function(r){var bin=atob(r.map(function(x){return x.data().a}).join('').split(',')[1]),u=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)u[j]=bin.charCodeAt(j);
+      au=new Audio(URL.createObjectURL(new Blob([u],{type:'audio/wav'})));
+      window.addEventListener('hashchange',function(){au.pause();if(bt){bt.remove();bt=null}});
+      if(tapped)start()})}).catch(function(){});
+    env.addEventListener('click',function(){if(!can())return;tapped=true;if(au)start()});
+  }
+};
+var t=setInterval(function(){
+  if(!window.firebase||!firebase.apps.length)return;clearInterval(t);
+  firebase.auth().onAuthStateChanged(function(u){if(!u)return;
+    firebase.firestore().collection('dwsTrees').doc(G).collection('admins').doc(u.uid).get().then(function(a){if(a.exists)panel()}).catch(function(){})});
+},500);
+})();
 </script>
 </body>
 </html>
