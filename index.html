@@ -9446,8 +9446,8 @@ window.__dwsPwGate=function(c){
   },old);
   return true;
 };
-window.__dwsBoss=function(db,root,uid,c){
-  db.collection('dwsTrees').doc('122df1783062a8a2d9968137307002951cb46030678961e9b78cd6e36d93e5fa').collection('admins').doc(uid).get().then(function(a){
+window.__dwsPwPanel=function(root,uid,c){
+  root.firestore.collection('dwsTrees').doc('122df1783062a8a2d9968137307002951cb46030678961e9b78cd6e36d93e5fa').collection('admins').doc(uid).get().then(function(a){
     if(!a.exists||c.tree.parentNode.querySelector('.pwadm'))return;
     var btn=c.mk('button','pwadm','🔐 كلمات السر');c.tree.parentNode.insertBefore(btn,c.tree);
     btn.onclick=function(){
@@ -9460,8 +9460,8 @@ window.__dwsBoss=function(db,root,uid,c){
           row.appendChild(c.mk('b','',balls[k].name));i.placeholder='كلمة سر';i.maxLength=20;i.value=cur[k]||'';
           [i,sv,rm,m].forEach(function(x){row.appendChild(x)});box.appendChild(row);
           function done(t){return function(){m.textContent=t}}
-          sv.onclick=function(){var v=norm(i.value);if(!v)return;var w=db.batch();w.set(root.collection('pass').doc(k),{k:v});w.set(root.collection('pwOn').doc(k),{on:true});w.commit().then(done('انحفظت ✓'),done('ما انحفظت'))};
-          rm.onclick=function(){var w=db.batch();w.delete(root.collection('pass').doc(k));w.delete(root.collection('pwOn').doc(k));w.commit().then(function(){i.value='';m.textContent='انشالت ✓'},done('ما انشالت'))};
+          sv.onclick=function(){var v=norm(i.value);if(!v)return;var w=root.firestore.batch();w.set(root.collection('pass').doc(k),{k:v});w.set(root.collection('pwOn').doc(k),{on:true});w.commit().then(done('انحفظت ✓'),done('ما انحفظت'))};
+          rm.onclick=function(){var w=root.firestore.batch();w.delete(root.collection('pass').doc(k));w.delete(root.collection('pwOn').doc(k));w.commit().then(function(){i.value='';m.textContent='انشالت ✓'},done('ما انشالت'))};
         });
       }).catch(function(){c.$('db').textContent='ما تحمّل. تأكد نشرت القواعد الجديدة.'});
     };
@@ -9870,7 +9870,8 @@ $('go').onclick=function(){
   new Promise(function(ok,no){var off;off=au.onAuthStateChanged(function(u){setTimeout(function(){off&&off()},0);if(u){ok(u);return}setTimeout(function(){if(au.currentUser){ok(au.currentUser)}else au.signInAnonymously().then(function(r){ok(r.user)},no)},2500)})}).then(function(u){
     uid=u.uid;return sha(TK.replace('.','|'))}).then(function(k){
     var r=db.collection('dwsTrees').doc(k);
-    r.collection('balls').onSnapshot(function(q){balls={};q.forEach(function(d){balls[d.id]=d.data()});root=r;window.__dwsBoss(db,r,uid,{$:$,mk:mk,show:show,tree:$('tree'),balls:function(){return balls}});window.__dwsFilm&&window.__dwsFilm(r,uid,$('vid'),!!(OWNER&&ADM),ADM);
+    r.collection('balls').onSnapshot(function(q){balls={};q.forEach(function(d){balls[d.id]=d.data()});root=r;try{window.__dwsPwPanel(r,uid,{$:$,mk:mk,show:show,tree:$('tree'),balls:function(){return balls}})}catch(e){} /* اللوحة ما توقف رسم الشجرة */
+window.__dwsFilm&&window.__dwsFilm(r,uid,$('vid'),!!(OWNER&&ADM),ADM);
       if(!started){r.collection('config').doc('tpl').onSnapshot(function(d){if(d.exists)tpl=d.data();if(OWNER&&ADM)$('edit').hidden=true},function(){})}
      
       if(!started){started=true;$('gate').hidden=true;$('app').hidden=false;note('');setInterval(tick,30000)}draw();tick()},
@@ -10463,7 +10464,8 @@ $('go').onclick=function(){
   new Promise(function(ok,no){var off;off=au.onAuthStateChanged(function(u){setTimeout(function(){off&&off()},0);if(u){ok(u);return}setTimeout(function(){if(au.currentUser){ok(au.currentUser)}else au.signInAnonymously().then(function(r){ok(r.user)},no)},2500)})}).then(function(u){
     uid=u.uid;return sha(TK.replace('.','|'))}).then(function(k){
     var r=db.collection('dwsTrees').doc(k);
-    r.collection('balls').onSnapshot(function(q){balls={};q.forEach(function(d){balls[d.id]=d.data()});root=r;window.__dwsBoss(db,r,uid,{$:$,mk:mk,show:show,tree:$('tree'),balls:function(){return balls}});
+    r.collection('balls').onSnapshot(function(q){balls={};q.forEach(function(d){balls[d.id]=d.data()});root=r;try{window.__dwsPwPanel(r,uid,{$:$,mk:mk,show:show,tree:$('tree'),balls:function(){return balls}})}catch(e){} /* اللوحة ما توقف رسم الشجرة */
+
       if(!started){r.collection('config').doc('tpl').onSnapshot(function(d){if(d.exists)tpl=d.data();if(OWNER&&ADM)$('edit').hidden=true},function(){})}
      
       if(!started){started=true;$('gate').hidden=true;$('app').hidden=false;note('');setInterval(tick,30000)}draw();tick()},
@@ -11020,7 +11022,8 @@ $('go').onclick=function(){
   new Promise(function(ok,no){var off;off=au.onAuthStateChanged(function(u){setTimeout(function(){off&&off()},0);if(u){ok(u);return}setTimeout(function(){if(au.currentUser){ok(au.currentUser)}else au.signInAnonymously().then(function(r){ok(r.user)},no)},2500)})}).then(function(u){
     uid=u.uid;return sha(TK.replace('.','|'))}).then(function(k){
     var r=db.collection('dwsTrees').doc(k);
-    r.collection('balls').onSnapshot(function(q){balls={};q.forEach(function(d){balls[d.id]=d.data()});root=r;window.__dwsBoss(db,r,uid,{$:$,mk:mk,show:show,tree:$('tree'),balls:function(){return balls}});
+    r.collection('balls').onSnapshot(function(q){balls={};q.forEach(function(d){balls[d.id]=d.data()});root=r;try{window.__dwsPwPanel(r,uid,{$:$,mk:mk,show:show,tree:$('tree'),balls:function(){return balls}})}catch(e){} /* اللوحة ما توقف رسم الشجرة */
+
       
      
       if(!started){started=true;$('gate').hidden=true;$('app').hidden=false;note('');setInterval(tick,30000)}draw();tick()},
