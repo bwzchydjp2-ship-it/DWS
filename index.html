@@ -7781,7 +7781,7 @@ var FCM_VAPID_KEY='';
         }else if(!data.readAt){try{dbh.doc('shared/'+id).update({readAt:Date.now()}).catch(function(){})}catch(e){}}
       }
     });
-    try{window.__dwsSnd&&window.__dwsSnd.player(dbh,id,env,function(){return !lockMsg()&&okpw})}catch(e){}
+    (function w(n){if(window.__dwsSnd){try{window.__dwsSnd.player(dbh,id,env,function(){return !lockMsg()&&okpw})}catch(e){}}else if(n<100)setTimeout(function(){w(n+1)},100)})(0);
 var lk0=lockMsg(),lkOk=false;
     if(lk0&&window.__rvLock){
       var lkH='<div class="dvLc">هذه الرسالة مؤجلة</div><div class="env-hg" data-at="'+oa+'">'+HGSVG+'<span class="hs"></span></div><div class="dvLc dvLs">تُفتح بتاريخ '+(typeof fmtDT==='function'?fmtDT(oa):'')+'</div><button type="button" class="dvLb">إضافة للتقويم</button>';
@@ -12571,17 +12571,21 @@ var t=setInterval(function(){
 })();
 </script>
 <script>
-/* ظرف المستلم يصير بنص الشاشة */
+/* ظرف المستلم ينزل لجوة حتى تبين الورقة */
 (function(){
   function mid(){
     var st=document.getElementById('rStage'),e=st&&st.firstElementChild;
-    if(!e||!document.body.classList.contains('rmode')||st.classList.contains('fly')||!e.offsetHeight)return;
-    var y=e.offsetHeight/2,n=e;while(n){y+=n.offsetTop;n=n.offsetParent}
-    var cur=parseFloat(st.style.marginTop)||0,d=window.innerHeight/2-y;
-    if(Math.abs(d)>2)st.style.marginTop=Math.max(0,cur+d)+'px';
+    if(!e||!/^#r-/.test(location.hash)||st.classList.contains('fly')||!e.offsetHeight)return;
+    var r=e.getBoundingClientRect(),h=window.innerHeight,d=Math.min(h*.7,h-r.height/2-80)-(r.top+r.height/2);
+    if(Math.abs(d)>2){var t=((parseFloat(st.style.top)||0)+d)+'px',bt=document.getElementById('rBtns');st.style.position='relative';st.style.top=t;if(bt){bt.style.position='relative';bt.style.top=t}}
   }
   setInterval(mid,300);window.addEventListener('resize',mid);
 })();
+</script>
+<script>
+/* زر صندوق الهدية: للمدير بس */
+(function(){try{if(!localStorage.getItem('dws_tree_adm')||/^#(r|re|g|ask)-/.test(location.hash))return}catch(e){return}
+var a=document.createElement('a');a.href='gift.html';a.textContent='🎁';a.setAttribute('aria-label','صندوق هدية');a.style.cssText='position:fixed;left:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:9999;font-size:30px;text-decoration:none';document.body.appendChild(a)})();
 </script>
 </body>
 </html>
